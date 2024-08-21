@@ -1,0 +1,42 @@
+LEADER 02471cam a2200517 a 4500
+001 000000001
+003 CZ BrMZK
+005 20180403131700.0
+007 ta
+008 180108s1984    xr     f     |000 0 cze d
+FMT
+020   $cKč
+040   $aABE034$bcze$dBOA001
+245 00$aČSN 13 0010 (130010) N Potrubí a armatury. Jmenovité tlaky a pracovní stupně =$bPipe lines and valves. Nominal pressure and working temperature
+246 30$aPotrubí a armatury. Jmenovité tlaky a pracovní stupně
+246 31$aPipe lines and valves. Nominal pressure and working temperature
+260   $aPraha :$bVydavatelství Úřadu pro normalizaci a měření,$c1984
+300   $as.
+500   $aDatum ukončení platnosti: 1991-01-01
+500   $aÚčinnost od: 1984-04-01
+500   $aVěstník vydání: 1990.12
+500   $aVěstník zrušení: 1990.12
+500   $aVěstník poslední změny: 1983-02-11
+500   $aZměna normy: věstníková změna; ohlášeno ve věstníku 1985.06; s datem účinnosti 1985-07-01; vydáno 1985-06-01; tato změna není platná
+500   $aZměna normy: věstníková změna; ohlášeno ve věstníku 1986.11; s datem účinnosti 1986-12-01; vydáno 1986-11-01; tato změna není platná
+520   $aNorma je neplatná
+540   $aNormy lze objednat u pultu ve Studovně přírodních a technických věd (6. p.) a studovat se mohou pouze ve studovně.
+540   $aPodle zákona č. 22/1997 Sb. smějí být české technické normy rozmnožovány a rozšiřovány jen se souhlasem Úřadu pro technickou normalizaci, metrologii a státní zkušebnictví.
+650 07$atechnické normy a standardy$zČesko$2czenas
+653 0 $aARMATURY A POTRUBÍ
+653 0 $aPotrubí, všeobecně
+655  7$anormy$2czenas
+856 4 $uhttp://csnonline.agentura-cas.cz/$yon-line verzi normy v elektronickém formátu můžete získat v systému ČSN online ČAS$4N
+856 4 $uhttp://seznamcsn.agentura-cas.cz/Detailnormy.aspx?k=32393$yzáznam normy v ČAS$4N
+910   $aBOA001$bČSN 13 0010
+LKR   $aUP$b000002983$lMZK04$nNová (platná) verze normy$mStará (neplatná) verze normy
+MZK   $n32393$z000000001
+PLA   $a1984$b1991
+B26 0 $bVydavatelství Úřadu pro normalizaci a měření,
+A65 3 $aARMATURY A POTRUBÍ
+A65 3 $aPotrubí, všeobecně
+B91 0 $bČSN 13 0010
+VPL A1$a1984
+VPL A2$b1991
+990   $a000000001
+998   $aBK

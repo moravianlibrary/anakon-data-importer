@@ -13,6 +13,9 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     implementation 'org.marc4j:marc4j:2.9'
+    implementation 'org.elasticsearch.client:elasticsearch-rest-client:7.17.7'
+    //implementation 'com.google.guava:guava:28.0-jre'
+    implementation 'org.json:json:20220924'
 }
 
 test {

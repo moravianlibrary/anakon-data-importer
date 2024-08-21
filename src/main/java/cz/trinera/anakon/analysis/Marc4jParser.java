@@ -2,44 +2,52 @@ package cz.trinera.anakon.analysis;
 
 import org.marc4j.MarcReader;
 import org.marc4j.MarcStreamReader;
-import org.marc4j.MarcXmlWriter;
-import org.marc4j.converter.impl.AnselToUnicode;
+import org.marc4j.marc.Record;
 import org.w3c.dom.Document;
 
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
-import javax.xml.transform.dom.DOMResult;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.StringWriter;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Marc4jParser {
-    public void parseFile(String filename) throws FileNotFoundException {
-        System.out.println("Parsing file " + filename);
+    public List<org.marc4j.marc.Record> parseFile(String filename, int maxRecords) throws FileNotFoundException {
+
+        List<org.marc4j.marc.Record> results = new ArrayList<>();
+        //System.out.println("Parsing file " + filename);
 
         InputStream input = new FileInputStream(filename);
         MarcReader reader = new MarcStreamReader(input);
-        DOMResult result = new DOMResult();
+        //DOMResult result = new DOMResult();
 
-        MarcXmlWriter writer = new MarcXmlWriter(result);
-        writer.setConverter(new AnselToUnicode());
+        //MarcXmlWriter writer = new MarcXmlWriter(result);
+        //writer.setConverter(new AnselToUnicode());
 
-        int maxRecords = 1;
         int recordCounter = 0;
 
         while (reader.hasNext() && recordCounter < maxRecords) {
             org.marc4j.marc.Record record = (org.marc4j.marc.Record) reader.next();
-            writer.write(record);
+            results.add(record);
+            //writer.write(record);
             recordCounter++;
         }
-        writer.close();
-        Document doc = (Document) result.getNode();
-        String docXmlString = convertDocumentToXmlString(doc);
-        System.out.println(docXmlString);
+        //writer.close();
+        //Document doc = (Document) result.getNode();
+        //String docXmlString = convertDocumentToXmlString(doc);
+        //System.out.println(docXmlString);
+        return results;
+    }
+
+    private MarcRecord marc4jToMarcRecord(Record record) {
+        System.out.println(record.toString());
+        return new MarcRecord();
     }
 
     /*private String toString(Document document) throws TransformerException {
