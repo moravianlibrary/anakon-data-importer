@@ -1,0 +1,143 @@
+<marc:collection xmlns:marc="http://www.loc.gov/MARC21/slim">
+    <marc:record>
+        <marc:leader>02471cam a2200517 a 4500</marc:leader>
+        <marc:controlfield tag="001">000000001</marc:controlfield>
+        <marc:controlfield tag="003">CZ BrMZK</marc:controlfield>
+        <marc:controlfield tag="005">20180403131700.0</marc:controlfield>
+        <marc:controlfield tag="007">ta</marc:controlfield>
+        <marc:controlfield tag="008">180108s1984 xr f |000 0 cze d</marc:controlfield>
+        <marc:datafield ind1=" " ind2=" " tag="FMT"/>
+        <marc:datafield ind1=" " ind2=" " tag="020">
+            <marc:subfield code="c">K‍</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="040">
+            <marc:subfield code="a">ABE034</marc:subfield>
+            <marc:subfield code="b">cze</marc:subfield>
+            <marc:subfield code="d">BOA001</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="0" ind2="0" tag="245">
+            <marc:subfield code="a">&lt;U+010C&gt;SN 13 0010 (130010) N Potrub ̕a armatury. Jmenovit ̌tlaky a pracovn ̕stupn&lt;U+011B&gt; =</marc:subfield>
+            <marc:subfield code="b">Pipe lines and valves. Nominal pressure and working temperature</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="3" ind2="0" tag="246">
+            <marc:subfield code="a">Potrub ̕a armatury. Jmenovit ̌tlaky a pracovn ̕stupn&lt;U+011B&gt;</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="3" ind2="1" tag="246">
+            <marc:subfield code="a">Pipe lines and valves. Nominal pressure and working temperature</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="260">
+            <marc:subfield code="a">Praha :</marc:subfield>
+            <marc:subfield code="b">Vydavatelstv ̕&lt;U+00DA&gt;&lt;U+0159&gt;adu pro normalizaci a m&lt;U+011B&gt;&lt;U+0159&gt;en,̕</marc:subfield>
+            <marc:subfield code="c">1984</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="300">
+            <marc:subfield code="a">s.</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="500">
+            <marc:subfield code="a">Datum ukon‍en ̕platnosti: 1991-01-01</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="500">
+            <marc:subfield code="a">&lt;U+00DA&gt;‍innost od: 1984-04-01</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="500">
+            <marc:subfield code="a">V&lt;U+011B&gt;stnk̕ vydǹ:̕ 1990.12</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="500">
+            <marc:subfield code="a">V&lt;U+011B&gt;stnk̕ zrùen:̕ 1990.12</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="500">
+            <marc:subfield code="a">V&lt;U+011B&gt;stnk̕ posledn ̕zm&lt;U+011B&gt;ny: 1983-02-11</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="500">
+            <marc:subfield code="a">Zm&lt;U+011B&gt;na normy: v&lt;U+011B&gt;stnk̕ov ̀zm&lt;U+011B&gt;na; ohl̀̀eno ve v&lt;U+011B&gt;stnk̕u 1985.06; s datem
+                ‍͠innosti 1985-07-01; vydǹo 1985-06-01; tato zm&lt;U+011B&gt;na nen ̕platǹ
+            </marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="500">
+            <marc:subfield code="a">Zm&lt;U+011B&gt;na normy: v&lt;U+011B&gt;stnk̕ov ̀zm&lt;U+011B&gt;na; ohl̀̀eno ve v&lt;U+011B&gt;stnk̕u 1986.11; s datem
+                ‍͠innosti 1986-12-01; vydǹo 1986-11-01; tato zm&lt;U+011B&gt;na nen ̕platǹ
+            </marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="520">
+            <marc:subfield code="a">Norma je neplatǹ</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="540">
+            <marc:subfield code="a">Normy lze objednat u pultu ve Studovn&lt;U+011B&gt; p&lt;U+0159&gt;r̕odnc̕h a technick&lt;U+00FD&gt;ch v&lt;U+011B&gt;d (6.
+                p.) a studovat se mohou pouze ve studovn&lt;U+011B&gt;.
+            </marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="540">
+            <marc:subfield code="a">Podle zk̀ona ‍. 22/1997 Sb. sm&lt;U+011B&gt;j ̕b&lt;U+00FD&gt;t ‍esk ̌technick ̌normy rozmno̓ovǹy a roz̀i&lt;U+0159&gt;ovǹy
+                jen se souhlasem &lt;U+00DA&gt;&lt;U+0159&gt;adu pro technickou normalizaci, metrologii a stt̀n ̕zkùebnictv.̕
+            </marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="0" ind2="7" tag="650">
+            <marc:subfield code="a">technick ̌normy a standardy</marc:subfield>
+            <marc:subfield code="z">&lt;U+010C&gt;esko</marc:subfield>
+            <marc:subfield code="2">czenas</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="0" ind2=" " tag="653">
+            <marc:subfield code="a">ARMATURY A POTRUB&lt;U+00CD&gt;</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="0" ind2=" " tag="653">
+            <marc:subfield code="a">Potrub,̕ v̀eobecn&lt;U+011B&gt;</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2="7" tag="655">
+            <marc:subfield code="a">normy</marc:subfield>
+            <marc:subfield code="2">czenas</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="4" ind2=" " tag="856">
+            <marc:subfield code="u">http://csnonline.agentura-cas.cz/</marc:subfield>
+            <marc:subfield code="y">on-line verzi normy v elektronickm̌ formt̀u m̐̓ete zs̕kat v systm̌u &lt;U+010C&gt;SN online &lt;U+010C&gt;AS</marc:subfield>
+            <marc:subfield code="4">N</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="4" ind2=" " tag="856">
+            <marc:subfield code="u">http://seznamcsn.agentura-cas.cz/Detailnormy.aspx?k=32393</marc:subfield>
+            <marc:subfield code="y">zz̀nam normy v &lt;U+010C&gt;AS</marc:subfield>
+            <marc:subfield code="4">N</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="910">
+            <marc:subfield code="a">BOA001</marc:subfield>
+            <marc:subfield code="b">&lt;U+010C&gt;SN 13 0010</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="LKR">
+            <marc:subfield code="a">UP</marc:subfield>
+            <marc:subfield code="b">000002983</marc:subfield>
+            <marc:subfield code="l">MZK04</marc:subfield>
+            <marc:subfield code="n">Nov ̀(platn)̀ verze normy</marc:subfield>
+            <marc:subfield code="m">Star ̀(neplatn)̀ verze normy</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="MZK">
+            <marc:subfield code="n">32393</marc:subfield>
+            <marc:subfield code="z">000000001</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="PLA">
+            <marc:subfield code="a">1984</marc:subfield>
+            <marc:subfield code="b">1991</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="0" ind2=" " tag="B26">
+            <marc:subfield code="b">Vydavatelstv ̕&lt;U+00DA&gt;&lt;U+0159&gt;adu pro normalizaci a m&lt;U+011B&gt;&lt;U+0159&gt;en,̕</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="3" ind2=" " tag="A65">
+            <marc:subfield code="a">ARMATURY A POTRUB&lt;U+00CD&gt;</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="3" ind2=" " tag="A65">
+            <marc:subfield code="a">Potrub,̕ v̀eobecn&lt;U+011B&gt;</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="0" ind2=" " tag="B91">
+            <marc:subfield code="b">&lt;U+010C&gt;SN 13 0010</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="A" ind2="1" tag="VPL">
+            <marc:subfield code="a">1984</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1="A" ind2="2" tag="VPL">
+            <marc:subfield code="b">1991</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="990">
+            <marc:subfield code="a">000000001</marc:subfield>
+        </marc:datafield>
+        <marc:datafield ind1=" " ind2=" " tag="998">
+            <marc:subfield code="a">BK</marc:subfield>
+        </marc:datafield>
+    </marc:record>
+</marc:collection>

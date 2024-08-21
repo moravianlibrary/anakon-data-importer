@@ -1,46 +1,87 @@
 package cz.trinera.anakon.analysis;
 
+import java.io.BufferedInputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Marc21Parser {
 
+    private static final int BUFFER_SIZE = 1024 * 64; // 64 KB buffer size
+
     public void parseFile(String fileName) throws IOException {
-        byte[] fileBytes = Files.readAllBytes(Path.of(fileName)); //TODO: don't read whole file at once, read in chunks
-        int position = 0;
-        int recordCounter = 0;
-        int maxRecordsProcessed = 10;
-        List<MarcRecord> marcRecords = new ArrayList<>();
+        try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream(fileName), BUFFER_SIZE)) {
+            int recordCounter = 0;
+            int maxRecordsProcessed = 10;
+            List<MarcRecord> marcRecords = new ArrayList<>();
+            byte[] buffer = new byte[BUFFER_SIZE];
+            int bytesRead;
+            StringBuilder currentRecord = new StringBuilder();
 
-        while (position < fileBytes.length && recordCounter < maxRecordsProcessed) {
-            // Read the Leader (first 24 characters of the record)
-            String leader = new String(fileBytes, position, 24);
-            int recordLength = Integer.parseInt(leader.substring(0, 5));
+            while ((bytesRead = bis.read(buffer)) != -1 && recordCounter < maxRecordsProcessed) {
+                // Convert the read bytes to a string
+                String chunk = new String(buffer, 0, bytesRead, StandardCharsets.UTF_8);
+                currentRecord.append(chunk);
 
-            // Process the record here
-            String recordStr = new String(fileBytes, position, recordLength);
-            System.out.println("Processing Record " + (++recordCounter));
-            //System.out.println("record: " + recordStr);
-            //System.out.println("record: " + record.substring(0, Math.min(200, record.length())) + "...");
+                while (true) {
+                    String recordStr = extractNextRecord(currentRecord);
+                    if (recordStr == null) {
+                        break; // No more complete records in the buffer
+                    }
 
-            MarcRecord marcRecord = parseMarc21Record(recordStr, leader);
-            if (marcRecord == null) {
-                System.err.println("Error parsing record " + recordCounter);
-            } else {
-                marcRecords.add(marcRecord);
-                // Move to the next record
-                position += recordLength;
-                //recordCounter++;
+                    // Process the record here
+                    String leader = recordStr.substring(0, 24);
+                    System.out.println("Processing Record " + (++recordCounter));
+
+                    MarcRecord marcRecord = parseMarc21Record(recordStr, leader);
+                    if (marcRecord == null) {
+                        System.err.println("Error parsing record " + recordCounter);
+                    } else {
+                        marcRecords.add(marcRecord);
+                    }
+
+                    if (recordCounter >= maxRecordsProcessed) {
+                        break; // Stop after processing the maximum number of records
+                    }
+                }
+            }
+
+            System.out.println("Processed " + recordCounter + " records");
+            for (MarcRecord marcRecord : marcRecords) {
+                System.out.println(marcRecord);
             }
         }
-        System.out.println("Processed " + recordCounter + " records");
-        for (MarcRecord marcRecord : marcRecords) {
-            System.out.println(marcRecord);
-        }
     }
+
+    private String extractNextRecord(StringBuilder currentRecord) {
+        if (currentRecord.length() < 24) {
+            return null; // Not enough data to read the Leader
+        }
+
+        String leader = currentRecord.substring(0, 24);
+
+        // Validate that the first 5 characters of the leader are digits
+        String recordLengthStr = leader.substring(0, 5).trim();
+        int recordLength;
+        try {
+            recordLength = Integer.parseInt(recordLengthStr);
+        } catch (NumberFormatException e) {
+            System.err.println("Error: Invalid record length in leader: " + recordLengthStr);
+            return null; // Skip this record and return null
+        }
+
+        if (currentRecord.length() < recordLength) {
+            return null; // Not enough data to read the entire record
+        }
+
+        String recordStr = currentRecord.substring(0, recordLength);
+        currentRecord.delete(0, recordLength); // Remove the processed record from the buffer
+
+        return recordStr;
+    }
+
 
     private MarcRecord parseMarc21Record(String recordStr, String leader) {
         MarcRecord result = new MarcRecord();
