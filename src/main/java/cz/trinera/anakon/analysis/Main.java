@@ -9,18 +9,27 @@ import java.io.IOException;
 import java.util.List;
 
 public class Main {
+
+    static final int MAX_RECORDS_PER_FILE = 10000;
+    static final int PRINT_EVERY = 100;
+    static final boolean CLEAR_INDEX = true;
+    static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
+
+
+    private static long start = System.currentTimeMillis();
+
     public static void main(String[] args) throws IOException {
         ElasticHelper es = null;
         try {
             File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
+            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
             es = new ElasticHelper(configFile);
-            boolean clearIndex = true;
-            if (clearIndex) {
+            if (CLEAR_INDEX) {
                 es.clearIndex();
             }
-            processFile(es, "mzk01.m21", "MZK01");
-            processFile(es, "mzk03.m21", "MZK03");
-            processFile(es, "mzk04.m21", "MZK04");
+            processFile(es, "mzk04.m21", "MZK04"); // 74 550 záznamů
+            processFile(es, "mzk03.m21", "MZK03"); //212 138 záznamů
+            processFile(es, "mzk01.m21", "MZK01"); //asi nejvíc, ale parsování na něčem padá
         } finally {
             if (es != null) {
                 es.close();
@@ -30,27 +39,44 @@ public class Main {
 
     private static void processFile(ElasticHelper es, String fileInDirName, String base) throws IOException {
         System.out.println();
-        String filename = "/Users/martin/projects-test-data/anakon/" + fileInDirName;
+        String filename = FILE_DIR + fileInDirName;
         System.out.println("Analysing Marc21 record from file " + filename);
         //Marc21Parser parser = new Marc21Parser();
         //Marc21ParserBak parser = new Marc21ParserBak();
         Marc4jParser parser = new Marc4jParser();
         try {
-            int maxRecords = 10;
+            //System.out.println("Records in file: " + parser.countRecords(filename));
+            int maxRecords = MAX_RECORDS_PER_FILE;
             List<org.marc4j.marc.Record> records = parser.parseFile(filename, maxRecords);
             int counter = 0;
             System.out.println("Records in total: " + records.size());
             for (org.marc4j.marc.Record record : records) {
                 indexRecord(es, record, base);
                 counter++;
-                if (counter % 100 == 0) {
+                if (counter % PRINT_EVERY == 0) {
                     System.out.println("Processed " + counter + " records");
+                    printElapsedTime();
                 }
             }
             System.out.println("Processed " + counter + " records");
+            printElapsedTime();
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private static void printElapsedTime() {
+        long finish = System.currentTimeMillis();
+        long timeElapsed = finish - start;
+
+        // Calculate the hours, minutes, and seconds
+        long hours = timeElapsed / (1000 * 60 * 60);
+        long minutes = (timeElapsed / (1000 * 60)) % 60;
+        long seconds = (timeElapsed / 1000) % 60;
+
+        // Format the output as "HH:mm:ss"
+        String formatted = String.format("%02d:%02d:%02d", hours, minutes, seconds);
+        System.out.println("Duration: " + formatted);
     }
 
     private static void indexRecord(ElasticHelper es, Record record, String base) {

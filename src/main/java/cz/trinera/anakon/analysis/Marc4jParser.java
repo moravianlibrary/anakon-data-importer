@@ -18,6 +18,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Marc4jParser {
+
+    public int countRecords(String filename) throws FileNotFoundException {
+        InputStream input = new FileInputStream(filename);
+        MarcReader reader = new MarcStreamReader(input);
+        int recordCounter = 0;
+
+        while (reader.hasNext()) {
+            reader.next();
+            recordCounter++;
+        }
+        return recordCounter;
+    }
+
     public List<org.marc4j.marc.Record> parseFile(String filename, int maxRecords) throws FileNotFoundException {
 
         List<org.marc4j.marc.Record> results = new ArrayList<>();
