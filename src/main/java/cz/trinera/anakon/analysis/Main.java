@@ -18,9 +18,9 @@ public class Main {
             if (clearIndex) {
                 es.clearIndex();
             }
-            processFile(es, "mzk01.m21", "mzk01");
-            processFile(es, "mzk03.m21", "mzk03");
-            processFile(es, "mzk04.m21", "mzk04");
+            processFile(es, "mzk01.m21", "MZK01");
+            processFile(es, "mzk03.m21", "MZK03");
+            processFile(es, "mzk04.m21", "MZK04");
         } finally {
             if (es != null) {
                 es.close();
@@ -36,14 +36,14 @@ public class Main {
         //Marc21ParserBak parser = new Marc21ParserBak();
         Marc4jParser parser = new Marc4jParser();
         try {
-            int maxRecords = 1;
+            int maxRecords = 10;
             List<org.marc4j.marc.Record> records = parser.parseFile(filename, maxRecords);
             int counter = 0;
             System.out.println("Records in total: " + records.size());
             for (org.marc4j.marc.Record record : records) {
-                indexRecord(es, record);
+                indexRecord(es, record, base);
                 counter++;
-                if (counter % 10 == 0) {
+                if (counter % 100 == 0) {
                     System.out.println("Processed " + counter + " records");
                 }
             }
@@ -53,9 +53,11 @@ public class Main {
         }
     }
 
-    private static void indexRecord(ElasticHelper es, Record record) {
+    private static void indexRecord(ElasticHelper es, Record record, String base) {
         //System.out.println(record.toString());
         JSONObject indexDoc = new JSONObject();
+        //base (MZK01, MZK03, MZK04)
+        indexDoc.put("base", base);
         //leader
         String leader = record.getLeader().marshal();
         indexDoc.put("leader", leader);
@@ -63,7 +65,18 @@ public class Main {
         record.getControlFields().forEach(controlField -> {
             indexDoc.put("cf_" + controlField.getTag(), controlField.getData());
         });
-        //TODO: data fields
+        //data fields
+        record.getDataFields().forEach(dataField -> {
+            //System.out.println(dataField.toString());
+            String tag = dataField.getTag();
+            JSONObject df = new JSONObject();
+            indexDoc.put("df_" + tag, df);
+            dataField.getSubfields().forEach(subfield -> {
+                char subfieldCode = subfield.getCode();
+                String subfieldData = subfield.getData();
+                df.put("" + subfieldCode, subfieldData);
+            });
+        });
 
         try {
             es.indexDoc(indexDoc);
