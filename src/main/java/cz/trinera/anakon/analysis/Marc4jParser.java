@@ -1,5 +1,6 @@
 package cz.trinera.anakon.analysis;
 
+import org.marc4j.MarcException;
 import org.marc4j.MarcReader;
 import org.marc4j.MarcStreamReader;
 import org.marc4j.marc.Record;
@@ -22,12 +23,21 @@ public class Marc4jParser {
     public int countRecords(String filename) throws FileNotFoundException {
         InputStream input = new FileInputStream(filename);
         MarcReader reader = new MarcStreamReader(input);
+        int invalidRecordCounter = 0;
         int recordCounter = 0;
-
         while (reader.hasNext()) {
-            reader.next();
+            try {
+                reader.next();
+            } catch (MarcException e) {
+                invalidRecordCounter++;
+                e.printStackTrace();
+            }
             recordCounter++;
+            if (recordCounter % 1000 == 0) {
+                System.out.println("Processed " + recordCounter + " records");
+            }
         }
+        System.out.println("Processed " + recordCounter + " records, " + invalidRecordCounter + " invalid records");
         return recordCounter;
     }
 
@@ -46,10 +56,14 @@ public class Marc4jParser {
         int recordCounter = 0;
 
         while (reader.hasNext() && recordCounter < maxRecords) {
-            org.marc4j.marc.Record record = (org.marc4j.marc.Record) reader.next();
-            results.add(record);
-            //writer.write(record);
-            recordCounter++;
+            try {
+                org.marc4j.marc.Record record = reader.next();
+                results.add(record);
+                //writer.write(record);
+                recordCounter++;
+            } catch (MarcException e) {
+                e.printStackTrace();
+            }
         }
         //writer.close();
         //Document doc = (Document) result.getNode();

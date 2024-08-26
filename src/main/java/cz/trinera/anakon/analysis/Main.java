@@ -5,6 +5,7 @@ import org.json.JSONObject;
 import org.marc4j.marc.Record;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 
@@ -12,7 +13,7 @@ public class Main {
 
     static final int MAX_RECORDS_PER_FILE = 10000;
     static final int PRINT_EVERY = 100;
-    static final boolean CLEAR_INDEX = true;
+    static final boolean CLEAR_INDEX = false;
     static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
 
 
@@ -27,9 +28,10 @@ public class Main {
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
-            processFile(es, "mzk04.m21", "MZK04"); // 74 550 záznamů
-            processFile(es, "mzk03.m21", "MZK03"); //212 138 záznamů
-            processFile(es, "mzk01.m21", "MZK01"); //asi nejvíc, ale parsování na něčem padá
+            //processFile(es, "mzk04.m21", "MZK04"); //   74 550 záznamů
+            //processFile(es, "mzk03.m21", "MZK03"); //  212 138 záznamů
+            //processFile(es, "mzk01.m21", "MZK01"); //1 664 486 záznamů (782 neplatných)
+            countRecords("mzk01.m21");
         } finally {
             if (es != null) {
                 es.close();
@@ -37,10 +39,17 @@ public class Main {
         }
     }
 
+    private static void countRecords(String fileInDirName) throws FileNotFoundException {
+        String filename = FILE_DIR + fileInDirName;
+        System.out.println("Counting Marc21 records from file " + filename);
+        Marc4jParser parser = new Marc4jParser();
+        parser.countRecords(filename);
+    }
+
     private static void processFile(ElasticHelper es, String fileInDirName, String base) throws IOException {
         System.out.println();
         String filename = FILE_DIR + fileInDirName;
-        System.out.println("Analysing Marc21 record from file " + filename);
+        System.out.println("Processing Marc21 records from file " + filename);
         //Marc21Parser parser = new Marc21Parser();
         //Marc21ParserBak parser = new Marc21ParserBak();
         Marc4jParser parser = new Marc4jParser();
