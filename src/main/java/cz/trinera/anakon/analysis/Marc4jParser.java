@@ -3,12 +3,14 @@ package cz.trinera.anakon.analysis;
 import org.marc4j.MarcException;
 import org.marc4j.MarcReader;
 import org.marc4j.MarcStreamReader;
-import org.marc4j.marc.Record;
+import org.marc4j.MarcXmlWriter;
+import org.marc4j.converter.impl.AnselToUnicode;
 import org.w3c.dom.Document;
 
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMResult;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 import java.io.FileInputStream;
@@ -42,50 +44,40 @@ public class Marc4jParser {
     }
 
     public List<org.marc4j.marc.Record> parseFile(String filename, int maxRecords) throws FileNotFoundException {
-
         List<org.marc4j.marc.Record> results = new ArrayList<>();
         //System.out.println("Parsing file " + filename);
-
         InputStream input = new FileInputStream(filename);
         MarcReader reader = new MarcStreamReader(input);
-        //DOMResult result = new DOMResult();
-
-        //MarcXmlWriter writer = new MarcXmlWriter(result);
-        //writer.setConverter(new AnselToUnicode());
 
         int recordCounter = 0;
-
         while (reader.hasNext() && recordCounter < maxRecords) {
             try {
                 org.marc4j.marc.Record record = reader.next();
                 results.add(record);
-                //writer.write(record);
+                //printMarcRecordAsXml(record);
                 recordCounter++;
             } catch (MarcException e) {
                 e.printStackTrace();
             }
         }
-        //writer.close();
-        //Document doc = (Document) result.getNode();
-        //String docXmlString = convertDocumentToXmlString(doc);
-        //System.out.println(docXmlString);
         return results;
     }
 
-    private MarcRecord marc4jToMarcRecord(Record record) {
-        System.out.println(record.toString());
-        return new MarcRecord();
+    private void printMarcRecordAsXml(org.marc4j.marc.Record record) {
+        //write to DOM
+        DOMResult domResult = new DOMResult();
+        MarcXmlWriter writer = new MarcXmlWriter(domResult);
+        writer.setConverter(new AnselToUnicode()); //TODO: use better convertor
+        writer.write(record);
+        writer.close();
+
+        //write DOM to STDOUT
+        Document doc = (Document) domResult.getNode();
+        String docXmlString = convertDocumentToXmlString(doc);
+        System.out.println(docXmlString);
     }
 
-    /*private String toString(Document document) throws TransformerException {
-        TransformerFactory transformerFactory = TransformerFactory.newInstance();
-        Transformer transformer = transformerFactory.newTransformer();
-        StringWriter stringWriter = new StringWriter();
-        transformer.transform(new DOMSource(document), new StreamResult(stringWriter));
-        return stringWriter.toString();
-    }*/
-
-    public static String convertDocumentToXmlString(Document doc) {
+    public String convertDocumentToXmlString(Document doc) {
         try {
             // Create a TransformerFactory instance
             TransformerFactory tf = TransformerFactory.newInstance();

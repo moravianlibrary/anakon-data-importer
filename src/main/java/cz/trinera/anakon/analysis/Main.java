@@ -11,11 +11,11 @@ import java.util.List;
 
 public class Main {
 
-    static final int MAX_RECORDS_PER_FILE = 10000;
+    static final int MAX_RECORDS_PER_FILE = 100;
     static final int PRINT_EVERY = 100;
     static final boolean CLEAR_INDEX = false;
     static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
-
+    static final boolean INDEX_RECORDS = false;
 
     private static long start = System.currentTimeMillis();
 
@@ -30,8 +30,8 @@ public class Main {
             }
             //processFile(es, "mzk04.m21", "MZK04"); //   74 550 záznamů
             //processFile(es, "mzk03.m21", "MZK03"); //  212 138 záznamů
-            //processFile(es, "mzk01.m21", "MZK01"); //1 664 486 záznamů (782 neplatných)
-            countRecords("mzk01.m21");
+            processFile(es, "mzk01.m21", "MZK01"); //1 664 486 záznamů (782 neplatných)
+            //countRecords("mzk01.m21");
         } finally {
             if (es != null) {
                 es.close();
@@ -60,7 +60,11 @@ public class Main {
             int counter = 0;
             System.out.println("Records in total: " + records.size());
             for (org.marc4j.marc.Record record : records) {
-                indexRecord(es, record, base);
+                if (INDEX_RECORDS) {
+                    indexRecord(es, record, base);
+                } else {
+                    System.out.println("INDEXING DISABLED: ignoring record #" + counter);
+                }
                 counter++;
                 if (counter % PRINT_EVERY == 0) {
                     System.out.println("Processed " + counter + " records");
