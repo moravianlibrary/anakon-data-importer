@@ -15,9 +15,9 @@ import java.util.Map;
 public class Main {
 
     static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
-    static final int MAX_RECORDS_PER_FILE = 5;
+    static final int MAX_RECORDS_PER_FILE = 1000;
     static final int PRINT_EVERY = 100;
-    static final boolean CLEAR_INDEX = false;
+    static final boolean CLEAR_INDEX = true;
     static final boolean INDEX_RECORDS = true;
 
     private static long start = System.currentTimeMillis();
@@ -31,8 +31,8 @@ public class Main {
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
-            //processFile(es, "mzk04.m21", "MZK04"); //   74 550 záznamů
-            //processFile(es, "mzk03.m21", "MZK03"); //  212 138 záznamů
+            processFile(es, "mzk04.m21", "MZK04"); //   74 550 záznamů
+            processFile(es, "mzk03.m21", "MZK03"); //  212 138 záznamů
             processFile(es, "mzk01.m21", "MZK01"); //1 664 486 záznamů (782 neplatných)
             //countRecords("mzk01.m21");
         } finally {
@@ -122,14 +122,23 @@ public class Main {
                 String subfieldData = subfield.getData();
                 dfValue.put("" + subfieldCode, subfieldData);
             });
+            char indicator1 = dataField.getIndicator1();
+            if (indicator1 != ' ') {
+                dfValue.put("ind_1", "_" + indicator1);
+            }
+            char indicator2 = dataField.getIndicator2();
+            if (indicator2 != ' ') {
+                dfValue.put("ind_2", "_" + indicator2);
+            }
             dfValues.put(dfValue);
         });
         dataFieldsByTag.forEach((tag, values) -> {
             indexDoc.put("df_" + tag, values);
         });
+        //indicators
 
         try {
-            /*String cf001 = indexDoc.getString("cf_001");
+           /* String cf001 = indexDoc.getString("cf_001");
             if ("000000117".equals(cf001)) {
                 System.out.println(indexDoc.toString(2));
             }*/
