@@ -1,21 +1,24 @@
 package cz.trinera.anakon.analysis;
 
 import cz.trinera.anakon.es.ElasticHelper;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.marc4j.marc.Record;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Main {
 
-    static final int MAX_RECORDS_PER_FILE = 100;
+    static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
+    static final int MAX_RECORDS_PER_FILE = 5;
     static final int PRINT_EVERY = 100;
     static final boolean CLEAR_INDEX = false;
-    static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
-    static final boolean INDEX_RECORDS = false;
+    static final boolean INDEX_RECORDS = true;
 
     private static long start = System.currentTimeMillis();
 
@@ -105,21 +108,35 @@ public class Main {
             indexDoc.put("cf_" + controlField.getTag(), controlField.getData());
         });
         //data fields
+        Map<String, JSONArray> dataFieldsByTag = new HashMap<>();
         record.getDataFields().forEach(dataField -> {
-            //System.out.println(dataField.toString());
             String tag = dataField.getTag();
-            JSONObject df = new JSONObject();
-            indexDoc.put("df_" + tag, df);
+            JSONArray dfValues = dataFieldsByTag.get(tag);
+            if (dfValues == null) {
+                dfValues = new JSONArray();
+                dataFieldsByTag.put(tag, dfValues);
+            }
+            JSONObject dfValue = new JSONObject();
             dataField.getSubfields().forEach(subfield -> {
                 char subfieldCode = subfield.getCode();
                 String subfieldData = subfield.getData();
-                df.put("" + subfieldCode, subfieldData);
+                dfValue.put("" + subfieldCode, subfieldData);
             });
+            dfValues.put(dfValue);
+        });
+        dataFieldsByTag.forEach((tag, values) -> {
+            indexDoc.put("df_" + tag, values);
         });
 
         try {
+            /*String cf001 = indexDoc.getString("cf_001");
+            if ("000000117".equals(cf001)) {
+                System.out.println(indexDoc.toString(2));
+            }*/
+            //System.out.println(cf001);
             es.indexDoc(indexDoc);
         } catch (IOException e) {
+            //} catch (Throwable e) {
             throw new RuntimeException(e);
         }
     }
