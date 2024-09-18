@@ -2,8 +2,8 @@ plugins {
     id 'java'
 }
 
-group = 'cz.trinera.makarius'
-version = '1.0-SNAPSHOT'
+group = 'cz.trinera.anakon'
+version = '1.0.1'
 
 repositories {
     mavenCentral()

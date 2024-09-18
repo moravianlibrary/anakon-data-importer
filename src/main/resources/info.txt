@@ -1,0 +1,19 @@
+
+Limit na počet polí
+===================
+Rychle jsme se dostali na default limit 1000 polí v ES. To nám stačit nebude. Nejjednodušší řešení je zvýšit limit globálně pro každý index:
+
+Je potřeba to nastavit takhle pro nové indexy:
+
+## update max-field limit
+curl -X "PUT" "http://localhost:9200/_template/global_field_limit_template" \
+     -H 'Content-Type: application/json; charset=utf-8' \
+     -u 'elastic:PASSWORD' \
+     -d $'{
+  "index_patterns": [
+    "*"
+  ],
+  "settings": {
+    "index.mapping.total_fields.limit": 2000
+  }
+}'

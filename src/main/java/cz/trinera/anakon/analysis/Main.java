@@ -15,7 +15,7 @@ import java.util.Map;
 public class Main {
 
     static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
-    static final int MAX_RECORDS_PER_FILE = 1000;
+    static final int MAX_RECORDS_PER_FILE = 10000;
     static final int PRINT_EVERY = 100;
     static final boolean CLEAR_INDEX = true;
     static final boolean INDEX_RECORDS = true;
@@ -25,8 +25,8 @@ public class Main {
     public static void main(String[] args) throws IOException {
         ElasticHelper es = null;
         try {
-            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
-            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
+            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
+            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
             es = new ElasticHelper(configFile);
             if (CLEAR_INDEX) {
                 es.clearIndex();
@@ -105,7 +105,7 @@ public class Main {
         indexDoc.put("leader", leader);
         //control fields
         record.getControlFields().forEach(controlField -> {
-            indexDoc.put("cf_" + controlField.getTag(), controlField.getData());
+            indexDoc.put("cf_" + controlField.getTag(), normalize(controlField.getData()));
         });
         //data fields
         Map<String, JSONArray> dataFieldsByTag = new HashMap<>();
@@ -120,15 +120,15 @@ public class Main {
             dataField.getSubfields().forEach(subfield -> {
                 char subfieldCode = subfield.getCode();
                 String subfieldData = subfield.getData();
-                dfValue.put("" + subfieldCode, subfieldData);
+                dfValue.put("" + subfieldCode, normalize(subfieldData));
             });
             char indicator1 = dataField.getIndicator1();
             if (indicator1 != ' ') {
-                dfValue.put("ind_1", "_" + indicator1);
+                dfValue.put("ind_1", "_" + normalize(indicator1));
             }
             char indicator2 = dataField.getIndicator2();
             if (indicator2 != ' ') {
-                dfValue.put("ind_2", "_" + indicator2);
+                dfValue.put("ind_2", "_" + normalize(indicator2));
             }
             dfValues.put(dfValue);
         });
@@ -143,10 +143,20 @@ public class Main {
                 System.out.println(indexDoc.toString(2));
             }*/
             //System.out.println(cf001);
+            //System.out.println(indexDoc.toString(2));
             es.indexDoc(indexDoc);
         } catch (IOException e) {
             //} catch (Throwable e) {
             throw new RuntimeException(e);
         }
     }
+
+    private static String normalize(String data) {
+        return FieldUtils.shortenFieldOver256(data);
+    }
+
+    private static char normalize(char data) {
+        return data;
+    }
+
 }
