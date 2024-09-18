@@ -1,0 +1,120 @@
+{
+  "leader": "01351nam a22004097a 4500",
+  "df_040": [{
+    "a": "BOA001",
+    "b": "cze",
+    "c": "BOA001"
+  }],
+  "df_260": [{
+    "a": "Lugduni :",
+    "b": "sub scuo Coloniensi,",
+    "c": "1543"
+  }],
+  "df_080": [{
+    "a": "(0.068)094",
+    "2": "MRF"
+  }],
+  "df_C97": [{
+    "c": "1543",
+    "ind_1": "_8"
+  }],
+  "df_A97": [{
+    "a": "Leiden",
+    "ind_1": "_8"
+  }],
+  "df_B97": [{
+    "b": "Coloniensis - dílna",
+    "ind_1": "_8"
+  }],
+  "df_903": [{"a": "RP"}],
+  "df_Z30": [{
+    "B": "Sklad / do násl. otevíracího dne",
+    "f": "96",
+    "F": "Jen do studovny ST",
+    "ind_2": "_1",
+    "ind_1": "_1",
+    "l": "MZK03",
+    "L": "MZK03",
+    "m": "BOOK",
+    "o": "001742849000010",
+    "1": "STT",
+    "2": "DEN",
+    "3": "ZD-17.XI/2.4",
+    "t": "00000000",
+    "5": "461030004725",
+    "u": "0000",
+    "w": "001742849",
+    "8": "20190722"
+  }],
+  "df_984": [{
+    "a": "Leiden",
+    "b": "Nizozemsko"
+  }],
+  "df_985": [{"a": "1501-1550"}],
+  "df_700": [{
+    "a": "Ruel, Jean,",
+    "d": "1479-1537",
+    "7": "mzk2008458756",
+    "ind_1": "_1",
+    "\r": "aut"
+  }],
+  "df_100": [{
+    "a": "Dioskorides, Pedanios,",
+    "d": "činný 1. století",
+    "4": "aut",
+    "7": "nlk20000083449",
+    "ind_1": "_1"
+  }],
+  "df_980": [{
+    "1": "461030004725",
+    "g": "ZD-17.XI/2.4"
+  }],
+  "df_245": [{
+    "a": "Pedanii Dioscoridis Anazarbei De Medica Materia Libri VI Una cum duplici Indice ...",
+    "ind_2": "_0",
+    "ind_1": "_1"
+  }],
+  "df_300": [{
+    "a": "[32], 617, [48] s. ;",
+    "c": "8°"
+  }],
+  "df_FMT": [{}],
+  "df_SGA": [{"a": "ZD-17.XI/2.4"}],
+  "cf_005": "20190715173620.0",
+  "cf_007": "ta",
+  "df_072": [{
+    "a": "094",
+    "2": "Konspekt",
+    "x": "Staré tisky",
+    "9": "12",
+    "ind_2": "_7"
+  }],
+  "cf_008": "050524s1543    ne     fr|||||00| ||latod",
+  "df_B26": [{
+    "b": "sub scuo Coloniensi,",
+    "ind_1": "_0"
+  }],
+  "cf_001": "001262642",
+  "cf_003": "CZ BrMZK",
+  "df_MZK": [{"k": "znojmo"}],
+  "df_978": [{
+    "a": "Leiden",
+    "b": "Coloniensis - dílna",
+    "c": "1543"
+  }],
+  "df_655": [{
+    "a": "staré tisky",
+    "2": "czenas",
+    "7": "fd422076",
+    "ind_2": "_7"
+  }],
+  "df_910": [{
+    "a": "ZNE450",
+    "b": "ZD-17.XI/2.4"
+  }],
+  "df_998": [{"a": "BK"}],
+  "df_996": [{"a": "P"}],
+  "df_PRU": [{"a": "Retro 190708 JP"}],
+  "df_990": [{"a": "mzk03001262642"}],
+  "base": "MZK03"
+}

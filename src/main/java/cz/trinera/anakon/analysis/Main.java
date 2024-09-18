@@ -15,10 +15,11 @@ import java.util.Map;
 public class Main {
 
     static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
-    static final int MAX_RECORDS_PER_FILE = 10000;
-    static final int PRINT_EVERY = 100;
+    static final int MAX_RECORDS_PER_FILE = 250000;
+    static final int PRINT_EVERY = 1000;
     static final boolean CLEAR_INDEX = true;
     static final boolean INDEX_RECORDS = true;
+    static final int JUMP_OVER_FIRST_N_RECORDS = 0;//set to 0 in production
 
     private static long start = System.currentTimeMillis();
 
@@ -31,9 +32,9 @@ public class Main {
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
-            processFile(es, "mzk04.m21", "MZK04"); //   74 550 záznamů
+            //processFile(es, "mzk04.m21", "MZK04"); //   74 550 záznamů
             processFile(es, "mzk03.m21", "MZK03"); //  212 138 záznamů
-            processFile(es, "mzk01.m21", "MZK01"); //1 664 486 záznamů (782 neplatných)
+            //processFile(es, "mzk01.m21", "MZK01"); //1 664 486 záznamů (782 neplatných)
             //countRecords("mzk01.m21");
         } finally {
             if (es != null) {
@@ -63,10 +64,12 @@ public class Main {
             int counter = 0;
             System.out.println("Records in total: " + records.size());
             for (org.marc4j.marc.Record record : records) {
-                if (INDEX_RECORDS) {
-                    indexRecord(es, record, base);
-                } else {
+                if (!INDEX_RECORDS) {
                     System.out.println("INDEXING DISABLED: ignoring record #" + counter);
+                } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
+                    //System.out.println("Skipping record #" + counter);
+                } else {
+                    indexRecord(es, record, base);
                 }
                 counter++;
                 if (counter % PRINT_EVERY == 0) {
@@ -119,6 +122,11 @@ public class Main {
             JSONObject dfValue = new JSONObject();
             dataField.getSubfields().forEach(subfield -> {
                 char subfieldCode = subfield.getCode();
+                if (!Character.isAlphabetic(subfieldCode) && !Character.isDigit(subfieldCode)) {
+                    System.err.println("Invalid subfield code: '" + subfieldCode + "'" + " for tag " + tag + ", ignoring");
+                    System.err.println("Record: " + record.toString());
+                    return;
+                }
                 String subfieldData = subfield.getData();
                 dfValue.put("" + subfieldCode, normalize(subfieldData));
             });
@@ -146,6 +154,9 @@ public class Main {
             //System.out.println(indexDoc.toString(2));
             es.indexDoc(indexDoc);
         } catch (IOException e) {
+            if (indexDoc != null) {
+                System.out.println(indexDoc.toString(2));
+            }
             //} catch (Throwable e) {
             throw new RuntimeException(e);
         }
