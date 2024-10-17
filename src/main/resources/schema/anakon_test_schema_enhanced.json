@@ -1297,6 +1297,13 @@
             }}
         }}
     },
+    "library": {
+        "type": "text",
+        "fields": {"keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+        }}
+    },
     "df_028": {
         "type": "nested",
         "properties": {

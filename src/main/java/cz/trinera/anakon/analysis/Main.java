@@ -16,7 +16,7 @@ import java.util.Map;
 public class Main {
 
     static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
-    static final int MAX_RECORDS_PER_FILE = 10000;
+    static final int MAX_RECORDS_PER_FILE = 5;
     static final int PRINT_EVERY = 1000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
@@ -33,15 +33,15 @@ public class Main {
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
-            //processFile(es, "mzk04.m21", "MZK04"); //   74 550 záznamů
-            //processFile(es, "mzk03.m21", "MZK03"); //  212 138 záznamů
-            //processFile(es, "mzk01.m21", "MZK01"); //1 664 486 záznamů (782 neplatných)
+            processFile(es, "mzk04.m21", "MZK", "MZK04"); //   74 550 záznamů
+            //processFile(es, "mzk03.m21", "MZK", "MZK03"); //  212 138 záznamů
+            //processFile(es, "mzk01.m21", "MZK", "MZK01"); //1 664 486 záznamů (782 neplatných)
             //countRecords("mzk01.m21");
 
-            File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_3_schema.json");
-            File schemaOut = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_3_schema_enhanced.json");
+            File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
+            File schemaOut = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
             //buildNewSchema(schemaIn, schemaOut);
-            initIndex(es, schemaOut);
+            //initIndex(es, schemaOut);
         } finally {
             if (es != null) {
                 es.close();
@@ -85,7 +85,7 @@ public class Main {
         parser.countRecords(filename);
     }
 
-    private static void processFile(ElasticHelper es, String fileInDirName, String base) throws IOException {
+    private static void processFile(ElasticHelper es, String fileInDirName, String libraryId, String alephBase) throws IOException {
         System.out.println();
         String filename = FILE_DIR + fileInDirName;
         System.out.println("Processing Marc21 records from file " + filename);
@@ -104,7 +104,7 @@ public class Main {
                 } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
                     //System.out.println("Skipping record #" + counter);
                 } else {
-                    indexRecord(es, record, base);
+                    indexRecord(es, record, libraryId, alephBase);
                 }
                 counter++;
                 if (counter % PRINT_EVERY == 0) {
@@ -133,11 +133,13 @@ public class Main {
         System.out.println("Duration: " + formatted);
     }
 
-    private static void indexRecord(ElasticHelper es, Record record, String base) {
+    private static void indexRecord(ElasticHelper es, Record record, String libraryId, String alephBase) {
         //System.out.println(record.toString());
         JSONObject indexDoc = new JSONObject();
-        //base (MZK01, MZK03, MZK04)
-        indexDoc.put("base", base);
+        //library id (MZK, NKP, KFBZ, ...)
+        indexDoc.put("library", libraryId);
+        //ALEPH base (MZK01, MZK03, MZK04)
+        indexDoc.put("base", alephBase);
         //leader
         String leader = record.getLeader().marshal();
         indexDoc.put("leader", leader);
