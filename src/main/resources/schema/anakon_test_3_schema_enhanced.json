@@ -1,0 +1,6055 @@
+{"mappings": {"properties": {
+    "leader": {
+        "type": "text",
+        "fields": {"keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+        }}
+    },
+    "df_040": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_C97": {
+        "type": "nested",
+        "properties": {
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_PSE": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "q": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_967": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_600": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "q": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "6": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_964": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_962": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_046": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_321": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_563": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_LKR": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "k": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "m": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_045": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_562": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_048": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_PST": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_047": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_042": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_041": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "h": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "k": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_044": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_561": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "3": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "8": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_043": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_556": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_710": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_830": {
+        "type": "nested",
+        "properties": {
+            "0": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_711": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_952": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_T24": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_035": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_310": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_PJM": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_PRU": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "N": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_034": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "h": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_031": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "r": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "m": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "o": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_550": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_NUS": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_260": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "3": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_IST": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_OWN": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_X08": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_028": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_545": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_544": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_547": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_786": {
+        "type": "nested",
+        "properties": {
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "i": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_546": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_700": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "j": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "q": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_787": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "r": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "i": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_541": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_SGG": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "r": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_540": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_785": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_V50": {
+        "type": "nested",
+        "properties": {
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_300": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_020": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "q": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_780": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_382": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_022": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_264": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "3": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_FMT": {"type": "nested"},
+    "df_SGA": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_490": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_928": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_MZK": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "h": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "k": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_V49": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_SG-": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_655": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_810": {
+        "type": "nested",
+        "properties": {
+            "0": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_533": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_776": {
+        "type": "nested",
+        "properties": {
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_930": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_255": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_651": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_773": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "i": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_650": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_015": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_653": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_772": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "i": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_130": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_250": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_770": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_084": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_080": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "9": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_POC": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_A97": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_648": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_924": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_765": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "9": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "i": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_920": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_Z30": {
+        "type": "nested",
+        "properties": {
+            "B": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "F": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "L": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "Y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "$": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "h": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "i": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "j": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "k": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "m": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "o": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "q": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "3": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "6": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "w": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "8": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "9": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_247": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_522": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_800": {
+        "type": "nested",
+        "properties": {
+            "0": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_T78": {
+        "type": "nested",
+        "properties": {
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_246": {
+        "type": "nested",
+        "properties": {
+            "0": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "h": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "i": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_521": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_GEO": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_245": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "C": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "h": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_520": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_240": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "m": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_NKL": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_362": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_590": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_072": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "9": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_B26": {
+        "type": "nested",
+        "properties": {
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_APR": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_ZAH": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_508": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_515": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_911": {
+        "type": "nested",
+        "properties": {"b": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_511": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_910": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "r": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "k": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "o": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_998": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_513": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_6T5": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_996": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_750": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_111": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_510": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "3": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "C": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_630": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "s": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_STP": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_990": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_110": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_SKC": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "o": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_OSK": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_B97": {
+        "type": "nested",
+        "properties": {
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_505": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "r": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_902": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "q": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_504": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_903": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_900": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_501": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_500": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "3": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "N": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_588": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_742": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_984": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_502": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_985": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_222": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_982": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "8": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_100": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "e": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "j": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "q": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_983": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_BAS": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_980": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "C": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "j": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "k": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "N": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "P": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_740": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "h": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "n": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_981": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "f": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "8": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_581": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_580": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_583": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "5": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "h": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "j": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "k": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_V90": {
+        "type": "nested",
+        "properties": {
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_340": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_582": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "cf_005": {
+        "type": "text",
+        "fields": {"keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+        }}
+    },
+    "cf_007": {
+        "type": "text",
+        "fields": {"keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+        }}
+    },
+    "cf_008": {
+        "type": "text",
+        "fields": {"keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+        }}
+    },
+    "df_PLA": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "cf_001": {
+        "type": "text",
+        "fields": {"keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+        }}
+    },
+    "df_A65": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "cf_003": {
+        "type": "text",
+        "fields": {"keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+        }}
+    },
+    "df_KAT": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_856": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "3": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "v": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_978": {
+        "type": "nested",
+        "properties": {
+            "1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "g": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_B91": {
+        "type": "nested",
+        "properties": {
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_EOD": {
+        "type": "nested",
+        "properties": {"a": {
+            "type": "text",
+            "fields": {"keyword": {
+                "ignore_above": 256,
+                "type": "keyword"
+            }}
+        }}
+    },
+    "df_V04": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_336": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_611": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_V01": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_610": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "c": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "4": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "t": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "x": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_V02": {
+        "type": "nested",
+        "properties": {
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "z": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_338": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_337": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_853": {
+        "type": "nested",
+        "properties": {
+            "u": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "y": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_210": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_730": {
+        "type": "nested",
+        "properties": {
+            "p": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "d": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "7": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "l": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_MNS": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "df_VPL": {
+        "type": "nested",
+        "properties": {
+            "a": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "b": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_2": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            },
+            "ind_1": {
+                "type": "text",
+                "fields": {"keyword": {
+                    "ignore_above": 256,
+                    "type": "keyword"
+                }}
+            }
+        }
+    },
+    "base": {
+        "type": "text",
+        "fields": {"keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+        }}
+    }
+}}}

@@ -177,6 +177,16 @@ public class ElasticHelper {
         return deleted;
     }
 
+    public void initIndex(JSONObject schema) throws IOException {
+        JSONObject bodyJson = schema;
+        Request request = new Request("PUT", "/" + indexName);
+        request.setJsonEntity(bodyJson.toString());
+        Response response = restClient.performRequest(request);
+        String responseBody = EntityUtils.toString(response.getEntity());
+        JSONObject responseJson = new JSONObject(responseBody);
+        System.out.println(responseJson);
+    }
+
     public void deleteIndex() throws IOException {
         System.out.println("deleting index " + indexName);
         try {

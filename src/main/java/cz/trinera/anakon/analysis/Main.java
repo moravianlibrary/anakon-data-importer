@@ -1,5 +1,6 @@
 package cz.trinera.anakon.analysis;
 
+import cz.trinera.anakon.FileUtils;
 import cz.trinera.anakon.es.ElasticHelper;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -15,9 +16,9 @@ import java.util.Map;
 public class Main {
 
     static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
-    static final int MAX_RECORDS_PER_FILE = 250000;
+    static final int MAX_RECORDS_PER_FILE = 10000;
     static final int PRINT_EVERY = 1000;
-    static final boolean CLEAR_INDEX = true;
+    static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
     static final int JUMP_OVER_FIRST_N_RECORDS = 0;//set to 0 in production
 
@@ -26,21 +27,55 @@ public class Main {
     public static void main(String[] args) throws IOException {
         ElasticHelper es = null;
         try {
-            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
-            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
+            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
+            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
             es = new ElasticHelper(configFile);
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
             //processFile(es, "mzk04.m21", "MZK04"); //   74 550 záznamů
-            processFile(es, "mzk03.m21", "MZK03"); //  212 138 záznamů
+            //processFile(es, "mzk03.m21", "MZK03"); //  212 138 záznamů
             //processFile(es, "mzk01.m21", "MZK01"); //1 664 486 záznamů (782 neplatných)
             //countRecords("mzk01.m21");
+
+            File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_3_schema.json");
+            File schemaOut = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_3_schema_enhanced.json");
+            //buildNewSchema(schemaIn, schemaOut);
+            initIndex(es, schemaOut);
         } finally {
             if (es != null) {
                 es.close();
             }
         }
+    }
+
+    private static void buildNewSchema(File schemaIn, File schemaOut) {
+        //load JSON file from schemaIn
+        JSONObject jsonObject = FileUtils.readJsonFromFile(schemaIn);
+        //update JSON
+        JSONObject properties = jsonObject.getJSONObject("mappings").getJSONObject("properties");
+        properties.keySet().forEach(key -> {
+            JSONObject field = properties.getJSONObject(key);
+            //1. set datafields to nested
+            if (key.startsWith("df_")) {
+                field.put("type", "nested");
+            }
+        });
+        //write JSON to schemaOut
+        FileUtils.writeJsonToFile(jsonObject, schemaOut);
+    }
+
+    private static void initIndex(ElasticHelper es, File schemaFile) throws IOException {
+        try {
+            es.deleteIndex();
+        } catch (IOException e) {
+            System.out.println("Index not found, skipping deletion");
+        }
+        JSONObject schema = FileUtils.readJsonFromFile(schemaFile);
+        JSONObject settings = new JSONObject();
+        settings.put("index.mapping.nested_fields.limit", 200);
+        schema.put("settings", settings);
+        es.initIndex(schema);
     }
 
     private static void countRecords(String fileInDirName) throws FileNotFoundException {
