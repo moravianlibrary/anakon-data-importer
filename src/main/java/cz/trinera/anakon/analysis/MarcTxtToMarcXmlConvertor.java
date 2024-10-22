@@ -50,11 +50,11 @@ public class MarcTxtToMarcXmlConvertor {
                 try {
                     if (!line.isEmpty() && shouldContinue(recordsOkCount, recordsErrorCount) && recordBuilder != null) {
                         if (line.startsWith("LDR")) {
-                            recordBuilder.append("    <leader>" + extracSimpleLineValue(line.substring("LDR   ".length())) + "</leader>\n");
+                            recordBuilder.append("    <leader>" + extractLeaderFromLine(line.substring("LDR   ".length())) + "</leader>\n");
                         } else if (line.matches("00\\d{1}\\s{3}.*")) {//controlfields, for example '001   ')
                             String tag = line.substring(0, 3).trim();
                             recordBuilder.append("    <controlfield tag=\"" + tag + "\">");
-                            recordBuilder.append(extracSimpleLineValue(line.substring(6)) + "</controlfield>\n");
+                            recordBuilder.append(extractControlfieldFromLine(line.substring(6)) + "</controlfield>\n");
                         } else {
                             DataField dataField = extractDatafield(line);
                             recordBuilder.append("    <datafield tag=\"" + dataField.tag + "\" ind1=\"" + dataField.ind1 + "\" ind2=\"" + dataField.ind2 + "\">\n");
@@ -91,7 +91,7 @@ public class MarcTxtToMarcXmlConvertor {
         return MAX_RECORDS_TO_PROCESS == null || recordsFinishedCount < MAX_RECORDS_TO_PROCESS;
     }
 
-    private String extracSimpleLineValue(String value) throws DataFormatException {
+    private String extractControlfieldFromLine(String value) throws DataFormatException {
         if (!value.startsWith("L")) {
             throw new DataFormatException("Invalid line value: " + value);
         }
@@ -100,6 +100,17 @@ public class MarcTxtToMarcXmlConvertor {
         } else {
             return santizeStringForXml(value.substring(2));
         }
+    }
+
+    private String extractLeaderFromLine(String value) throws DataFormatException {
+        if (!value.startsWith("L")) {
+            throw new DataFormatException("Invalid line value: " + value);
+        }
+        String leader = value.substring(2); //remove 'L '
+        if (leader.length() != 24) {
+            throw new DataFormatException("Invalid leader length: " + value);
+        }
+        return leader;
     }
 
     private DataField extractDatafield(String value) throws DataFormatException {
