@@ -1,0 +1,27 @@
+{
+  "query": {
+    "nested": {
+      "path": "df_500",
+      "query": {
+        "bool": {
+          "must": [
+            {
+              "match": {
+                "df_500.3": "Ilustrace"
+              }
+            },
+            {
+              "match": {
+                "df_500.a": "Jan"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "_source": [
+    "df_500"
+  ],
+  "size": 100
+}

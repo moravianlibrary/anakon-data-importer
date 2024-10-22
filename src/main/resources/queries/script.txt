@@ -1,0 +1,21 @@
+if (doc.containsKey('df_700')) {for (item in doc['df_700']) {if (item.containsKey('4')) {String fieldValue = item['4'].value;if (fieldValue.equals('trl')) {return true;}}}}return false;
+
+
+"df_700": [
+            {
+              "a": "Zitte, Augustin,",
+              "d": "1752-1785",
+              "4": "trl",
+              "7": "jk01152718",
+              "ind_1": "_1"
+            },
+            {
+                          "a": "Zitte, Jane,",
+                          "d": "1755-1781",
+                          "4": "trl",
+                          "7": "jk01152734",
+                          "ind_1": "_2"
+                        }
+          ],
+
+

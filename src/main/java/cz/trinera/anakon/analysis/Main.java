@@ -6,18 +6,18 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.marc4j.marc.Record;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
+import java.io.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class Main {
 
-    static final String FILE_DIR = "/Users/martin/projects-test-data/anakon/";
-    static final int MAX_RECORDS_PER_FILE = 5;
-    static final int PRINT_EVERY = 1000;
+    static final String M21B_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/binary/";
+    static final String M21T_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/text/";
+
+    static final int MAX_RECORDS_PER_FILE = 10000;
+    static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
     static final int JUMP_OVER_FIRST_N_RECORDS = 0;//set to 0 in production
@@ -27,16 +27,19 @@ public class Main {
     public static void main(String[] args) throws IOException {
         ElasticHelper es = null;
         try {
-            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
-            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
+            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
+            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
             es = new ElasticHelper(configFile);
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
-            processFile(es, "mzk04.m21", "MZK", "MZK04"); //   74 550 záznamů
-            //processFile(es, "mzk03.m21", "MZK", "MZK03"); //  212 138 záznamů
-            //processFile(es, "mzk01.m21", "MZK", "MZK01"); //1 664 486 záznamů (782 neplatných)
-            //countRecords("mzk01.m21");
+            //processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
+            //processM21bFile(es, "mzk03.m21", "mzk", "MZK03"); //  212 138 záznamů
+            //processM21bFile(es, "mzk01.m21", "mzk", "MZK01"); //1 664 486 záznamů (782 neplatných)
+            //countM21bRecords("mzk01.m21");
+
+            //countM21tRecords("kand.txt");
+            //processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů
 
             File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
             File schemaOut = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
@@ -78,17 +81,43 @@ public class Main {
         es.initIndex(schema);
     }
 
-    private static void countRecords(String fileInDirName) throws FileNotFoundException {
-        String filename = FILE_DIR + fileInDirName;
-        System.out.println("Counting Marc21 records from file " + filename);
+    private static void countM21bRecords(String fileInDirName) throws FileNotFoundException {
+        String filename = M21B_INPUT_FILE_DIR + fileInDirName;
+        System.out.println("Counting Marc21 records from binary file " + filename);
         Marc4jParser parser = new Marc4jParser();
         parser.countRecords(filename);
     }
 
-    private static void processFile(ElasticHelper es, String fileInDirName, String libraryId, String alephBase) throws IOException {
+    private static void countM21tRecords(String fileInDirName) throws FileNotFoundException {
+        String filename = M21T_INPUT_FILE_DIR + fileInDirName;
+        System.out.println("Counting Marc21 records from text file " + filename);
+        //read file line by line
+        int recordCounter = 0;
+        BufferedReader reader;
+
+        try {
+            reader = new BufferedReader(new FileReader(filename));
+            String line = reader.readLine();
+            while (line != null) {
+                if (line.trim().startsWith("LDR")) {
+                    recordCounter++;
+                }
+                line = reader.readLine();
+                if (recordCounter % 1000 == 0) {
+                    System.out.println("Processed " + recordCounter + " records");
+                }
+            }
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Processed " + recordCounter + " records in total");
+    }
+
+    private static void processM21bFile(ElasticHelper es, String fileInDirName, String libraryId, String alephBase) throws IOException {
         System.out.println();
-        String filename = FILE_DIR + fileInDirName;
-        System.out.println("Processing Marc21 records from file " + filename);
+        String filename = M21B_INPUT_FILE_DIR + fileInDirName;
+        System.out.println("Processing Marc21 records from binary file " + filename);
         //Marc21Parser parser = new Marc21Parser();
         //Marc21ParserBak parser = new Marc21ParserBak();
         Marc4jParser parser = new Marc4jParser();
@@ -117,6 +146,21 @@ public class Main {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private static void processM21tFile(ElasticHelper es, String fileInDirName, String libraryId, String alephBase) {
+        System.out.println();
+        String txtFileName = M21T_INPUT_FILE_DIR + fileInDirName;
+        System.out.println("Processing Marc21 records from text file " + txtFileName);
+
+        MarcXmlParser parser = new MarcXmlParser();
+        File txtFile = new File(txtFileName);
+        File xmlFile = new File(txtFileName + ".xml");
+        if (!xmlFile.exists()) {
+            System.out.println("Converting text file to xml file");
+            parser.convertMarcTxtFileToMarcXmlFile(txtFile, xmlFile);
+        }
+        //TODO: convert marc xml (possibly to marc21 binary) and then import to elasticsearch
     }
 
     private static void printElapsedTime() {

@@ -1,0 +1,20 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "df_700.4": "aut"
+          }
+        },
+        {
+          "script": {
+            "script": {
+              "source": "int count = 0; for (item in doc['df_700']) { if (item.4 == 'aut') { count += 1; } if (count >= 2) { return true; } } return false;"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

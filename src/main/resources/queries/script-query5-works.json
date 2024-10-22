@@ -1,0 +1,15 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "script": {
+            "script": {
+              "source": "if (doc['df_700.4.keyword'].size() > 0) { if (doc['df_700.4.keyword'].value == 'trl') { return true; } } return false;"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

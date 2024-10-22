@@ -1,0 +1,2 @@
+priklad zaznamu, kde je neco podobneho: 000000117
+tam je nekolikrat df_Z30, ktery ma v poli 4 hodnotu 'kup'

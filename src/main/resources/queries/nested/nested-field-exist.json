@@ -1,0 +1,19 @@
+{
+  "query": {
+    "nested": {
+      "path": "df_500",
+      "query": {
+        "bool": {
+          "should": [
+            { "exists": { "field": "df_500.a" } },
+            { "exists": { "field": "df_500.N" } },
+            { "exists": { "field": "df_500.3" } },
+            { "exists": { "field": "df_500.5" } }
+          ],
+          "minimum_should_match": 1
+        }
+      }
+    }
+  },
+  "track_total_hits": true
+}

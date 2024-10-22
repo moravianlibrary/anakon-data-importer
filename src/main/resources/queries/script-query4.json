@@ -1,0 +1,15 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "script": {
+            "script": {
+              "source": "if (doc.containsKey('df_700')) {for (item in doc['df_700']) {if (item.containsKey('4')) {String fieldValue = item['4'].value;if (fieldValue.equals('trl')) {return true;}}}} return false;"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

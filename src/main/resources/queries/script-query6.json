@@ -1,0 +1,15 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "script": {
+            "script": {
+              "source": "int count = 0; for (item in doc['df_700']) { if (item.4 == 'trl') { count += 1; } if (count >= 2) { return true; } } return false;"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

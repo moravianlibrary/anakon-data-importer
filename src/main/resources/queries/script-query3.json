@@ -1,0 +1,15 @@
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "script": {
+            "script": {
+              "source": "int count = 0; if (doc.containsKey('df_700')) { for (item in doc['df_700']) { if (item.containsKey('4') && item['4'] == 'trl') { count += 1; } if (count >= 1) { return true; } } } return false;"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
