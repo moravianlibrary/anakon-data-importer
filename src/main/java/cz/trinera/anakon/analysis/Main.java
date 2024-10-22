@@ -43,34 +43,125 @@ public class Main {
 
             //countM21tRecords("kand.txt");
             //processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
-            processM21tFile(es, "slavoj.txt", "slavoj"); // 51 736 záznamů (670 chybných)
+            //processM21tFile(es, "mkbohumin.txt", "mkbohumin"); //  53 698 záznamů (889 chybných)s
+            //processM21tFile(es, "mkbrec.txt", "mkbrec"); //  96 469 záznamů (177 chybných)
+            //processM21tFile(es, "mkchocen.txt", "mkchocen"); // 10 147 záznamů (1 651 chybných)
+            //processM21tFile(es, "mkchrudim.txt", "mkchrudim"); // 100 572 záznamů (9 chybných)
+            //processM21tFile(es, "mkdb.txt", "mkdb"); // 15 465 záznamů (2 chybných)
+            //processM21tFile(es, "mkdobra.txt", "mkdobra"); // 16 393 záznamů (23 chybných)
+            //processM21tFile(es, "mkhavirov.txt", "mkhavirov"); // 99 602 záznamů (90 chybných)
+            //processM21tFile(es, "mklit.txt", "mklit"); // 68 864 záznamů (583 chybných)
+            //processM21tFile(es, "mknp.txt", "mknp"); // 31 021 záznamů (1 chybných)
+            //processM21tFile(es, "mkstrak.txt", "mkstrak"); // 90 839 záznamů (41 chybných)
+            //processM21tFile(es, "rkka.txt", "rkka"); //  120 636 záznamů (58 chybných)
+            //processM21tFile(es, "slavoj.txt", "slavoj"); // 51 736 záznamů (670 chybných)
+            //processM21tFile(es, "queer.txt", "queer"); // 501 záznamů (1 chybných)
 
             //TODO: format, kde je kazdy zaznam prefixovany ID
             /*
+            processM21tFile(es, "archbib.txt", "archbib"); // ? záznamů (? chybných)
+            processM21tFile(es, "auth.txt", "auth"); // ? záznamů (? chybných)
+            processM21tFile(es, "bmc.txt", "bmc"); // ? záznamů (? chybných)
+            processM21tFile(es, "cbvk.txt", "cbvk"); // ? záznamů (? chybných)
             processM21tFile(es, "celitebib.txt", "celitebib"); // ? záznamů (? chybných)
+            processM21tFile(es, "cns.txt", "cns"); // ? záznamů (? chybných)
             processM21tFile(es, "cvgz.txt", "cvgz"); // ? záznamů (? chybných)
+            processM21tFile(es, "czhistbib.txt", "czhistbib"); // ? záznamů (? chybných)
+            processM21tFile(es, "czpb.txt", "czpb"); // ? záznamů (? chybných)
+            processM21tFile(es, "divabib.txt", "divabib"); // ? záznamů (? chybných)
+            processM21tFile(es, "envi.txt", "envi"); // ? záznamů (? chybných)
+            processM21tFile(es, "geobiblin.txt", "geobiblin"); // ? záznamů (? chybných)
+            processM21tFile(es, "geol.txt", "geol"); // ? záznamů (? chybných)
+            processM21tFile(es, "kbbb.txt", "kbbb"); // ? záznamů (? chybných)
+            processM21tFile(es, "kfbz.txt", "kfbz"); // ? záznamů (? chybných)
+            processM21tFile(es, "kjdpb.txt", "kjdpb"); // ? záznamů (? chybných)
+            processM21tFile(es, "kjm.txt", "kjm"); // ? záznamů (? chybných)
+            processM21tFile(es, "kkdvy.txt", "kkdvy"); // ? záznamů (? chybných)
+            processM21tFile(es, "kkkv.txt", "kkkv"); // ? záznamů (? chybných)
+            processM21tFile(es, "kkl.txt", "kkl"); // ? záznamů (? chybných)
+            processM21tFile(es, "kkpc.txt", "kkpc"); // ? záznamů (? chybných)
+            processM21tFile(es, "kkvy.txt", "kkvy"); // ? záznamů (? chybných)
+            processM21tFile(es, "kmol.txt", "kmol"); // ? záznamů (? chybných)
+            processM21tFile(es, "knav.txt", "knav"); // ? záznamů (? chybných)
             processM21tFile(es, "knep.txt", "knep"); // ? záznamů (? chybných)
+            processM21tFile(es, "knihbib.txt", "knihbib"); // ? záznamů (? chybných)
+            processM21tFile(es, "knihkm.txt", "knihkm"); // ? záznamů (? chybných)
+            processM21tFile(es, "knir.txt", "knir"); // ? záznamů (? chybných)
+            processM21tFile(es, "kvkl.txt", "kvkl"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkben.txt", "mkben"); // ? záznamů (? chybných)
             processM21tFile(es, "mkboskovic.txt", "mkboskovic"); // ? záznamů (? chybných)
             processM21tFile(es, "mkcaslav.txt", "mkcaslav"); // ? záznamů (? chybných)
             processM21tFile(es, "mkcheb.txt", "mkcheb"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkchodov.txt", "mkchodov"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkchom.txt", "mkchom"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkck.txt", "mkck"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkcl.txt", "mkcl"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkfm.txt", "mkfm"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkfpr.txt", "mkfpr"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkhl.txt", "mkhl"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkhod.txt", "mkhod"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkhol.txt", "mkhol"); // ? záznamů (? chybných)
             processM21tFile(es, "mkjar.txt", "mkjar"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkjh.txt", "mkjh"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkjicin.txt", "mkjicin"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkjihlava.txt", "mkjihlava"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkkh.txt", "mkkh"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkkl.txt", "mkkl"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkklat.txt", "mkklat"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkklimkovice.txt", "mkklimkovice"); // ? záznamů (? chybných)
             processM21tFile(es, "mkkolin.txt", "mkkolin"); // ? záznamů (? chybných)
             processM21tFile(es, "mkmil.txt", "mkmil"); // ? záznamů (? chybných)
             processM21tFile(es, "mkmilovice.txt", "mkmilovice"); // ? záznamů (? chybných)
             processM21tFile(es, "mkml.txt", "mkml"); // ? záznamů (? chybných)
             processM21tFile(es, "mkmost.txt", "mkmost"); // ? záznamů (? chybných)
-            processM21tFile(es, "mkmt.txt", "mkmt"); // ? záznamů (? chybných)
+            processM21tFile(es, "mknbk.txt", "mknbk"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkneratovice.txt", "mkneratovice"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkor.txt", "mkor"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkostrov.txt", "mkostrov"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkpel.txt", "mkpel"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkpisek.txt", "mkpisek"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkplzen.txt", "mkplzen"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkpr.txt", "mkpr"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkricany.txt", "mkricany"); // ? záznamů (? chybných)
+            processM21tFile(es, "mksem.txt", "mksem"); // ? záznamů (? chybných)
+            processM21tFile(es, "mksvit.txt", "mksvit"); // ? záznamů (? chybných)
+            processM21tFile(es, "mktnv.txt", "mktnv"); // ? záznamů (? chybných)
             processM21tFile(es, "mktrebic.txt", "mktrebic"); // ? záznamů (? chybných)
+            processM21tFile(es, "mktri.txt", "mktri"); // ? záznamů (? chybných)
+            processM21tFile(es, "mktrut.txt", "mktrut"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkuo.txt", "mkuo"); // ? záznamů (? chybných)
             processM21tFile(es, "mkvalmez.txt", "mkvalmez"); // ? záznamů (? chybných)
             processM21tFile(es, "mkzn.txt", "mkzn"); // ? záznamů (? chybných)
+            processM21tFile(es, "muzibib.txt", "muzibib"); // ? záznamů (? chybných)
+            processM21tFile(es, "mvk.txt", "mvk"); // ? záznamů (? chybných)
+            processM21tFile(es, "nacr.txt", "nacr"); // ? záznamů (? chybných)
+            processM21tFile(es, "nkp.txt", "nkp", "NKP002"); // ? záznamů (? chybných)
+            processM21tFile(es, "nlk.txt", "nlk"); // ? záznamů (? chybných)
+            processM21tFile(es, "npmk.txt", "npmk"); // ? záznamů (? chybných)
+            processM21tFile(es, "ntk.txt", "ntk"); // ? záznamů (? chybných)
+            processM21tFile(es, "okpb.txt", "okpb"); // ? záznamů (? chybných)
+            processM21tFile(es, "pkjak.txt", "pkjak"); // ? záznamů (? chybných)
+            processM21tFile(es, "slk.txt", "slk"); // ? záznamů (? chybných)
             processM21tFile(es, "stt.txt", "stt"); // ? záznamů (? chybných)
+            processM21tFile(es, "svkhk.txt", "svkhk"); // ? záznamů (? chybných)
+            processM21tFile(es, "svkkl.txt", "svkkl"); // ? záznamů (? chybných)
+            processM21tFile(es, "tre.txt", "tre"); // ? záznamů (? chybných)
+            processM21tFile(es, "upv.txt", "upv"); // ? záznamů (? chybných)
             */
 
             //TODO: namichane zaznamy (s prefixem, bez)
             //processM21tFile(es, "mkturnov.txt", "mkturnov"); // ? záznamů (? chybných)
+            //processM21tFile(es, "mkmt.txt", "mkmt"); // ? záznamů (? chybných)
+
+            //TODO: dokonce 1-2 identifikatory v prefixu
+            //anl.txt
 
             //TODO: co s tim, neco binarniho
+            //svkos.txt
             //svkpk.txt
+            //uzei.txt
+            //vkol.txt
+            //vkta.txt
             //vse.txt
 
             File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
@@ -193,9 +284,9 @@ public class Main {
         MarcTxtToMarcXmlConvertor convertor = new MarcTxtToMarcXmlConvertor();
         File txtFile = new File(txtFileName);
         File xmlFile = new File(txtFileName + ".xml");
-        if (xmlFile.exists()) {
+        /*if (xmlFile.exists()) {
             xmlFile.delete();
-        }
+        }*/
         if (!xmlFile.exists()) {
             convertor.convert(txtFile, xmlFile);
         }
