@@ -39,7 +39,7 @@ public class Main {
             //countM21bRecords("mzk01.m21");
 
             //countM21tRecords("kand.txt");
-            //processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů
+            processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
 
             File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
             File schemaOut = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
@@ -156,8 +156,10 @@ public class Main {
         MarcXmlParser parser = new MarcXmlParser();
         File txtFile = new File(txtFileName);
         File xmlFile = new File(txtFileName + ".xml");
+        /*if (xmlFile.exists()) {
+            xmlFile.delete();
+        }*/
         if (!xmlFile.exists()) {
-            System.out.println("Converting text file to xml file");
             parser.convertMarcTxtFileToMarcXmlFile(txtFile, xmlFile);
         }
         //TODO: convert marc xml (possibly to marc21 binary) and then import to elasticsearch
