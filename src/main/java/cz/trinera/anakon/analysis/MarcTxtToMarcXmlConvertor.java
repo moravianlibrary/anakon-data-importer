@@ -103,6 +103,9 @@ public class MarcTxtToMarcXmlConvertor {
     }
 
     private DataField extractDatafield(String value) throws DataFormatException {
+        if (value.length() < 5) {
+            throw new DataFormatException("Invalid datafield (too short): " + value);
+        }
         DataField dataField = new DataField();
         dataField.tag = value.substring(0, 3).trim();
         dataField.ind1 = value.charAt(3);

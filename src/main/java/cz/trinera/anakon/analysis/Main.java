@@ -42,7 +42,36 @@ public class Main {
             //countM21bRecords("mzk01.m21");
 
             //countM21tRecords("kand.txt");
-            processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
+            //processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
+            processM21tFile(es, "slavoj.txt", "slavoj"); // 51 736 záznamů (670 chybných)
+
+            //TODO: format, kde je kazdy zaznam prefixovany ID
+            /*
+            processM21tFile(es, "celitebib.txt", "celitebib"); // ? záznamů (? chybných)
+            processM21tFile(es, "cvgz.txt", "cvgz"); // ? záznamů (? chybných)
+            processM21tFile(es, "knep.txt", "knep"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkboskovic.txt", "mkboskovic"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkcaslav.txt", "mkcaslav"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkcheb.txt", "mkcheb"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkjar.txt", "mkjar"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkkolin.txt", "mkkolin"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkmil.txt", "mkmil"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkmilovice.txt", "mkmilovice"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkml.txt", "mkml"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkmost.txt", "mkmost"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkmt.txt", "mkmt"); // ? záznamů (? chybných)
+            processM21tFile(es, "mktrebic.txt", "mktrebic"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkvalmez.txt", "mkvalmez"); // ? záznamů (? chybných)
+            processM21tFile(es, "mkzn.txt", "mkzn"); // ? záznamů (? chybných)
+            processM21tFile(es, "stt.txt", "stt"); // ? záznamů (? chybných)
+            */
+
+            //TODO: namichane zaznamy (s prefixem, bez)
+            //processM21tFile(es, "mkturnov.txt", "mkturnov"); // ? záznamů (? chybných)
+
+            //TODO: co s tim, neco binarniho
+            //svkpk.txt
+            //vse.txt
 
             File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
             File schemaOut = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
@@ -152,6 +181,11 @@ public class Main {
         }
     }
 
+    private static void processM21tFile(ElasticHelper es, String fileInDirName, String libraryId) {
+        String defaultAlephBase = libraryId.toUpperCase() + "01";
+        processM21tFile(es, fileInDirName, libraryId, defaultAlephBase);
+    }
+
     private static void processM21tFile(ElasticHelper es, String fileInDirName, String libraryId, String alephBase) {
         String txtFileName = M21T_INPUT_FILE_DIR + fileInDirName;
         logger.info("Processing Marc21 records from text file " + txtFileName);
@@ -159,9 +193,9 @@ public class Main {
         MarcTxtToMarcXmlConvertor convertor = new MarcTxtToMarcXmlConvertor();
         File txtFile = new File(txtFileName);
         File xmlFile = new File(txtFileName + ".xml");
-        /*if (xmlFile.exists()) {
+        if (xmlFile.exists()) {
             xmlFile.delete();
-        }*/
+        }
         if (!xmlFile.exists()) {
             convertor.convert(txtFile, xmlFile);
         }
