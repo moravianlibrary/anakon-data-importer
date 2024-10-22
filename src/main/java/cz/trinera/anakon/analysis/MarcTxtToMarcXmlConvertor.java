@@ -98,7 +98,7 @@ public class MarcTxtToMarcXmlConvertor {
         if (value.length() < 2) {
             return "";
         } else {
-            return value.substring(2);
+            return santizeStringForXml(value.substring(2));
         }
     }
 
@@ -123,11 +123,19 @@ public class MarcTxtToMarcXmlConvertor {
             if (!part.isEmpty()) {
                 SubField subField = new SubField();
                 subField.code = part.charAt(0);
-                subField.value = part.substring(1);
+                subField.value = santizeStringForXml(part.substring(1));
                 results.add(subField);
             }
         }
         return results;
+    }
+
+    private String santizeStringForXml(String string) {
+        return string.replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll("\"", "&quot;")
+                .replaceAll("'", "&apos;");
     }
 
     private static class DataField {

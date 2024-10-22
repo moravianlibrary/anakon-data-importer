@@ -16,8 +16,11 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Logger;
 
 public class ElasticHelper {
+
+    Logger logger = Logger.getLogger(ElasticHelper.class.getName());
 
     private final String indexName;
     private final EsConfig esConfig;
@@ -82,6 +85,7 @@ public class ElasticHelper {
 
     public void close() {
         try {
+            logger.info("Closing ElasticHelper");
             restClient.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -129,7 +133,7 @@ public class ElasticHelper {
         //System.out.println("Stav Elasticsearch:");
         //System.out.println(EntityUtils.toString(restClient.performRequest(new Request("GET", "/")).getEntity()));
 
-        System.out.println("Počet záznamů podle instituce:");
+        logger.info("Počet záznamů podle instituce:");
         String esQueryJson = "{" + "  'aggs': {" + "    'by-institution': {" + "      'terms': {" + "        'field': 'institution_code.keyword'" + "      }" + "    }" + "  }," + "  'size': 0" + "}";
         JSONObject bodyJson = new JSONObject(esQueryJson);
         Request request = new Request("POST", "/" + indexName + "/_search/");
@@ -143,9 +147,9 @@ public class ElasticHelper {
             String institutionCode = ((JSONObject) bucket).getString("key");
             int count = ((JSONObject) bucket).getInt("doc_count");
             total.addAndGet(count);
-            System.out.println(String.format("%s: %,d", institutionCode, count));
+            logger.info(String.format("%s: %,d", institutionCode, count));
         });
-        System.out.println(String.format("celkem: %,d", total.get()));
+        logger.info(String.format("celkem: %,d", total.get()));
     }
 
     public JSONObject search(JSONObject queryJson) throws IOException {
@@ -188,7 +192,7 @@ public class ElasticHelper {
     }
 
     public void deleteIndex() throws IOException {
-        System.out.println("deleting index " + indexName);
+        logger.info("deleting index " + indexName);
         try {
             Request request = new Request("DELETE", "/" + indexName);
             Response response = restClient.performRequest(request);

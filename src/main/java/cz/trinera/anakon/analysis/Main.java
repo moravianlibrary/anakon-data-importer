@@ -203,7 +203,7 @@ public class Main {
 
         // Format the output as "HH:mm:ss"
         String formatted = String.format("%02d:%02d:%02d", hours, minutes, seconds);
-        System.out.println("Duration: " + formatted);
+        logger.info("Duration: " + formatted);
     }
 
     private static void indexRecord(ElasticHelper es, Record record, String libraryId, String alephBase) {

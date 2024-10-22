@@ -1017,7 +1017,7 @@
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
-      <subfield code="a">14(100)"04/14"</subfield>
+      <subfield code="a">14(100)&quot;04/14&quot;</subfield>
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
@@ -1146,7 +1146,7 @@
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
-      <subfield code="a">14(100)"15/20"</subfield>
+      <subfield code="a">14(100)&quot;15/20&quot;</subfield>
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
@@ -1389,7 +1389,7 @@
       <subfield code="2">rdacarrier</subfield>
     </datafield>
     <datafield tag="500" ind1=" " ind2=" ">
-      <subfield code="a">"Západočeská galerie v Plzni, výstavní síň "13", 20.2.-10.5.2020"--Tiráž</subfield>
+      <subfield code="a">&quot;Západočeská galerie v Plzni, výstavní síň &quot;13&quot;, 20.2.-10.5.2020&quot;--Tiráž</subfield>
     </datafield>
     <datafield tag="500" ind1=" " ind2=" ">
       <subfield code="a">Výstava byla připravena ve spolupráci s Národní galerií v Praze k tématu 40. ročníku plzeňského mezioborového sympozia k problematice 19. století Od práce k zábavě: volný čas v české kultuře 19. století, Plzeň, 20.-22. února 2020</subfield>
@@ -1444,7 +1444,7 @@
       <subfield code="2">czenas</subfield>
     </datafield>
     <datafield tag="710" ind1="2" ind2=" ">
-      <subfield code="a">Výstavní síň "13" (Plzeň, Česko)</subfield>
+      <subfield code="a">Výstavní síň &quot;13&quot; (Plzeň, Česko)</subfield>
       <subfield code="7">pna2005285406</subfield>
       <subfield code="4">orm</subfield>
     </datafield>
@@ -2335,7 +2335,7 @@
     </datafield>
     <datafield tag="260" ind1=" " ind2=" ">
       <subfield code="a">Jinočany :</subfield>
-      <subfield code="b">H & H,</subfield>
+      <subfield code="b">H &amp; H,</subfield>
       <subfield code="c">2000</subfield>
     </datafield>
     <datafield tag="300" ind1=" " ind2=" ">
@@ -2439,7 +2439,7 @@
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
-      <subfield code="a">82"15/17"</subfield>
+      <subfield code="a">82&quot;15/17&quot;</subfield>
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
@@ -4124,7 +4124,7 @@
       <subfield code="a">Obsahuje bibliografii a rejstřík</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Teologická studie interpretuje průběh procesu "mizení Boha" v evropském myšlení od starozákonního období až po současné vědecké objevy.</subfield>
+      <subfield code="a">Teologická studie interpretuje průběh procesu &quot;mizení Boha&quot; v evropském myšlení od starozákonního období až po současné vědecké objevy.</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
       <subfield code="a">Víra v Boha, jenž vládne vesmíru mocných sil, přináší člověku jistou míru bezpečí a tak činí jeho život snesitelným. Americký teolog však zdůrazňuje skutečnost, že Bůh již v samotné Bibli ustupoval do pozadí a lidská bytost zůstávala ve svém tázání osamocena. Tento trend se v průběhu staletí (např. Nietzsche, Dostojevskij, současná věda) dále prohlubuje... Rozšíření pocitu nepřítomnosti Boha přispělo ke vzniku prožitku lidské nejistoty a zranitelnosti! Řešení kritické situace spočívá ve formování morálního systému, který zaručí další vývoj lidského druhu. Pc. L6b</subfield>
@@ -4307,7 +4307,7 @@
       <subfield code="a">Obsahuje bibliografii, bibliografické odkazy a rejstřík</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Druhé vydání významné práce V. Černého, která nás seznamuje s východisky a vlivy české milostné lyriky. První kapitola je o zrodu trubadurské poezie v jihofrancouzské Okcitánii, o jejím šíření do Itálie, do Hispanie a následně do Německa, odkud se dostala i do Čech v podobě Minnesangu. Další oddíly knihy podrobně mapují zrod české milostné písně a její osamostatnění. Studie je protkána řadou ukázek, na kterých je ukázán vývoj žánru po tři století jeho funkčního života, až po jeho zánik. Text o staročeské milostné lyrice je doplněn kritickým rozborem skladby "Staročeský Mastičkář" a studií o tvorbě kleriků (studentů) tzv. bonifantech. Kniha je edičně kvalitně zpracovaná: nechybí přehled použité literatury, poznámky ani věcný rejstřík. VZ 20000515 dandao</subfield>
+      <subfield code="a">Druhé vydání významné práce V. Černého, která nás seznamuje s východisky a vlivy české milostné lyriky. První kapitola je o zrodu trubadurské poezie v jihofrancouzské Okcitánii, o jejím šíření do Itálie, do Hispanie a následně do Německa, odkud se dostala i do Čech v podobě Minnesangu. Další oddíly knihy podrobně mapují zrod české milostné písně a její osamostatnění. Studie je protkána řadou ukázek, na kterých je ukázán vývoj žánru po tři století jeho funkčního života, až po jeho zánik. Text o staročeské milostné lyrice je doplněn kritickým rozborem skladby &quot;Staročeský Mastičkář&quot; a studií o tvorbě kleriků (studentů) tzv. bonifantech. Kniha je edičně kvalitně zpracovaná: nechybí přehled použité literatury, poznámky ani věcný rejstřík. VZ 20000515 dandao</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
       <subfield code="a">Literárněhistorická studie o kořenech a vývoji staročeské milostné lyriky plus menší práce o Mastičkáři a bonifantech.</subfield>
@@ -4437,7 +4437,7 @@
       <subfield code="a">Rekapitulace: Zdeněk Pírek</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Monografická brožurka, která hodnotí dílo praktického pedagoga, organizátora a spisovatele pro mládež k jeho šedesátinám v r. 1967. Zachycuje několik výrazných publikovaných kritik a charakteristik Foglarovy činnosti sezákladními rysy jeho metody a prvky jeho soustavy (Zase zní Píseň úplňku), politické pozadí Foglarova odmlčení téměř na dvě desítiletí (Neuveřejněná anketa) a tematicky utříděný pohled na autorovu pedagogickou, organizátorskou aspisovatelskou činnost (např. Naše tábory, Mladý hlasatel a Vpřed, Foglarovy čtenářské kluby, Bobříci mají tuhý život). Autor na jednom místě o Foglarovi říká: "Asi jsme neměli a nemáme spisovatele, který by byl pro chlapce aděvčata tak "lidový", tak populární, tak "jejich"..."</subfield>
+      <subfield code="a">Monografická brožurka, která hodnotí dílo praktického pedagoga, organizátora a spisovatele pro mládež k jeho šedesátinám v r. 1967. Zachycuje několik výrazných publikovaných kritik a charakteristik Foglarovy činnosti sezákladními rysy jeho metody a prvky jeho soustavy (Zase zní Píseň úplňku), politické pozadí Foglarova odmlčení téměř na dvě desítiletí (Neuveřejněná anketa) a tematicky utříděný pohled na autorovu pedagogickou, organizátorskou aspisovatelskou činnost (např. Naše tábory, Mladý hlasatel a Vpřed, Foglarovy čtenářské kluby, Bobříci mají tuhý život). Autor na jednom místě o Foglarovi říká: &quot;Asi jsme neměli a nemáme spisovatele, který by byl pro chlapce aděvčata tak &quot;lidový&quot;, tak populární, tak &quot;jejich&quot;...&quot;</subfield>
     </datafield>
     <datafield tag="600" ind1="1" ind2="4">
       <subfield code="a">Foglar, Jaroslav,</subfield>
@@ -5392,7 +5392,7 @@
       <subfield code="a">Obsahuje bibliografii</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Kniha stručných obsahů děl světové i české literatury od nejstarších literárních památek až po současnost navazuje na "Literární obsahy (nejen) pro maturanty".</subfield>
+      <subfield code="a">Kniha stručných obsahů děl světové i české literatury od nejstarších literárních památek až po současnost navazuje na &quot;Literární obsahy (nejen) pro maturanty&quot;.</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
       <subfield code="a">V chronologickém sledu jsou uváděna díla, starověké, středověké, renesanční, klasicistické, romantické a realistické literatury. Podrobněji a s širším záběrem jsou zmiňována díla vzniklá ve 20. století. Vždy je uvedeno několik řádků o autorovi, vyjmenována jsou pouze jeho nejznámější díla a většinou u jednoho či dvou je připojen také obsah. Výběr autorů a děl, zejména z 20. stol., je značně neúplný a subjektivní. X1c6, X2a1 Bruckovz</subfield>
@@ -7480,7 +7480,7 @@
       <subfield code="c">21 cm</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Paměti filmového dokumentaristy Václava Táborského, žijícího od roku 1968 v Kanadě. V podtitulu avizované "veselé historky českého filmaře doma i v cizině" skutečně zpřítomňují přehršel více či méně zajímavých situací z natáčení. Oživená paměť Václava Táborského se zaměřuje nejen na léta před emigrací, kdy autor pracoval jako filmař, ale i na život v Kanadě, kde působí jako pedagog na filmové škole. VZ 20000614 OCH S4a1h PRAMÁTI(piktogram)</subfield>
+      <subfield code="a">Paměti filmového dokumentaristy Václava Táborského, žijícího od roku 1968 v Kanadě. V podtitulu avizované &quot;veselé historky českého filmaře doma i v cizině&quot; skutečně zpřítomňují přehršel více či méně zajímavých situací z natáčení. Oživená paměť Václava Táborského se zaměřuje nejen na léta před emigrací, kdy autor pracoval jako filmař, ale i na život v Kanadě, kde působí jako pedagog na filmové škole. VZ 20000614 OCH S4a1h PRAMÁTI(piktogram)</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
       <subfield code="a">Vzpomínky filmového režiséra Václava Táborského.</subfield>
@@ -7952,7 +7952,7 @@
       <subfield code="v">sv. 14</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">V první části knihy se autor, terapeut těžce narušených dětí, zabývá významem dětské literatury, především pohádky jako jedinečného uměleckého tvaru, jehož hlavním úkolem je pomoci dítěti nalézt vlastní identitu, nalézt životní smysl.Dítě se seznamuje prostřednictvím pohádky s hnutími v sobě. Autor nahlíží vztah dítě -rodič, z mnoha různých pohledů (oidipská krize, projekce a identifikace).Druhá část "V pohádkové zemi" přináší rozbor a výklad pohádek: Jeníček a Mařenka,Honza a fazolka, Sněhurka, Šípková Růženka, Červená Karkulka, Zlatovláska a tři medvědi, pozornost věnuje také okruhu pohádek se zvířecím ženichem.Kniha obsahuje rozsáhlý seznam literatury o pohádkách (soupis citací i další díla z této oblasti), je doplněna rejstříkem.L2a1 rehakovj</subfield>
+      <subfield code="a">V první části knihy se autor, terapeut těžce narušených dětí, zabývá významem dětské literatury, především pohádky jako jedinečného uměleckého tvaru, jehož hlavním úkolem je pomoci dítěti nalézt vlastní identitu, nalézt životní smysl.Dítě se seznamuje prostřednictvím pohádky s hnutími v sobě. Autor nahlíží vztah dítě -rodič, z mnoha různých pohledů (oidipská krize, projekce a identifikace).Druhá část &quot;V pohádkové zemi&quot; přináší rozbor a výklad pohádek: Jeníček a Mařenka,Honza a fazolka, Sněhurka, Šípková Růženka, Červená Karkulka, Zlatovláska a tři medvědi, pozornost věnuje také okruhu pohádek se zvířecím ženichem.Kniha obsahuje rozsáhlý seznam literatury o pohádkách (soupis citací i další díla z této oblasti), je doplněna rejstříkem.L2a1 rehakovj</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
       <subfield code="a">Významný profesor psychologie a psychiatrie předkládá na základě psychoanalýzy výklad hlubšího významu pohádek.</subfield>
@@ -8380,7 +8380,7 @@
     </datafield>
     <datafield tag="260" ind1=" " ind2=" ">
       <subfield code="a">Brno :</subfield>
-      <subfield code="b">Barrister & Principal,</subfield>
+      <subfield code="b">Barrister &amp; Principal,</subfield>
       <subfield code="c">2000</subfield>
     </datafield>
     <datafield tag="300" ind1=" " ind2=" ">
@@ -8474,7 +8474,7 @@
       <subfield code="y">20th century</subfield>
     </datafield>
     <datafield tag="650" ind1="0" ind2="9">
-      <subfield code="a">exiles' writings</subfield>
+      <subfield code="a">exiles&apos; writings</subfield>
       <subfield code="y">20th century</subfield>
     </datafield>
     <datafield tag="651" ind1=" " ind2="7">
@@ -9084,7 +9084,7 @@
       <subfield code="4">aut</subfield>
     </datafield>
     <datafield tag="245" ind1="1" ind2="0">
-      <subfield code="a">Dům "U bílého beránka" a historie sousedních domů, paláců a zahrad Valdštejnské ulice na Malé Straně /</subfield>
+      <subfield code="a">Dům &quot;U bílého beránka&quot; a historie sousedních domů, paláců a zahrad Valdštejnské ulice na Malé Straně /</subfield>
       <subfield code="c">napsal Karel Chytil</subfield>
     </datafield>
     <datafield tag="260" ind1=" " ind2=" ">
@@ -9766,7 +9766,7 @@
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
-      <subfield code="a">82.02"1905/1925"</subfield>
+      <subfield code="a">82.02&quot;1905/1925&quot;</subfield>
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
@@ -9911,13 +9911,13 @@
       <subfield code="a">Kronika kulturního, vědeckého a společenského života ruské emigrace v Československé republice.</subfield>
       <subfield code="n">Díl I.,</subfield>
       <subfield code="p">1919-1929 =</subfield>
-      <subfield code="b">Chronika kul'turnoj, naučnoj i obščesvennoj žizni russkoj emigracii v Čechoslovackoj respublike.</subfield>
+      <subfield code="b">Chronika kul&apos;turnoj, naučnoj i obščesvennoj žizni russkoj emigracii v Čechoslovackoj respublike.</subfield>
       <subfield code="n">Tom I,</subfield>
       <subfield code="p">1919-1929 /</subfield>
       <subfield code="c">[kolektiv zpracovatelů] ; pod redakcí L. Běloševské</subfield>
     </datafield>
     <datafield tag="246" ind1="1" ind2="1">
-      <subfield code="a">Chronika kul'turnoj, naučnoj i obščesvennoj žizni russkoj emigracii v Čechoslovackoj respublike.</subfield>
+      <subfield code="a">Chronika kul&apos;turnoj, naučnoj i obščesvennoj žizni russkoj emigracii v Čechoslovackoj respublike.</subfield>
       <subfield code="n">Tom I,</subfield>
       <subfield code="p">1919-1929</subfield>
     </datafield>
@@ -11137,7 +11137,7 @@
     </datafield>
     <datafield tag="260" ind1=" " ind2=" ">
       <subfield code="a">Jinočany :</subfield>
-      <subfield code="b">H & H,</subfield>
+      <subfield code="b">H &amp; H,</subfield>
       <subfield code="c">2000</subfield>
     </datafield>
     <datafield tag="300" ind1=" " ind2=" ">
@@ -11410,7 +11410,7 @@
       <subfield code="a">Obsahuje bibliografii a rejstřík</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Editor pracoval na této netypické "čítance" téměř čtyřicet let a vznikl tak úctyhodný, nicméně v mnoha ohledech bizarní útvar, v němž v jedné řadě stojí amatéři, lidé prostomyslní či blázni, mezi nimiž se občas mihne náznak opravdového básnického umění. Jednotlivé autory se Wernisch, pokud to bylo možné, pokusil představit stručnými medailony, v nichž uvádí základní životopisná data a údaje o jejich literární činnosti.</subfield>
+      <subfield code="a">Editor pracoval na této netypické &quot;čítance&quot; téměř čtyřicet let a vznikl tak úctyhodný, nicméně v mnoha ohledech bizarní útvar, v němž v jedné řadě stojí amatéři, lidé prostomyslní či blázni, mezi nimiž se občas mihne náznak opravdového básnického umění. Jednotlivé autory se Wernisch, pokud to bylo možné, pokusil představit stručnými medailony, v nichž uvádí základní životopisná data a údaje o jejich literární činnosti.</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
       <subfield code="a">Rozsáhlá antologie představuje téměř 600 neznámých adeptů básnického řemesla, tvořících v letech 1850 až 1940.</subfield>
@@ -12116,7 +12116,7 @@
     </datafield>
     <datafield tag="260" ind1=" " ind2=" ">
       <subfield code="a">Brno :</subfield>
-      <subfield code="b">Barrister & Principal,</subfield>
+      <subfield code="b">Barrister &amp; Principal,</subfield>
       <subfield code="c">2000</subfield>
     </datafield>
     <datafield tag="300" ind1=" " ind2=" ">
@@ -12124,7 +12124,7 @@
       <subfield code="c">21 cm</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Glosy, úvahy a komentáře. Kritické, vtipné, břitké. Autor se nevyjadřuje pouze ke konkrétním událostem, ale zamýšlí se i nad kulturními tradicemi, stereotypy a klišé. Text je hustě "zalidněn". Nicovaz</subfield>
+      <subfield code="a">Glosy, úvahy a komentáře. Kritické, vtipné, břitké. Autor se nevyjadřuje pouze ke konkrétním událostem, ale zamýšlí se i nad kulturními tradicemi, stereotypy a klišé. Text je hustě &quot;zalidněn&quot;. Nicovaz</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
       <subfield code="a">Práce má podobu kalendáře věnovaného významným událostem kulturního a společenského života v České republice v r. 2000.</subfield>
@@ -12241,7 +12241,7 @@
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
-      <subfield code="a">94(100)"1914/1918"</subfield>
+      <subfield code="a">94(100)&quot;1914/1918&quot;</subfield>
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
@@ -12696,7 +12696,7 @@
       <subfield code="a">Soubor čtyř psychologizujících esejů o dílech Proces a Zámek z ruky německy píšící české autorky.</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Svou pozornost autorka zaměřuje na otázky vztahu subjektu a společnosti prosazující se vůči němu mocensky. V první eseji autorka představuje román Proces jako projekci strachu z vyvržení ze společnosti a srovnává řešení vztahu sociální integrace v primitivních společnostech a v románě. Navazující, myšlenkově nejsložitější psychologizující esej "Proces jako model geneze paranoidního systému", ukazuje, jak společenská moc svými manipulacemi dovádí jedince do paranoidního stavu. V textu Zámek jako diskurs autorka ukazuje, že vesničané - čili společnost - jsou sami hybateli mechanismu svého útlaku (zámku). Posledním textem je pokus čtyřmi variantami domyslet epizodu z románu Zámek, v níž se rodina sama, na základě očekávání trestu za pomyslnou vinu, vyvrhne ze společnosti. vavrovak</subfield>
+      <subfield code="a">Svou pozornost autorka zaměřuje na otázky vztahu subjektu a společnosti prosazující se vůči němu mocensky. V první eseji autorka představuje román Proces jako projekci strachu z vyvržení ze společnosti a srovnává řešení vztahu sociální integrace v primitivních společnostech a v románě. Navazující, myšlenkově nejsložitější psychologizující esej &quot;Proces jako model geneze paranoidního systému&quot;, ukazuje, jak společenská moc svými manipulacemi dovádí jedince do paranoidního stavu. V textu Zámek jako diskurs autorka ukazuje, že vesničané - čili společnost - jsou sami hybateli mechanismu svého útlaku (zámku). Posledním textem je pokus čtyřmi variantami domyslet epizodu z románu Zámek, v níž se rodina sama, na základě očekávání trestu za pomyslnou vinu, vyvrhne ze společnosti. vavrovak</subfield>
     </datafield>
     <datafield tag="600" ind1="1" ind2="7">
       <subfield code="a">Kafka, Franz,</subfield>
@@ -12911,11 +12911,11 @@
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
-      <subfield code="a">81'37</subfield>
+      <subfield code="a">81&apos;37</subfield>
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
-      <subfield code="a">81'27</subfield>
+      <subfield code="a">81&apos;27</subfield>
       <subfield code="2">MRF</subfield>
     </datafield>
     <datafield tag="080" ind1=" " ind2=" ">
@@ -12975,10 +12975,10 @@
       <subfield code="a">Obsahuje bibliografii</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Eseje se prostřednictvím kritiky pojmů v jednotlivých literárních textech snaží "uchopit skutečnost".</subfield>
+      <subfield code="a">Eseje se prostřednictvím kritiky pojmů v jednotlivých literárních textech snaží &quot;uchopit skutečnost&quot;.</subfield>
     </datafield>
     <datafield tag="520" ind1=" " ind2=" ">
-      <subfield code="a">Tématicky značně diferencované příspěvky (např. Lis, underground, Peroutka, Bělohradský) spojuje úsilí kriticky analyzovat jazyk konkrétních textů. Jedná se o ukázky praktického uplatnění metody, jež "kritikou slov" odhaluje fiktivní obrazy světa, v němž žijeme. Pc. R1a</subfield>
+      <subfield code="a">Tématicky značně diferencované příspěvky (např. Lis, underground, Peroutka, Bělohradský) spojuje úsilí kriticky analyzovat jazyk konkrétních textů. Jedná se o ukázky praktického uplatnění metody, jež &quot;kritikou slov&quot; odhaluje fiktivní obrazy světa, v němž žijeme. Pc. R1a</subfield>
     </datafield>
     <datafield tag="648" ind1=" " ind2="7">
       <subfield code="a">1918-1989</subfield>
