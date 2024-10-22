@@ -10,8 +10,11 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 public class Main {
+
+    private static final Logger logger = Logger.getLogger(Main.class.getName());
 
     static final String M21B_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/binary/";
     static final String M21T_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/text/";
@@ -27,8 +30,8 @@ public class Main {
     public static void main(String[] args) throws IOException {
         ElasticHelper es = null;
         try {
-            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
-            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
+            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
+            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
             es = new ElasticHelper(configFile);
             if (CLEAR_INDEX) {
                 es.clearIndex();
@@ -83,14 +86,15 @@ public class Main {
 
     private static void countM21bRecords(String fileInDirName) throws FileNotFoundException {
         String filename = M21B_INPUT_FILE_DIR + fileInDirName;
-        System.out.println("Counting Marc21 records from binary file " + filename);
+        logger.info("Counting Marc21 records from binary file " + filename);
         Marc4jParser parser = new Marc4jParser();
         parser.countRecords(filename);
     }
 
     private static void countM21tRecords(String fileInDirName) throws FileNotFoundException {
         String filename = M21T_INPUT_FILE_DIR + fileInDirName;
-        System.out.println("Counting Marc21 records from text file " + filename);
+        logger.info("Counting Marc21 records from text file " + filename);
+
         //read file line by line
         int recordCounter = 0;
         BufferedReader reader;
@@ -149,22 +153,43 @@ public class Main {
     }
 
     private static void processM21tFile(ElasticHelper es, String fileInDirName, String libraryId, String alephBase) {
-        System.out.println();
         String txtFileName = M21T_INPUT_FILE_DIR + fileInDirName;
-        System.out.println("Processing Marc21 records from text file " + txtFileName);
+        logger.info("Processing Marc21 records from text file " + txtFileName);
 
-        MarcTxtToMarcXmlConvertor parser = new MarcTxtToMarcXmlConvertor();
+        MarcTxtToMarcXmlConvertor convertor = new MarcTxtToMarcXmlConvertor();
         File txtFile = new File(txtFileName);
         File xmlFile = new File(txtFileName + ".xml");
         /*if (xmlFile.exists()) {
             xmlFile.delete();
         }*/
         if (!xmlFile.exists()) {
-            parser.convert(txtFile, xmlFile);
+            convertor.convert(txtFile, xmlFile);
         }
-        //TODO: convert marc xml (possibly to marc21 binary) and then import to elasticsearch
-
-
+        MarcXmlParser parser = new MarcXmlParser();
+        try {
+            int maxRecords = MAX_RECORDS_PER_FILE;
+            List<org.marc4j.marc.Record> records = parser.parseFile(xmlFile, maxRecords);
+            int counter = 0;
+            logger.info("Records in total: " + records.size());
+            for (org.marc4j.marc.Record record : records) {
+                if (!INDEX_RECORDS) {
+                    logger.info("INDEXING DISABLED: ignoring record #" + counter);
+                } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
+                    //System.out.println("Skipping record #" + counter);
+                } else {
+                    indexRecord(es, record, libraryId, alephBase);
+                }
+                counter++;
+                if (counter % PRINT_EVERY == 0) {
+                    logger.info("Processed " + counter + " records");
+                    printElapsedTime();
+                }
+            }
+            logger.info("Processed " + counter + " records");
+            printElapsedTime();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private static void printElapsedTime() {

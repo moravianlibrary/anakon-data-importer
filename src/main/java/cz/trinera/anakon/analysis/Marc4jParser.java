@@ -19,8 +19,11 @@ import java.io.InputStream;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class Marc4jParser {
+
+    private static final Logger logger = Logger.getLogger(Marc4jParser.class.getName());
 
     public int countRecords(String filename) throws FileNotFoundException {
         InputStream input = new FileInputStream(filename);
@@ -36,16 +39,16 @@ public class Marc4jParser {
             }
             recordCounter++;
             if (recordCounter % 1000 == 0) {
-                System.out.println("Processed " + recordCounter + " records");
+                logger.info("Processed " + recordCounter + " records");
             }
         }
-        System.out.println("Processed " + recordCounter + " records, " + invalidRecordCounter + " invalid records");
+        logger.info("Processed " + recordCounter + " records, " + invalidRecordCounter + " invalid records");
         return recordCounter;
     }
 
     public List<org.marc4j.marc.Record> parseFile(String filename, int maxRecords) throws FileNotFoundException {
+        logger.info("Parsing file " + filename);
         List<org.marc4j.marc.Record> results = new ArrayList<>();
-        //System.out.println("Parsing file " + filename);
         InputStream input = new FileInputStream(filename);
         MarcReader reader = new MarcStreamReader(input);
 

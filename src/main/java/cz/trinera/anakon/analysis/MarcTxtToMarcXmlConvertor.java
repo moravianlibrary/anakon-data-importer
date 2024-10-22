@@ -8,10 +8,10 @@ import java.util.zip.DataFormatException;
 
 public class MarcTxtToMarcXmlConvertor {
 
+    private static final Logger logger = Logger.getLogger(MarcTxtToMarcXmlConvertor.class.getName());
+
     private static final Integer MAX_RECORDS_TO_PROCESS = null;
     private static final Integer PRINT_PROGRESS_EVERY = 100;
-
-    Logger logger = Logger.getLogger(MarcTxtToMarcXmlConvertor.class.getName());
 
     public void convert(File inFile, File outFile) {
         logger.info("Converting file: " + inFile.getAbsolutePath() + " to: " + outFile.getAbsolutePath());
