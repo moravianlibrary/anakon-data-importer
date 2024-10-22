@@ -153,16 +153,18 @@ public class Main {
         String txtFileName = M21T_INPUT_FILE_DIR + fileInDirName;
         System.out.println("Processing Marc21 records from text file " + txtFileName);
 
-        MarcXmlParser parser = new MarcXmlParser();
+        MarcTxtToMarcXmlConvertor parser = new MarcTxtToMarcXmlConvertor();
         File txtFile = new File(txtFileName);
         File xmlFile = new File(txtFileName + ".xml");
         /*if (xmlFile.exists()) {
             xmlFile.delete();
         }*/
         if (!xmlFile.exists()) {
-            parser.convertMarcTxtFileToMarcXmlFile(txtFile, xmlFile);
+            parser.convert(txtFile, xmlFile);
         }
         //TODO: convert marc xml (possibly to marc21 binary) and then import to elasticsearch
+
+
     }
 
     private static void printElapsedTime() {

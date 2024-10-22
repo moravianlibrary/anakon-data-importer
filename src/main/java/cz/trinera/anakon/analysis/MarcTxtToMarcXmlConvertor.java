@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.logging.Logger;
 import java.util.zip.DataFormatException;
 
-public class MarcXmlParser {
+public class MarcTxtToMarcXmlConvertor {
 
     private static final Integer MAX_RECORDS_TO_PROCESS = null;
     private static final Integer PRINT_PROGRESS_EVERY = 100;
 
-    Logger logger = Logger.getLogger(MarcXmlParser.class.getName());
+    Logger logger = Logger.getLogger(MarcTxtToMarcXmlConvertor.class.getName());
 
-    public void convertMarcTxtFileToMarcXmlFile(File inFile, File outFile) {
+    public void convert(File inFile, File outFile) {
         logger.info("Converting file: " + inFile.getAbsolutePath() + " to: " + outFile.getAbsolutePath());
         try (BufferedReader reader = new BufferedReader(new FileReader(inFile));
              BufferedWriter writer = new BufferedWriter(new FileWriter(outFile))) {
