@@ -1,5 +1,6 @@
 package cz.trinera.anakon;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -7,6 +8,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardOpenOption;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class FileUtils {
 
@@ -22,12 +25,83 @@ public class FileUtils {
         }
     }
 
-    public static void writeJsonToFile(JSONObject jsonObject, File file) {
+    public static void writeJsonToFile(JSONObject jsonObject, File file, boolean sort) {
         try {
-            String jsonString = jsonObject.toString(4);  // 4 is the number of spaces for indentation
+            int indentFactor = 2;
+            String jsonString = sort ? sortedToString(jsonObject, indentFactor) : jsonObject.toString(indentFactor);
+            if (!file.exists()) {
+                file.delete();
+            }
             Files.write(file.toPath(), jsonString.getBytes(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
+
+    // Custom method to convert sorted JSONObject to string
+    public static String sortedToString(JSONObject jsonObject, int indentFactor) {
+        return sortedToString(jsonObject, indentFactor, 0);
+    }
+
+    // Helper method for recursion with indent management
+    private static String sortedToString(JSONObject jsonObject, int indentFactor, int currentIndent) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("{\n");
+
+        // Sort the keys using TreeMap
+        Map<String, Object> sortedMap = new TreeMap<>();
+        jsonObject.keySet().forEach(key -> sortedMap.put(key, jsonObject.get(key)));
+
+        // Iterate through the sorted keys and construct the string
+        String indent = " ".repeat(currentIndent + indentFactor);
+        String delimiter = "";
+
+        for (Map.Entry<String, Object> entry : sortedMap.entrySet()) {
+            sb.append(delimiter);  // Add comma after each key-value pair
+            sb.append(indent).append("\"").append(entry.getKey()).append("\": ");
+
+            Object value = entry.getValue();
+            if (value instanceof JSONObject) {
+                sb.append(sortedToString((JSONObject) value, indentFactor, currentIndent + indentFactor));
+            } else if (value instanceof JSONArray) {
+                sb.append(sortedJSONArrayToString((JSONArray) value, indentFactor, currentIndent + indentFactor));
+            } else if (value instanceof String) {
+                sb.append("\"").append(value).append("\"");
+            } else {
+                sb.append(value);  // For other types like numbers or booleans
+            }
+            delimiter = ",\n";  // Add delimiter for next entry
+        }
+        sb.append("\n").append(" ".repeat(currentIndent)).append("}");
+
+        return sb.toString();
+    }
+
+    // Custom method for handling sorted JSONArrays
+    private static String sortedJSONArrayToString(JSONArray array, int indentFactor, int currentIndent) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[\n");
+
+        String indent = " ".repeat(currentIndent + indentFactor);
+        String delimiter = "";
+
+        for (int i = 0; i < array.length(); i++) {
+            sb.append(delimiter);
+            Object value = array.get(i);
+            if (value instanceof JSONObject) {
+                sb.append(indent).append(sortedToString((JSONObject) value, indentFactor, currentIndent + indentFactor));
+            } else if (value instanceof JSONArray) {
+                sb.append(indent).append(sortedJSONArrayToString((JSONArray) value, indentFactor, currentIndent + indentFactor));
+            } else if (value instanceof String) {
+                sb.append(indent).append("\"").append(value).append("\"");
+            } else {
+                sb.append(indent).append(value);
+            }
+            delimiter = ",\n";
+        }
+
+        sb.append("\n").append(" ".repeat(currentIndent)).append("]");
+        return sb.toString();
+    }
 }
+

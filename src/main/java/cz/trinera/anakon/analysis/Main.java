@@ -166,7 +166,7 @@ public class Main {
 
             File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
             File schemaOut = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
-            //buildNewSchema(schemaIn, schemaOut);
+            buildNewSchema(schemaIn, schemaOut);
             //initIndex(es, schemaOut);
         } finally {
             if (es != null) {
@@ -188,7 +188,7 @@ public class Main {
             }
         });
         //write JSON to schemaOut
-        FileUtils.writeJsonToFile(jsonObject, schemaOut);
+        FileUtils.writeJsonToFile(jsonObject, schemaOut, true);
     }
 
     private static void initIndex(ElasticHelper es, File schemaFile) throws IOException {
