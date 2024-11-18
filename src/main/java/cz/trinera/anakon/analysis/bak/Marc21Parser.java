@@ -49,9 +49,9 @@ public class Marc21Parser {
             }
 
             System.out.println("Processed " + recordCounter + " records");
-            for (MarcRecord marcRecord : marcRecords) {
+            /*for (MarcRecord marcRecord : marcRecords) {
                 System.out.println(marcRecord);
-            }
+            }*/
         }
     }
 
@@ -126,9 +126,9 @@ public class Marc21Parser {
                 result.addControlField(tag, fieldData);
             } else {
                 // Handle data fields (with subfields)
-                if (tag.equals("245")) {
+                /*if (tag.equals("245")) {
                     System.out.println(fieldData);
-                }
+                }*/
                 //     System.out.println("Data Field: " + tag + " Indicators: " + indicators);
 
                 // Split the fieldData into subfields

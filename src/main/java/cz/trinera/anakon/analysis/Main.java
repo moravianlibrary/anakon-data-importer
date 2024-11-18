@@ -7,6 +7,8 @@ import org.json.JSONObject;
 import org.marc4j.marc.Record;
 
 import java.io.*;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,23 +17,25 @@ import java.util.logging.Logger;
 public class Main {
 
     private static final Logger logger = Logger.getLogger(Main.class.getName());
+    private static final DateTimeFormatter datetimeIsoFormatter = DateTimeFormatter.ISO_INSTANT;
 
     static final String M21B_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/binary/";
     static final String M21T_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/text/";
 
-    static final int MAX_RECORDS_PER_FILE = 10000;
+    static final int MAX_RECORDS_PER_FILE = 100;//250000; //10000;
     static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
     static final int JUMP_OVER_FIRST_N_RECORDS = 0;//set to 0 in production
+
 
     private static long start = System.currentTimeMillis();
 
     public static void main(String[] args) throws IOException {
         ElasticHelper es = null;
         try {
-            File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-dev.properties");
-            //File configFile = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/config-prod.properties");
+            File configFile = new File("/Users/martin/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
+            //File configFile = new File("/Users/martin/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-prod.properties");
             es = new ElasticHelper(configFile);
             if (CLEAR_INDEX) {
                 es.clearIndex();
@@ -42,7 +46,7 @@ public class Main {
             //countM21bRecords("mzk01.m21");
 
             //countM21tRecords("kand.txt");
-            //processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
+            processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
             //processM21tFile(es, "mkbohumin.txt", "mkbohumin"); //  53 698 záznamů (889 chybných)s
             //processM21tFile(es, "mkbrec.txt", "mkbrec"); //  96 469 záznamů (177 chybných)
             //processM21tFile(es, "mkchocen.txt", "mkchocen"); // 10 147 záznamů (1 651 chybných)
@@ -164,9 +168,9 @@ public class Main {
             //vkta.txt
             //vse.txt
 
-            File schemaIn = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
-            File schemaOut = new File("/Users/martin/IdeaProjects/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
-            buildNewSchema(schemaIn, schemaOut);
+            File schemaIn = new File("/Users/martin/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
+            File schemaOut = new File("/Users/martin/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
+            //buildNewSchema(schemaIn, schemaOut);
             //initIndex(es, schemaOut);
         } finally {
             if (es != null) {
@@ -257,7 +261,7 @@ public class Main {
                 } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
                     //System.out.println("Skipping record #" + counter);
                 } else {
-                    indexRecord(es, record, libraryId, alephBase);
+                    indexRecord(es, record, libraryId, alephBase, filename);
                 }
                 counter++;
                 if (counter % PRINT_EVERY == 0) {
@@ -302,7 +306,7 @@ public class Main {
                 } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
                     //System.out.println("Skipping record #" + counter);
                 } else {
-                    indexRecord(es, record, libraryId, alephBase);
+                    indexRecord(es, record, libraryId, alephBase, fileInDirName);
                 }
                 counter++;
                 if (counter % PRINT_EVERY == 0) {
@@ -331,13 +335,17 @@ public class Main {
         logger.info("Duration: " + formatted);
     }
 
-    private static void indexRecord(ElasticHelper es, Record record, String libraryId, String alephBase) {
+    private static void indexRecord(ElasticHelper es, Record record, String libraryId, String alephBase, String srcFileName) {
         //System.out.println(record.toString());
         JSONObject indexDoc = new JSONObject();
         //library id (MZK, NKP, KFBZ, ...)
         indexDoc.put("library", libraryId);
         //ALEPH base (MZK01, MZK03, MZK04)
         indexDoc.put("base", alephBase);
+        //import input file
+        indexDoc.put("_import_src_file", srcFileName);
+        //import timestamp
+        indexDoc.put("_import_timestamp", ZonedDateTime.now().format(datetimeIsoFormatter));
         //leader
         String leader = record.getLeader().marshal();
         indexDoc.put("leader", leader);
@@ -390,6 +398,7 @@ public class Main {
             es.indexDoc(indexDoc);
         } catch (IOException e) {
             if (indexDoc != null) {
+                System.out.println("Error indexing record:");
                 System.out.println(indexDoc.toString(2));
             }
             //} catch (Throwable e) {
