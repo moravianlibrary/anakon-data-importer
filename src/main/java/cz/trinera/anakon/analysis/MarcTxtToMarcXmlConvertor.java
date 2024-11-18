@@ -77,11 +77,9 @@ public class MarcTxtToMarcXmlConvertor {
                 recordBuilder = null;
                 recordsOkCount++;
             }
-
             writer.write("</collection>");
             logger.info("Records processed: " + (recordsOkCount + recordsErrorCount) + ", parsed: " + recordsOkCount + ", errors: " + recordsErrorCount);
-        } catch (
-                IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }

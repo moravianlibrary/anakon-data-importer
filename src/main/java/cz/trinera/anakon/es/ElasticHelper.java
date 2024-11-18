@@ -87,6 +87,7 @@ public class ElasticHelper {
         try {
             logger.info("Closing ElasticHelper");
             restClient.close();
+            logger.info("ElasticHelper closed");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
