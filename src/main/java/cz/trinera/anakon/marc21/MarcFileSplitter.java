@@ -1,4 +1,4 @@
-package cz.trinera.anakon.analysis;
+package cz.trinera.anakon.marc21;
 
 import java.io.BufferedWriter;
 import java.io.File;

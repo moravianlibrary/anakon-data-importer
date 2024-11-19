@@ -1,7 +1,11 @@
 package cz.trinera.anakon.analysis;
 
 import cz.trinera.anakon.FileUtils;
+import cz.trinera.anakon.marc21.MarcBinaryFormatParser;
 import cz.trinera.anakon.es.ElasticHelper;
+import cz.trinera.anakon.marc21.MarcFileSplitter;
+import cz.trinera.anakon.marc21.MarcTxtToMarcXmlConvertor;
+import cz.trinera.anakon.marc21.MarcXmlFormatParser;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.marc4j.marc.Record;

@@ -1,4 +1,4 @@
-package cz.trinera.anakon.analysis;
+package cz.trinera.anakon.marc21;
 
 import org.marc4j.MarcException;
 import org.marc4j.MarcReader;
@@ -47,12 +47,12 @@ public class MarcBinaryFormatParser implements Marc21Parser {
     }
 
     @Override
-    public List<Record> parseFileAndReturnBlockOfRecords(File file, int startPosition, int endPosition) throws IOException {
+    public List<org.marc4j.marc.Record> parseFileAndReturnBlockOfRecords(File file, int startPosition, int endPosition) throws IOException {
         logger.info("Parsing binary MARC file " + file.getName() + " for records from position " + startPosition + " to " + endPosition);
 
         InputStream input = null;
         try {
-            List<Record> results = new ArrayList<>();
+            List<org.marc4j.marc.Record> results = new ArrayList<>();
             input = new FileInputStream(file);
             MarcReader reader = new MarcStreamReader(input);
             int currentRecordIndex = 0;
@@ -104,7 +104,7 @@ public class MarcBinaryFormatParser implements Marc21Parser {
     }
 
 
-    private void printMarcRecordAsXml(org.marc4j.marc.Record record) {
+    private void printMarcRecordAsXml(Record record) {
         //write to DOM
         DOMResult domResult = new DOMResult();
         MarcXmlWriter writer = new MarcXmlWriter(domResult);
