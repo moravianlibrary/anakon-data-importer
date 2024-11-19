@@ -53,13 +53,13 @@ public class Main {
             //splitM21bFile("mzk04.m21", 10000);
 
             countM21bRecords("mzk04.m21_1.m21");
-            /*countM21bRecords("mzk04.m21_2.m21");
+            countM21bRecords("mzk04.m21_2.m21");
             countM21bRecords("mzk04.m21_3.m21");
             countM21bRecords("mzk04.m21_4.m21");
             countM21bRecords("mzk04.m21_5.m21");
             countM21bRecords("mzk04.m21_6.m21");
             countM21bRecords("mzk04.m21_7.m21");
-            countM21bRecords("mzk04.m21_8.m21");*/
+            countM21bRecords("mzk04.m21_8.m21");
 
             //countM21bRecords("mzk01.m21");
 

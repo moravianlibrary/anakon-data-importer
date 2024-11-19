@@ -3,6 +3,7 @@ package cz.trinera.anakon.marc21;
 import org.marc4j.MarcException;
 import org.marc4j.MarcReader;
 import org.marc4j.MarcStreamReader;
+import org.marc4j.MarcStreamWriter;
 import org.marc4j.marc.Record;
 
 import java.io.*;
@@ -33,7 +34,7 @@ public class Marc21BinaryFormatFileHandler implements Marc21FileHandler {
                 logger.info("Processed " + recordCounter + " records");
             }
         }
-        logger.info("Processed " + recordCounter + " records, " + invalidRecordCounter + " invalid records");
+        logger.info("Counted " + recordCounter + " valid records, " + invalidRecordCounter + " invalid records, " + (recordCounter + invalidRecordCounter) + " records in total");
         return recordCounter;
     }
 
@@ -76,10 +77,22 @@ public class Marc21BinaryFormatFileHandler implements Marc21FileHandler {
     @Override
     public void writeRecordsToFile(List<Record> records, File outputFile) throws IOException {
         logger.info("Writing " + records.size() + " records to file " + outputFile.getName());
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile))) {
+        MarcStreamWriter writer = null;
+        try (OutputStream outputStream = new FileOutputStream(outputFile)) {
+            writer = new MarcStreamWriter(outputStream);
             for (org.marc4j.marc.Record record : records) {
-                writer.write(record.toString());
-                writer.newLine();
+                writer.write(record); // Write the record in binary MARC format
+            }
+        } catch (Exception e) {
+            logger.severe("Error writing records to file " + outputFile.getName() + ": " + e.getMessage());
+            throw e;
+        } finally {
+            if (writer != null) {
+                try {
+                    writer.close();
+                } catch (Exception e) {
+                    logger.warning("Error closing file writer: " + e.getMessage());
+                }
             }
         }
         logger.info("Finished writing records to file " + outputFile.getName());
