@@ -28,7 +28,7 @@ public class Main {
     static final String M21B_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/binary/";
     static final String M21T_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/text/";
 
-    static final int MAX_RECORDS_PER_FILE = 10000;//250000; //10000;
+    static final int MAX_RECORDS_PER_FILE = 150123;//250000; //10000;
     static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
@@ -46,10 +46,14 @@ public class Main {
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
+            //import whole files (no splitting) - not feasible for large files
             //processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
             //processM21bFile(es, "mzk03.m21", "mzk", "MZK03"); //  212 138 záznamů
             //processM21bFile(es, "mzk01.m21", "mzk", "MZK01"); //1 664 486 záznamů (782 neplatných)
-            //splitM21bFile("mzk01.m21", 250000);
+
+            //split big files
+            //splitM21bFile("mzk01.m21", 100000);
+            //splitM21bFile("mzk03.m21", 50000);
             //splitM21bFile("mzk04.m21", 10000);
 
             /*countM21bRecords("mzk04.m21_1.m21");
@@ -61,15 +65,41 @@ public class Main {
             countM21bRecords("mzk04.m21_7.m21");
             countM21bRecords("mzk04.m21_8.m21");*/
 
-            /*processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_4.m21", "mzk", "MZK04");*/
-            //TODO: finish these
-            /*processM21bFile(es, "mzk04.m21_5.m21", "mzk", "MZK04");
+
+            //import
+            //MZK01
+            processM21bFile(es, "mzk01.m21_1.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_2.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_3.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_4.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_5.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_6.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_7.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_8.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_9.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_10.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_11.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_12.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_13.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_14.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_15.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_16.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_17.m21", "mzk", "MZK01");
+            //MZK03
+            processM21bFile(es, "mzk03.m21_1.m21", "mzk", "MZK03");
+            processM21bFile(es, "mzk03.m21_2.m21", "mzk", "MZK03");
+            processM21bFile(es, "mzk03.m21_3.m21", "mzk", "MZK03");
+            processM21bFile(es, "mzk03.m21_4.m21", "mzk", "MZK03");
+            processM21bFile(es, "mzk03.m21_5.m21", "mzk", "MZK03");
+            //MZK04
+            //processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
+            //processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
+            //processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
+            //processM21bFile(es, "mzk04.m21_4.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_5.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_6.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_7.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");*/
+            processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");
 
             //countM21bRecords("mzk01.m21");
 
