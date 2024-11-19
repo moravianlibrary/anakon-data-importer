@@ -1,8 +1,8 @@
 package cz.trinera.anakon.analysis;
 
 import cz.trinera.anakon.FileUtils;
-import cz.trinera.anakon.marc21.MarcBinaryFormatParser;
 import cz.trinera.anakon.es.ElasticHelper;
+import cz.trinera.anakon.marc21.MarcBinaryFormatParser;
 import cz.trinera.anakon.marc21.MarcFileSplitter;
 import cz.trinera.anakon.marc21.MarcTxtToMarcXmlConvertor;
 import cz.trinera.anakon.marc21.MarcXmlFormatParser;
@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
+import static cz.trinera.anakon.analysis.FieldUtils.ShortenedField;
+
 public class Main {
 
     private static final Logger logger = Logger.getLogger(Main.class.getName());
@@ -26,11 +28,11 @@ public class Main {
     static final String M21B_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/binary/";
     static final String M21T_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/text/";
 
-    static final int MAX_RECORDS_PER_FILE = 10;//250000; //10000;
+    static final int MAX_RECORDS_PER_FILE = 1;//250000; //10000;
     static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
-    static final int JUMP_OVER_FIRST_N_RECORDS = 1000;//set to 0 in production
+    static final int JUMP_OVER_FIRST_N_RECORDS = 0;//set to 0 in production
 
 
     private static long start = System.currentTimeMillis();
@@ -44,13 +46,13 @@ public class Main {
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
-            //processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
+            processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
             //processM21bFile(es, "mzk03.m21", "mzk", "MZK03"); //  212 138 záznamů
             //processM21bFile(es, "mzk01.m21", "mzk", "MZK01"); //1 664 486 záznamů (782 neplatných)
             //splitM21bFile("mzk01.m21", 250000);
             //splitM21bFile("mzk04.m21", 10000);
 
-            countM21bRecords("mzk04.m21_1.m21");
+            //countM21bRecords("mzk04.m21_1.m21");
             /*countM21bRecords("mzk04.m21_2.m21");
             countM21bRecords("mzk04.m21_3.m21");
             countM21bRecords("mzk04.m21_4.m21");
@@ -75,7 +77,7 @@ public class Main {
             //processM21tFile(es, "mkstrak.txt", "mkstrak"); // 90 839 záznamů (41 chybných)
             //processM21tFile(es, "rkka.txt", "rkka"); //  120 636 záznamů (58 chybných)
             //processM21tFile(es, "slavoj.txt", "slavoj"); // 51 736 záznamů (670 chybných)
-            processM21tFile(es, "queer.txt", "queer"); // 501 záznamů (1 chybných)
+            //processM21tFile(es, "queer.txt", "queer"); // 501 záznamů (1 chybných)
 
             //TODO: format, kde je kazdy zaznam prefixovany ID
             /*
@@ -375,7 +377,13 @@ public class Main {
         indexDoc.put("leader", leader);
         //control fields
         record.getControlFields().forEach(controlField -> {
-            indexDoc.put("cf_" + controlField.getTag(), normalize(controlField.getData()));
+            ShortenedField shortened = shorten(controlField.getData());
+            if (shortened != null) {
+                indexDoc.put("cf_" + controlField.getTag(), shortened.getShortened());
+                if (shortened.wasShortened()) {
+                    indexDoc.put("cf_" + controlField.getTag() + ".full", shortened.getOriginal());
+                }
+            }
         });
         //data fields
         Map<String, JSONArray> dataFieldsByTag = new HashMap<>();
@@ -395,15 +403,21 @@ public class Main {
                     return;
                 }
                 String subfieldData = subfield.getData();
-                dfValue.put("" + subfieldCode, normalize(subfieldData));
+                ShortenedField shortened = shorten(subfieldData);
+                if (shortened != null) {
+                    dfValue.put("" + subfieldCode, shortened.getShortened());
+                    if (shortened.wasShortened()) {
+                        dfValue.put("" + subfieldCode + ".full", shortened.getOriginal());
+                    }
+                }
             });
             char indicator1 = dataField.getIndicator1();
             if (indicator1 != ' ') {
-                dfValue.put("ind_1", "_" + normalize(indicator1));
+                dfValue.put("ind_1", "_" + indicator1);
             }
             char indicator2 = dataField.getIndicator2();
             if (indicator2 != ' ') {
-                dfValue.put("ind_2", "_" + normalize(indicator2));
+                dfValue.put("ind_2", "_" + indicator2);
             }
             dfValues.put(dfValue);
         });
@@ -430,12 +444,8 @@ public class Main {
         }
     }
 
-    private static String normalize(String data) {
+    private static ShortenedField shorten(String data) {
         return FieldUtils.shortenFieldOver256(data);
-    }
-
-    private static char normalize(char data) {
-        return data;
     }
 
 }
