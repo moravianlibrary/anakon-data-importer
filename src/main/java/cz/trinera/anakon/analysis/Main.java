@@ -2,10 +2,10 @@ package cz.trinera.anakon.analysis;
 
 import cz.trinera.anakon.FileUtils;
 import cz.trinera.anakon.es.ElasticHelper;
-import cz.trinera.anakon.marc21.MarcBinaryFormatParser;
+import cz.trinera.anakon.marc21.Marc21BinaryFormatFileHandler;
 import cz.trinera.anakon.marc21.MarcFileSplitter;
 import cz.trinera.anakon.marc21.MarcTxtToMarcXmlConvertor;
-import cz.trinera.anakon.marc21.MarcXmlFormatParser;
+import cz.trinera.anakon.marc21.Marc21XmlFormatFileHandler;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.marc4j.marc.Record;
@@ -237,7 +237,7 @@ public class Main {
     private static void countM21bRecords(String fileInDirName) throws FileNotFoundException {
         File file = new File(M21B_INPUT_FILE_DIR + fileInDirName);
         logger.info("Counting Marc21 records from binary file " + file.getName());
-        MarcBinaryFormatParser parser = new MarcBinaryFormatParser();
+        Marc21BinaryFormatFileHandler parser = new Marc21BinaryFormatFileHandler();
         parser.countRecords(file);
     }
 
@@ -274,7 +274,7 @@ public class Main {
         System.out.println("Processing Marc21 records from binary file " + fileInDirName);
         //Marc21Parser parser = new Marc21Parser();
         //Marc21ParserBak parser = new Marc21ParserBak();
-        MarcBinaryFormatParser parser = new MarcBinaryFormatParser();
+        Marc21BinaryFormatFileHandler parser = new Marc21BinaryFormatFileHandler();
         try {
             //System.out.println("Records in file: " + parser.countRecords(filename));
             int maxRecords = MAX_RECORDS_PER_FILE;
@@ -320,7 +320,7 @@ public class Main {
         if (!xmlFile.exists()) {
             convertor.convert(txtFile, xmlFile);
         }
-        MarcXmlFormatParser parser = new MarcXmlFormatParser();
+        Marc21XmlFormatFileHandler parser = new Marc21XmlFormatFileHandler();
         try {
             int maxRecords = MAX_RECORDS_PER_FILE;
             List<org.marc4j.marc.Record> records = parser.parseFileAndReturnAtMostXRecords(xmlFile, maxRecords);

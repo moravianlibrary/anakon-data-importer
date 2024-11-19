@@ -6,17 +6,17 @@ import java.util.List;
 
 public class MarcFileSplitter {
 
-    public void splitLargeMarcxmlFile(File inputFile, File outputDir, int maxRecordsPerFile) throws IOException {
-        MarcXmlFormatParser parser = new MarcXmlFormatParser();
-        splitLargeMarcFile(parser, inputFile, outputDir, maxRecordsPerFile);
+    public void splitLargeMarcXmlFile(File inputFile, File outputDir, int maxRecordsPerFile) throws IOException {
+        Marc21XmlFormatFileHandler fileHandler = new Marc21XmlFormatFileHandler();
+        splitLargeMarcFile(fileHandler, inputFile, outputDir, maxRecordsPerFile);
     }
 
     public void splitLargeMarcBinaryFile(File inputFile, File outputDir, int maxRecordsPerFile) throws IOException {
-        MarcBinaryFormatParser parser = new MarcBinaryFormatParser();
-        splitLargeMarcFile(parser, inputFile, outputDir, maxRecordsPerFile);
+        Marc21BinaryFormatFileHandler fileHandler = new Marc21BinaryFormatFileHandler();
+        splitLargeMarcFile(fileHandler, inputFile, outputDir, maxRecordsPerFile);
     }
 
-    private void splitLargeMarcFile(Marc21Parser parser, File inputFile, File outputDir, int maxRecordsPerFile) throws IOException {
+    private void splitLargeMarcFile(Marc21FileHandler fileHandler, File inputFile, File outputDir, int maxRecordsPerFile) throws IOException {
 
         int startPosition = 0;
         int fileCounter = 1;
@@ -24,7 +24,7 @@ public class MarcFileSplitter {
 
         while (hasMoreRecords) {
             // Parse a block of records
-            List<org.marc4j.marc.Record> records = parser.parseFileAndReturnBlockOfRecords(inputFile, startPosition, startPosition + maxRecordsPerFile);
+            List<org.marc4j.marc.Record> records = fileHandler.parseFileAndReturnBlockOfRecords(inputFile, startPosition, startPosition + maxRecordsPerFile);
 
             if (records.isEmpty()) {
                 hasMoreRecords = false; // No more records to process
@@ -33,7 +33,7 @@ public class MarcFileSplitter {
 
             // Write the records to an output file
             File outputFile = new File(outputDir, inputFile.getName() + "_" + fileCounter + ".m21");
-            parser.writeRecordsToFile(records, outputFile);
+            fileHandler.writeRecordsToFile(records, outputFile);
 
             System.out.println("Created file: " + outputFile.getAbsolutePath() + " with " + records.size() + " records.");
 

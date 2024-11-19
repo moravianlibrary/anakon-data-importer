@@ -10,9 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
-public class MarcXmlFormatParser implements Marc21Parser {
+public class Marc21XmlFormatFileHandler implements Marc21FileHandler {
 
-    private static final Logger logger = Logger.getLogger(MarcXmlFormatParser.class.getName());
+    private static final Logger logger = Logger.getLogger(Marc21XmlFormatFileHandler.class.getName());
 
     @Override
     public int countRecords(File file) throws FileNotFoundException {

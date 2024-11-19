@@ -3,25 +3,16 @@ package cz.trinera.anakon.marc21;
 import org.marc4j.MarcException;
 import org.marc4j.MarcReader;
 import org.marc4j.MarcStreamReader;
-import org.marc4j.MarcXmlWriter;
-import org.marc4j.converter.impl.AnselToUnicode;
 import org.marc4j.marc.Record;
-import org.w3c.dom.Document;
 
-import javax.xml.transform.Transformer;
-import javax.xml.transform.TransformerException;
-import javax.xml.transform.TransformerFactory;
-import javax.xml.transform.dom.DOMResult;
-import javax.xml.transform.dom.DOMSource;
-import javax.xml.transform.stream.StreamResult;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
-public class MarcBinaryFormatParser implements Marc21Parser {
+public class Marc21BinaryFormatFileHandler implements Marc21FileHandler {
 
-    private static final Logger logger = Logger.getLogger(MarcBinaryFormatParser.class.getName());
+    private static final Logger logger = Logger.getLogger(Marc21BinaryFormatFileHandler.class.getName());
 
     @Override
     public int countRecords(File file) throws FileNotFoundException {
@@ -106,7 +97,7 @@ public class MarcBinaryFormatParser implements Marc21Parser {
             try {
                 org.marc4j.marc.Record record = reader.next();
                 results.add(record);
-                //printMarcRecordAsXml(record);
+                //MarcUtils.printMarcRecordAsXml(record);
                 recordCounter++;
             } catch (MarcException e) {
                 e.printStackTrace();
@@ -116,44 +107,4 @@ public class MarcBinaryFormatParser implements Marc21Parser {
     }
 
 
-    private void printMarcRecordAsXml(Record record) {
-        //write to DOM
-        DOMResult domResult = new DOMResult();
-        MarcXmlWriter writer = new MarcXmlWriter(domResult);
-        writer.setConverter(new AnselToUnicode()); //TODO: use better convertor
-        writer.write(record);
-        writer.close();
-
-        //write DOM to STDOUT
-        Document doc = (Document) domResult.getNode();
-        String docXmlString = convertDocumentToXmlString(doc);
-        System.out.println(docXmlString);
-    }
-
-    public String convertDocumentToXmlString(Document doc) {
-        try {
-            // Create a TransformerFactory instance
-            TransformerFactory tf = TransformerFactory.newInstance();
-            // Create a Transformer instance
-            Transformer transformer = tf.newTransformer();
-
-            // Set output properties to control the format of the output XML
-            transformer.setOutputProperty(javax.xml.transform.OutputKeys.INDENT, "yes");
-            transformer.setOutputProperty(javax.xml.transform.OutputKeys.OMIT_XML_DECLARATION, "no");
-            transformer.setOutputProperty(javax.xml.transform.OutputKeys.METHOD, "xml");
-            transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "4");
-
-            // Create a StringWriter to hold the XML string
-            StringWriter writer = new StringWriter();
-
-            // Transform the Document into a string
-            transformer.transform(new DOMSource(doc), new StreamResult(writer));
-
-            // Return the XML string
-            return writer.getBuffer().toString();
-        } catch (TransformerException e) {
-            e.printStackTrace();
-            return null;
-        }
-    }
 }

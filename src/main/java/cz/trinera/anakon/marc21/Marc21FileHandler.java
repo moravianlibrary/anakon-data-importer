@@ -7,7 +7,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 
-public interface Marc21Parser {
+public interface Marc21FileHandler {
 
     public abstract int countRecords(File file) throws FileNotFoundException;
 
