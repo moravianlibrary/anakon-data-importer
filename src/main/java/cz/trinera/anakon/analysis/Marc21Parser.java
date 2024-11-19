@@ -1,0 +1,17 @@
+package cz.trinera.anakon.analysis;
+
+import org.marc4j.marc.Record;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.List;
+
+public interface Marc21Parser {
+
+    public abstract int countRecords(File file) throws FileNotFoundException;
+
+    public abstract List<Record> parseFileAndReturnAtMostXRecords(File file, int maxRecords) throws FileNotFoundException;
+
+    public List<Record> parseFileAndReturnBlockOfRecords(File file, int startPosition, int endPosition) throws IOException;
+}

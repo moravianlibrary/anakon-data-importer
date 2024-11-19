@@ -5,6 +5,7 @@ import org.marc4j.MarcReader;
 import org.marc4j.MarcStreamReader;
 import org.marc4j.MarcXmlWriter;
 import org.marc4j.converter.impl.AnselToUnicode;
+import org.marc4j.marc.Record;
 import org.w3c.dom.Document;
 
 import javax.xml.transform.Transformer;
@@ -13,20 +14,19 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMResult;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
-import java.io.StringWriter;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
-public class Marc4jParser {
+public class MarcBinaryFormatParser implements Marc21Parser {
 
-    private static final Logger logger = Logger.getLogger(Marc4jParser.class.getName());
+    private static final Logger logger = Logger.getLogger(MarcBinaryFormatParser.class.getName());
 
-    public int countRecords(String filename) throws FileNotFoundException {
-        InputStream input = new FileInputStream(filename);
+    @Override
+    public int countRecords(File file) throws FileNotFoundException {
+        System.out.println("Counting records in file " + file.getName());
+        InputStream input = new FileInputStream(file);
         MarcReader reader = new MarcStreamReader(input);
         int invalidRecordCounter = 0;
         int recordCounter = 0;
@@ -46,10 +46,47 @@ public class Marc4jParser {
         return recordCounter;
     }
 
-    public List<org.marc4j.marc.Record> parseFile(String filename, int maxRecords) throws FileNotFoundException {
-        logger.info("Parsing file " + filename);
+    @Override
+    public List<Record> parseFileAndReturnBlockOfRecords(File file, int startPosition, int endPosition) throws IOException {
+        logger.info("Parsing binary MARC file " + file.getName() + " for records from position " + startPosition + " to " + endPosition);
+
+        InputStream input = null;
+        try {
+            List<Record> results = new ArrayList<>();
+            input = new FileInputStream(file);
+            MarcReader reader = new MarcStreamReader(input);
+            int currentRecordIndex = 0;
+
+            while (reader.hasNext() && currentRecordIndex < endPosition) {
+                try {
+                    org.marc4j.marc.Record record = reader.next();
+                    if (currentRecordIndex >= startPosition) {
+                        results.add(record);
+                    }
+                } catch (MarcException e) {
+                    logger.warning("Error parsing record at position " + currentRecordIndex + ": " + e.getMessage());
+                }
+                currentRecordIndex++;
+            }
+
+            logger.info("Finished parsing file " + file.getName() + ", extracted " + results.size() + " records from position " + startPosition + " to " + endPosition);
+            return results;
+        } finally {
+            if (input != null) {
+                try {
+                    input.close();
+                } catch (Exception e) {
+                    logger.warning("Error closing file input stream: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    @Override
+    public List<org.marc4j.marc.Record> parseFileAndReturnAtMostXRecords(File file, int maxRecords) throws FileNotFoundException {
+        logger.info("Parsing file " + file.getName());
         List<org.marc4j.marc.Record> results = new ArrayList<>();
-        InputStream input = new FileInputStream(filename);
+        InputStream input = new FileInputStream(file);
         MarcReader reader = new MarcStreamReader(input);
 
         int recordCounter = 0;
@@ -65,6 +102,7 @@ public class Marc4jParser {
         }
         return results;
     }
+
 
     private void printMarcRecordAsXml(org.marc4j.marc.Record record) {
         //write to DOM

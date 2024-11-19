@@ -22,11 +22,11 @@ public class Main {
     static final String M21B_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/binary/";
     static final String M21T_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/text/";
 
-    static final int MAX_RECORDS_PER_FILE = 100;//250000; //10000;
+    static final int MAX_RECORDS_PER_FILE = 10;//250000; //10000;
     static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
-    static final int JUMP_OVER_FIRST_N_RECORDS = 0;//set to 0 in production
+    static final int JUMP_OVER_FIRST_N_RECORDS = 1000;//set to 0 in production
 
 
     private static long start = System.currentTimeMillis();
@@ -43,10 +43,22 @@ public class Main {
             //processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
             //processM21bFile(es, "mzk03.m21", "mzk", "MZK03"); //  212 138 záznamů
             //processM21bFile(es, "mzk01.m21", "mzk", "MZK01"); //1 664 486 záznamů (782 neplatných)
+            //splitM21bFile("mzk01.m21", 250000);
+            //splitM21bFile("mzk04.m21", 10000);
+
+            countM21bRecords("mzk04.m21_1.m21");
+            /*countM21bRecords("mzk04.m21_2.m21");
+            countM21bRecords("mzk04.m21_3.m21");
+            countM21bRecords("mzk04.m21_4.m21");
+            countM21bRecords("mzk04.m21_5.m21");
+            countM21bRecords("mzk04.m21_6.m21");
+            countM21bRecords("mzk04.m21_7.m21");
+            countM21bRecords("mzk04.m21_8.m21");*/
+
             //countM21bRecords("mzk01.m21");
 
             //countM21tRecords("kand.txt");
-            processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
+            //processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
             //processM21tFile(es, "mkbohumin.txt", "mkbohumin"); //  53 698 záznamů (889 chybných)s
             //processM21tFile(es, "mkbrec.txt", "mkbrec"); //  96 469 záznamů (177 chybných)
             //processM21tFile(es, "mkchocen.txt", "mkchocen"); // 10 147 záznamů (1 651 chybných)
@@ -59,7 +71,7 @@ public class Main {
             //processM21tFile(es, "mkstrak.txt", "mkstrak"); // 90 839 záznamů (41 chybných)
             //processM21tFile(es, "rkka.txt", "rkka"); //  120 636 záznamů (58 chybných)
             //processM21tFile(es, "slavoj.txt", "slavoj"); // 51 736 záznamů (670 chybných)
-            //processM21tFile(es, "queer.txt", "queer"); // 501 záznamů (1 chybných)
+            processM21tFile(es, "queer.txt", "queer"); // 501 záznamů (1 chybných)
 
             //TODO: format, kde je kazdy zaznam prefixovany ID
             /*
@@ -179,6 +191,14 @@ public class Main {
         }
     }
 
+    private static void splitM21bFile(String filename, int maxRecordsInOneFile) throws IOException {
+        MarcFileSplitter splitter = new MarcFileSplitter();
+        File dir = new File(M21B_INPUT_FILE_DIR);
+        File inputFile = new File(dir, filename);
+        System.out.println("Splitting file " + inputFile.getAbsolutePath());
+        splitter.splitLargeMarcBinaryFile(inputFile, dir, maxRecordsInOneFile);
+    }
+
     private static void buildNewSchema(File schemaIn, File schemaOut) {
         //load JSON file from schemaIn
         JSONObject jsonObject = FileUtils.readJsonFromFile(schemaIn);
@@ -209,10 +229,10 @@ public class Main {
     }
 
     private static void countM21bRecords(String fileInDirName) throws FileNotFoundException {
-        String filename = M21B_INPUT_FILE_DIR + fileInDirName;
-        logger.info("Counting Marc21 records from binary file " + filename);
-        Marc4jParser parser = new Marc4jParser();
-        parser.countRecords(filename);
+        File file = new File(M21B_INPUT_FILE_DIR + fileInDirName);
+        logger.info("Counting Marc21 records from binary file " + file.getName());
+        MarcBinaryFormatParser parser = new MarcBinaryFormatParser();
+        parser.countRecords(file);
     }
 
     private static void countM21tRecords(String fileInDirName) throws FileNotFoundException {
@@ -244,15 +264,15 @@ public class Main {
 
     private static void processM21bFile(ElasticHelper es, String fileInDirName, String libraryId, String alephBase) throws IOException {
         System.out.println();
-        String filename = M21B_INPUT_FILE_DIR + fileInDirName;
-        System.out.println("Processing Marc21 records from binary file " + filename);
+        File file = new File(M21B_INPUT_FILE_DIR + fileInDirName);
+        System.out.println("Processing Marc21 records from binary file " + fileInDirName);
         //Marc21Parser parser = new Marc21Parser();
         //Marc21ParserBak parser = new Marc21ParserBak();
-        Marc4jParser parser = new Marc4jParser();
+        MarcBinaryFormatParser parser = new MarcBinaryFormatParser();
         try {
             //System.out.println("Records in file: " + parser.countRecords(filename));
             int maxRecords = MAX_RECORDS_PER_FILE;
-            List<org.marc4j.marc.Record> records = parser.parseFile(filename, maxRecords);
+            List<org.marc4j.marc.Record> records = parser.parseFileAndReturnAtMostXRecords(file, maxRecords);
             int counter = 0;
             System.out.println("Records in total: " + records.size());
             for (org.marc4j.marc.Record record : records) {
@@ -261,7 +281,7 @@ public class Main {
                 } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
                     //System.out.println("Skipping record #" + counter);
                 } else {
-                    indexRecord(es, record, libraryId, alephBase, filename);
+                    indexRecord(es, record, libraryId, alephBase, file.getName());
                 }
                 counter++;
                 if (counter % PRINT_EVERY == 0) {
@@ -294,10 +314,10 @@ public class Main {
         if (!xmlFile.exists()) {
             convertor.convert(txtFile, xmlFile);
         }
-        MarcXmlParser parser = new MarcXmlParser();
+        MarcXmlFormatParser parser = new MarcXmlFormatParser();
         try {
             int maxRecords = MAX_RECORDS_PER_FILE;
-            List<org.marc4j.marc.Record> records = parser.parseFile(xmlFile, maxRecords);
+            List<org.marc4j.marc.Record> records = parser.parseFileAndReturnAtMostXRecords(xmlFile, maxRecords);
             int counter = 0;
             logger.info("Records in total: " + records.size());
             for (org.marc4j.marc.Record record : records) {
