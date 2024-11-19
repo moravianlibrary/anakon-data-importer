@@ -28,7 +28,7 @@ public class Main {
     static final String M21B_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/binary/";
     static final String M21T_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/text/";
 
-    static final int MAX_RECORDS_PER_FILE = 1;//250000; //10000;
+    static final int MAX_RECORDS_PER_FILE = 10000;//250000; //10000;
     static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
@@ -52,14 +52,24 @@ public class Main {
             //splitM21bFile("mzk01.m21", 250000);
             //splitM21bFile("mzk04.m21", 10000);
 
-            countM21bRecords("mzk04.m21_1.m21");
+            /*countM21bRecords("mzk04.m21_1.m21");
             countM21bRecords("mzk04.m21_2.m21");
             countM21bRecords("mzk04.m21_3.m21");
             countM21bRecords("mzk04.m21_4.m21");
             countM21bRecords("mzk04.m21_5.m21");
             countM21bRecords("mzk04.m21_6.m21");
             countM21bRecords("mzk04.m21_7.m21");
-            countM21bRecords("mzk04.m21_8.m21");
+            countM21bRecords("mzk04.m21_8.m21");*/
+
+            /*processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_4.m21", "mzk", "MZK04");*/
+            //TODO: finish these
+            /*processM21bFile(es, "mzk04.m21_5.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_6.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_7.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");*/
 
             //countM21bRecords("mzk01.m21");
 
@@ -381,7 +391,7 @@ public class Main {
             if (shortened != null) {
                 indexDoc.put("cf_" + controlField.getTag(), shortened.getShortened());
                 if (shortened.wasShortened()) {
-                    indexDoc.put("cf_" + controlField.getTag() + ".full", shortened.getOriginal());
+                    indexDoc.put("cf_" + controlField.getTag() + "_full", shortened.getOriginal());
                 }
             }
         });
@@ -407,7 +417,7 @@ public class Main {
                 if (shortened != null) {
                     dfValue.put("" + subfieldCode, shortened.getShortened());
                     if (shortened.wasShortened()) {
-                        dfValue.put("" + subfieldCode + ".full", shortened.getOriginal());
+                        dfValue.put("" + subfieldCode + "_full", shortened.getOriginal());
                     }
                 }
             });
