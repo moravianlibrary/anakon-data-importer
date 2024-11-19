@@ -46,13 +46,13 @@ public class Main {
             if (CLEAR_INDEX) {
                 es.clearIndex();
             }
-            processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
+            //processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
             //processM21bFile(es, "mzk03.m21", "mzk", "MZK03"); //  212 138 záznamů
             //processM21bFile(es, "mzk01.m21", "mzk", "MZK01"); //1 664 486 záznamů (782 neplatných)
             //splitM21bFile("mzk01.m21", 250000);
             //splitM21bFile("mzk04.m21", 10000);
 
-            //countM21bRecords("mzk04.m21_1.m21");
+            countM21bRecords("mzk04.m21_1.m21");
             /*countM21bRecords("mzk04.m21_2.m21");
             countM21bRecords("mzk04.m21_3.m21");
             countM21bRecords("mzk04.m21_4.m21");

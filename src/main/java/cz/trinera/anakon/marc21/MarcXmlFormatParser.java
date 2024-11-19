@@ -106,4 +106,15 @@ public class MarcXmlFormatParser implements Marc21Parser {
         }
     }
 
+    @Override
+    public void writeRecordsToFile(List<Record> records, File outputFile) throws IOException {
+        throw new UnsupportedOperationException("Not implemented yet");
+        /*logger.info("Writing " + records.size() + " records to file " + outputFile);
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile))) {
+            for (org.marc4j.marc.Record record : records) {
+                writer.write(record.toString()); // Adjust this if you need MARC XML or a specific format
+                writer.newLine();
+            }
+        }*/
+    }
 }

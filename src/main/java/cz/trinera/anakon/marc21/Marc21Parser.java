@@ -14,4 +14,6 @@ public interface Marc21Parser {
     public abstract List<Record> parseFileAndReturnAtMostXRecords(File file, int maxRecords) throws FileNotFoundException;
 
     public List<Record> parseFileAndReturnBlockOfRecords(File file, int startPosition, int endPosition) throws IOException;
+
+    public void writeRecordsToFile(List<Record> records, File outputFile) throws IOException;
 }

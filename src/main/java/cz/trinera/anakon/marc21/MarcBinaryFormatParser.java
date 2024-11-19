@@ -83,6 +83,18 @@ public class MarcBinaryFormatParser implements Marc21Parser {
     }
 
     @Override
+    public void writeRecordsToFile(List<Record> records, File outputFile) throws IOException {
+        logger.info("Writing " + records.size() + " records to file " + outputFile.getName());
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile))) {
+            for (org.marc4j.marc.Record record : records) {
+                writer.write(record.toString());
+                writer.newLine();
+            }
+        }
+        logger.info("Finished writing records to file " + outputFile.getName());
+    }
+
+    @Override
     public List<org.marc4j.marc.Record> parseFileAndReturnAtMostXRecords(File file, int maxRecords) throws FileNotFoundException {
         logger.info("Parsing file " + file.getName());
         List<org.marc4j.marc.Record> results = new ArrayList<>();

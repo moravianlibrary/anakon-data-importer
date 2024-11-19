@@ -1,8 +1,6 @@
 package cz.trinera.anakon.marc21;
 
-import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
 
@@ -35,12 +33,7 @@ public class MarcFileSplitter {
 
             // Write the records to an output file
             File outputFile = new File(outputDir, inputFile.getName() + "_" + fileCounter + ".m21");
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile))) {
-                for (org.marc4j.marc.Record record : records) {
-                    writer.write(record.toString()); // Adjust this if you need MARC XML or a specific format
-                    writer.newLine();
-                }
-            }
+            parser.writeRecordsToFile(records, outputFile);
 
             System.out.println("Created file: " + outputFile.getAbsolutePath() + " with " + records.size() + " records.");
 
