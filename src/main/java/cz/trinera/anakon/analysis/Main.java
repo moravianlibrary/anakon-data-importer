@@ -3,9 +3,9 @@ package cz.trinera.anakon.analysis;
 import cz.trinera.anakon.FileUtils;
 import cz.trinera.anakon.es.ElasticHelper;
 import cz.trinera.anakon.marc21.Marc21BinaryFormatFileHandler;
+import cz.trinera.anakon.marc21.Marc21XmlFormatFileHandler;
 import cz.trinera.anakon.marc21.MarcFileSplitter;
 import cz.trinera.anakon.marc21.MarcTxtToMarcXmlConvertor;
-import cz.trinera.anakon.marc21.Marc21XmlFormatFileHandler;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.marc4j.marc.Record;
@@ -25,8 +25,8 @@ public class Main {
     private static final Logger logger = Logger.getLogger(Main.class.getName());
     private static final DateTimeFormatter datetimeIsoFormatter = DateTimeFormatter.ISO_INSTANT;
 
-    static final String M21B_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/binary/";
-    static final String M21T_INPUT_FILE_DIR = "/Users/martin/TrineraProjects/Anakon/data/input-data/text/";
+    static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
+    static final String M21T_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/text/";
 
     static final int MAX_RECORDS_PER_FILE = 150123;//250000; //10000;
     static final int PRINT_EVERY = 10000;
@@ -40,8 +40,9 @@ public class Main {
     public static void main(String[] args) throws IOException {
         ElasticHelper es = null;
         try {
-            File configFile = new File("/Users/martin/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
-            //File configFile = new File("/Users/martin/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-prod.properties");
+            String homeDir = new File(System.getProperty("user.home")).getAbsolutePath();
+            File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
+            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-prod.properties");
             es = new ElasticHelper(configFile);
             if (CLEAR_INDEX) {
                 es.clearIndex();
@@ -68,6 +69,7 @@ public class Main {
 
             //import
             //MZK01
+            /*
             processM21bFile(es, "mzk01.m21_1.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_2.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_3.m21", "mzk", "MZK01");
@@ -85,21 +87,26 @@ public class Main {
             processM21bFile(es, "mzk01.m21_15.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_16.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_17.m21", "mzk", "MZK01");
+            */
             //MZK03
+            /*
             processM21bFile(es, "mzk03.m21_1.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_2.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_3.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_4.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_5.m21", "mzk", "MZK03");
+            */
             //MZK04
-            //processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
-            //processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
-            //processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
-            //processM21bFile(es, "mzk04.m21_4.m21", "mzk", "MZK04");
+            /*
+            processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_4.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_5.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_6.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_7.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");
+            */
 
             //countM21bRecords("mzk01.m21");
 
@@ -226,9 +233,11 @@ public class Main {
             //vkta.txt
             //vse.txt
 
-            File schemaIn = new File("/Users/martin/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
-            File schemaOut = new File("/Users/martin/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
-            //buildNewSchema(schemaIn, schemaOut);
+            //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
+            //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
+            File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema.json");
+            File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema_enhanced.json");
+            buildNewSchema(schemaIn, schemaOut);
             //initIndex(es, schemaOut);
         } finally {
             if (es != null) {
