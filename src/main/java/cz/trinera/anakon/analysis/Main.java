@@ -259,13 +259,23 @@ public class Main {
         JSONObject jsonObject = FileUtils.readJsonFromFile(schemaIn);
         //update JSON
         JSONObject properties = jsonObject.getJSONObject("mappings").getJSONObject("properties");
-        properties.keySet().forEach(key -> {
-            JSONObject field = properties.getJSONObject(key);
+        properties.keySet().forEach(fieldKey -> {
+            JSONObject field = properties.getJSONObject(fieldKey);
             //1. set datafields to nested
-            if (key.startsWith("df_")) {
+            if (fieldKey.startsWith("df_")) {
                 field.put("type", "nested");
             }
+            //2. remove .keyword version for field-properties (subfields) *_full
+            if (field.has("properties")) {
+                field.getJSONObject("properties").keySet().forEach(propertyKey -> {
+                    JSONObject property = field.getJSONObject("properties").getJSONObject(propertyKey);
+                    if (propertyKey.endsWith("_full")) {
+                        property.remove("fields");
+                    }
+                });
+            }
         });
+
         //write JSON to schemaOut
         FileUtils.writeJsonToFile(jsonObject, schemaOut, true);
     }

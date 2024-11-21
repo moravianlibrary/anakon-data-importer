@@ -2639,12 +2639,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -2956,12 +2950,6 @@
             "type": "text"
           },
           "C_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "N": {
@@ -2983,12 +2971,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -3001,12 +2983,6 @@
             "type": "text"
           },
           "b_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "c": {
@@ -3019,12 +2995,6 @@
             "type": "text"
           },
           "c_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "d": {
@@ -3118,12 +3088,6 @@
             "type": "text"
           },
           "n_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "p": {
@@ -3136,12 +3100,6 @@
             "type": "text"
           },
           "p_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "s": {
@@ -3204,12 +3162,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -3222,12 +3174,6 @@
             "type": "text"
           },
           "b_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "c": {
@@ -3312,12 +3258,6 @@
             "type": "text"
           },
           "n_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "p": {
@@ -3448,12 +3388,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -3503,12 +3437,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -3653,12 +3581,6 @@
             "type": "text"
           },
           "b_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "c": {
@@ -3793,12 +3715,6 @@
             "type": "text"
           },
           "b_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "c": {
@@ -3925,12 +3841,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -3970,12 +3880,6 @@
             "type": "text"
           },
           "e_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "f": {
@@ -4949,12 +4853,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -5039,12 +4937,6 @@
             "type": "text"
           },
           "v_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "x": {
@@ -5185,12 +5077,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -5244,12 +5130,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -5331,12 +5211,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -5399,12 +5273,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -5453,12 +5321,6 @@
             "type": "text"
           },
           "g_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -5489,12 +5351,6 @@
             "type": "text"
           },
           "r_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "t": {
@@ -5507,12 +5363,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "v": {
@@ -5567,12 +5417,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -5662,12 +5506,6 @@
             "type": "text"
           },
           "u_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "x": {
@@ -5694,12 +5532,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -5740,12 +5572,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -5781,12 +5607,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "d": {
@@ -5858,12 +5678,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -5876,12 +5690,6 @@
             "type": "text"
           },
           "b_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -5917,12 +5725,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -5958,12 +5760,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -6205,12 +6001,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -6365,12 +6155,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -6434,12 +6218,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -6566,12 +6344,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -6625,12 +6397,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -6666,12 +6432,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -6726,12 +6486,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "v": {
@@ -6936,12 +6690,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -6982,12 +6730,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -7176,12 +6918,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "v": {
@@ -8684,12 +8420,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "u": {
@@ -9055,12 +8785,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "d": {
@@ -9204,12 +8928,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "h": {
@@ -9960,12 +9678,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "x": {
@@ -10168,12 +9880,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "w": {
@@ -10688,12 +10394,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "w": {
@@ -11178,12 +10878,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -11581,12 +11275,6 @@
             "type": "text"
           },
           "u_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "v": {
@@ -12122,12 +11810,6 @@
             "type": "text"
           },
           "s_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "t": {
@@ -13808,12 +13490,6 @@
             "type": "text"
           },
           "b_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "ind_1": {
@@ -14636,12 +14312,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "u": {
@@ -15007,12 +14677,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "e": {
@@ -15771,12 +15435,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -16164,12 +15822,6 @@
             "type": "text"
           },
           "a_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "b": {
@@ -16182,12 +15834,6 @@
             "type": "text"
           },
           "b_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           },
           "c": {
@@ -16200,12 +15846,6 @@
             "type": "text"
           },
           "c_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -16296,12 +15936,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
@@ -16447,12 +16081,6 @@
             "type": "text"
           },
           "t_full": {
-            "fields": {
-              "keyword": {
-                "ignore_above": 256,
-                "type": "keyword"
-              }
-            },
             "type": "text"
           }
         },
