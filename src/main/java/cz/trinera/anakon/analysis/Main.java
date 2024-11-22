@@ -11,6 +11,7 @@ import org.json.JSONObject;
 import org.marc4j.marc.Record;
 
 import java.io.*;
+import java.time.Duration;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
@@ -29,8 +30,8 @@ public class Main {
     //static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
     //static final String M21T_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/text/";
     //Prod
-    static final String M21B_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/binary";
-    static final String M21T_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/text";
+    static final String M21B_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/binary/";
+    static final String M21T_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/text/";
 
     static final int MAX_RECORDS_PER_FILE = 100123;//250000; //10000;
     static final int PRINT_EVERY = 10000;
@@ -42,8 +43,11 @@ public class Main {
     private static long start = System.currentTimeMillis();
 
     public static void main(String[] args) throws IOException {
+        ZonedDateTime start = ZonedDateTime.now();
+        System.out.println("Start time: " + start.format(datetimeIsoFormatter));
         ElasticHelper es = null;
         try {
+
             String homeDir = new File(System.getProperty("user.home")).getAbsolutePath();
             //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
             //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-prod.properties");
@@ -76,7 +80,6 @@ public class Main {
 
             //import
             //MZK04
-            /*
             processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
@@ -85,17 +88,13 @@ public class Main {
             processM21bFile(es, "mzk04.m21_6.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_7.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");
-            */
             //MZK03
-            /*
             processM21bFile(es, "mzk03.m21_1.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_2.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_3.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_4.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_5.m21", "mzk", "MZK03");
-            */
             //MZK01
-            /*
             processM21bFile(es, "mzk01.m21_1.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_2.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_3.m21", "mzk", "MZK01");
@@ -113,7 +112,8 @@ public class Main {
             processM21bFile(es, "mzk01.m21_15.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_16.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_17.m21", "mzk", "MZK01");
-            */
+
+            //smaller libraries
             /*
             processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
             processM21tFile(es, "mkbohumin.txt", "mkbohumin"); //  53 698 záznamů (889 chybných)
@@ -250,6 +250,14 @@ public class Main {
             if (es != null) {
                 es.close();
             }
+            // Print the end time and the duration
+            ZonedDateTime now = ZonedDateTime.now();
+            System.out.println("End time: " + now.format(datetimeIsoFormatter));
+            Duration duration = Duration.between(start, now);
+            long hours = duration.toHours();
+            long minutes = duration.toMinutesPart();
+            long seconds = duration.toSecondsPart();
+            System.out.println("Duration: " + hours + " hours, " + minutes + " minutes, " + seconds + " seconds");
         }
     }
 
