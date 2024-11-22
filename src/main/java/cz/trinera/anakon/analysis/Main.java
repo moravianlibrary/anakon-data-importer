@@ -28,7 +28,7 @@ public class Main {
     static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
     static final String M21T_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/text/";
 
-    static final int MAX_RECORDS_PER_FILE = 150123;//250000; //10000;
+    static final int MAX_RECORDS_PER_FILE = 100123;//250000; //10000;
     static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
@@ -65,7 +65,8 @@ public class Main {
             countM21bRecords("mzk04.m21_6.m21");
             countM21bRecords("mzk04.m21_7.m21");
             countM21bRecords("mzk04.m21_8.m21");*/
-
+            //countM21bRecords("mzk01.m21");
+            //countM21tRecords("kand.txt");
 
             //import
             //MZK01
@@ -108,23 +109,22 @@ public class Main {
             processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");
             */
 
-            //countM21bRecords("mzk01.m21");
-
-            //countM21tRecords("kand.txt");
-            //processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
-            //processM21tFile(es, "mkbohumin.txt", "mkbohumin"); //  53 698 záznamů (889 chybných)s
-            //processM21tFile(es, "mkbrec.txt", "mkbrec"); //  96 469 záznamů (177 chybných)
-            //processM21tFile(es, "mkchocen.txt", "mkchocen"); // 10 147 záznamů (1 651 chybných)
-            //processM21tFile(es, "mkchrudim.txt", "mkchrudim"); // 100 572 záznamů (9 chybných)
-            //processM21tFile(es, "mkdb.txt", "mkdb"); // 15 465 záznamů (2 chybných)
-            //processM21tFile(es, "mkdobra.txt", "mkdobra"); // 16 393 záznamů (23 chybných)
-            //processM21tFile(es, "mkhavirov.txt", "mkhavirov"); // 99 602 záznamů (90 chybných)
-            //processM21tFile(es, "mklit.txt", "mklit"); // 68 864 záznamů (583 chybných)
-            //processM21tFile(es, "mknp.txt", "mknp"); // 31 021 záznamů (1 chybných)
-            //processM21tFile(es, "mkstrak.txt", "mkstrak"); // 90 839 záznamů (41 chybných)
-            //processM21tFile(es, "rkka.txt", "rkka"); //  120 636 záznamů (58 chybných)
-            //processM21tFile(es, "slavoj.txt", "slavoj"); // 51 736 záznamů (670 chybných)
-            //processM21tFile(es, "queer.txt", "queer"); // 501 záznamů (1 chybných)
+            /*
+            processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
+            processM21tFile(es, "mkbohumin.txt", "mkbohumin"); //  53 698 záznamů (889 chybných)
+            processM21tFile(es, "mkbrec.txt", "mkbrec"); //  96 469 záznamů (177 chybných)
+            processM21tFile(es, "mkchocen.txt", "mkchocen"); // 10 147 záznamů (1 651 chybných)
+            processM21tFile(es, "mkchrudim.txt", "mkchrudim"); // 100 572 záznamů (9 chybných)
+            processM21tFile(es, "mkdb.txt", "mkdb"); // 15 465 záznamů (2 chybných)
+            processM21tFile(es, "mkdobra.txt", "mkdobra"); // 16 393 záznamů (23 chybných)
+            processM21tFile(es, "mkhavirov.txt", "mkhavirov"); // 99 602 záznamů (90 chybných)
+            processM21tFile(es, "mklit.txt", "mklit"); // 68 864 záznamů (583 chybných)
+            processM21tFile(es, "mknp.txt", "mknp"); // 31 021 záznamů (1 chybných)
+            processM21tFile(es, "mkstrak.txt", "mkstrak"); // 90 839 záznamů (41 chybných)
+            processM21tFile(es, "rkka.txt", "rkka"); //  120 636 záznamů (58 chybných)
+            processM21tFile(es, "slavoj.txt", "slavoj"); // 51 736 záznamů (670 chybných)
+            processM21tFile(es, "queer.txt", "queer"); // 501 záznamů (1 chybných)
+             */
 
             //TODO: format, kde je kazdy zaznam prefixovany ID
             /*
@@ -235,9 +235,9 @@ public class Main {
 
             //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
             //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
-            File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema.json");
-            File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema_enhanced.json");
-            buildNewSchema(schemaIn, schemaOut);
+            //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema.json");
+            //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema_enhanced.json");
+            //buildNewSchema(schemaIn, schemaOut);
             //initIndex(es, schemaOut);
         } finally {
             if (es != null) {
