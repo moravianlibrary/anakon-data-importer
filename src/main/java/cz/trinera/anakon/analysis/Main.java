@@ -237,8 +237,10 @@ public class Main {
             //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
             //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema.json");
             //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema_enhanced.json");
-            //buildNewSchema(schemaIn, schemaOut);
-            //initIndex(es, schemaOut);
+            File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema.json");
+            File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema_enhanced.json");
+            buildNewSchema(schemaIn, schemaOut);
+            initIndex(es, schemaOut);
         } finally {
             if (es != null) {
                 es.close();
@@ -288,7 +290,7 @@ public class Main {
         }
         JSONObject schema = FileUtils.readJsonFromFile(schemaFile);
         JSONObject settings = new JSONObject();
-        settings.put("index.mapping.nested_fields.limit", 200);
+        settings.put("index.mapping.nested_fields.limit", 5000);
         schema.put("settings", settings);
         es.initIndex(schema);
     }

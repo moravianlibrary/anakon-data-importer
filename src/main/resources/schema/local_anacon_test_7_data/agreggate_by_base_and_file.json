@@ -1,0 +1,344 @@
+{
+  "took": 125,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 10000,
+      "relation": "gte"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "library_base_counts": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0,
+      "buckets": [
+        {
+          "key": "MZK01",
+          "doc_count": 1555173,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mzk01.m21_1.m21",
+                "doc_count": 100000
+              },
+              {
+                "key": "mzk01.m21_14.m21",
+                "doc_count": 100000
+              },
+              {
+                "key": "mzk01.m21_15.m21",
+                "doc_count": 100000
+              },
+              {
+                "key": "mzk01.m21_16.m21",
+                "doc_count": 100000
+              },
+              {
+                "key": "mzk01.m21_3.m21",
+                "doc_count": 100000
+              },
+              {
+                "key": "mzk01.m21_4.m21",
+                "doc_count": 100000
+              },
+              {
+                "key": "mzk01.m21_5.m21",
+                "doc_count": 100000
+              },
+              {
+                "key": "mzk01.m21_13.m21",
+                "doc_count": 99986
+              },
+              {
+                "key": "mzk01.m21_12.m21",
+                "doc_count": 99966
+              },
+              {
+                "key": "mzk01.m21_8.m21",
+                "doc_count": 99934
+              },
+              {
+                "key": "mzk01.m21_11.m21",
+                "doc_count": 99919
+              },
+              {
+                "key": "mzk01.m21_10.m21",
+                "doc_count": 99896
+              },
+              {
+                "key": "mzk01.m21_9.m21",
+                "doc_count": 99857
+              },
+              {
+                "key": "mzk01.m21_6.m21",
+                "doc_count": 99660
+              },
+              {
+                "key": "mzk01.m21_2.m21",
+                "doc_count": 67251
+              },
+              {
+                "key": "mzk01.m21_17.m21",
+                "doc_count": 64486
+              },
+              {
+                "key": "mzk01.m21_7.m21",
+                "doc_count": 24218
+              }
+            ]
+          }
+        },
+        {
+          "key": "MZK03",
+          "doc_count": 212138,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mzk03.m21_1.m21",
+                "doc_count": 50000
+              },
+              {
+                "key": "mzk03.m21_2.m21",
+                "doc_count": 50000
+              },
+              {
+                "key": "mzk03.m21_3.m21",
+                "doc_count": 50000
+              },
+              {
+                "key": "mzk03.m21_4.m21",
+                "doc_count": 50000
+              },
+              {
+                "key": "mzk03.m21_5.m21",
+                "doc_count": 12138
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKCHRUDIM01",
+          "doc_count": 100123,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mkchrudim.txt",
+                "doc_count": 100123
+              }
+            ]
+          }
+        },
+        {
+          "key": "RKKA01",
+          "doc_count": 100123,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "rkka.txt",
+                "doc_count": 100123
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKHAVIROV01",
+          "doc_count": 99512,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mkhavirov.txt",
+                "doc_count": 99512
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKBREC01",
+          "doc_count": 96292,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mkbrec.txt",
+                "doc_count": 96292
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKSTRAK01",
+          "doc_count": 90798,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mkstrak.txt",
+                "doc_count": 90798
+              }
+            ]
+          }
+        },
+        {
+          "key": "MZK04",
+          "doc_count": 74550,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mzk04.m21_1.m21",
+                "doc_count": 10000
+              },
+              {
+                "key": "mzk04.m21_2.m21",
+                "doc_count": 10000
+              },
+              {
+                "key": "mzk04.m21_3.m21",
+                "doc_count": 10000
+              },
+              {
+                "key": "mzk04.m21_4.m21",
+                "doc_count": 10000
+              },
+              {
+                "key": "mzk04.m21_5.m21",
+                "doc_count": 10000
+              },
+              {
+                "key": "mzk04.m21_6.m21",
+                "doc_count": 10000
+              },
+              {
+                "key": "mzk04.m21_7.m21",
+                "doc_count": 10000
+              },
+              {
+                "key": "mzk04.m21_8.m21",
+                "doc_count": 4550
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKLIT01",
+          "doc_count": 68281,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mklit.txt",
+                "doc_count": 68281
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKBOHUMIN01",
+          "doc_count": 52809,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mkbohumin.txt",
+                "doc_count": 52809
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKNP01",
+          "doc_count": 31020,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mknp.txt",
+                "doc_count": 31020
+              }
+            ]
+          }
+        },
+        {
+          "key": "KAND01",
+          "doc_count": 29112,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "kand.txt",
+                "doc_count": 29112
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKDOBRA01",
+          "doc_count": 16370,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mkdobra.txt",
+                "doc_count": 16370
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKDB01",
+          "doc_count": 15463,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mkdb.txt",
+                "doc_count": 15463
+              }
+            ]
+          }
+        },
+        {
+          "key": "MKCHOCEN01",
+          "doc_count": 8496,
+          "file_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "mkchocen.txt",
+                "doc_count": 8496
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

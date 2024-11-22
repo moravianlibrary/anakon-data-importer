@@ -76,6 +76,15 @@
           }
         }
       },
+      "cf_009": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
       "df_010": {
         "properties": {
           "a": {
@@ -179,7 +188,25 @@
       },
       "df_020": {
         "properties": {
+          "6": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -206,6 +233,15 @@
               }
             }
           },
+          "c_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "g": {
             "type": "text",
             "fields": {
@@ -215,7 +251,25 @@
               }
             }
           },
+          "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "q": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "q_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -291,6 +345,15 @@
               }
             }
           },
+          "q": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "y": {
             "type": "text",
             "fields": {
@@ -349,6 +412,15 @@
               }
             }
           },
+          "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "ind_1": {
             "type": "text",
             "fields": {
@@ -377,6 +449,19 @@
             }
           },
           "z": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_027": {
+        "properties": {
+          "a": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -997,6 +1082,15 @@
               }
             }
           },
+          "m": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "n": {
             "type": "text",
             "fields": {
@@ -1107,6 +1201,15 @@
                 "ignore_above": 256
               }
             }
+          },
+          "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
           }
         }
       },
@@ -1153,6 +1256,15 @@
       "df_046": {
         "properties": {
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "k": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -1433,6 +1545,24 @@
               }
             }
           },
+          "k": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "w": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "x": {
             "type": "text",
             "fields": {
@@ -1528,6 +1658,15 @@
             }
           },
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -1670,6 +1809,15 @@
               }
             }
           },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "q": {
             "type": "text",
             "fields": {
@@ -1767,6 +1915,15 @@
               }
             }
           },
+          "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "4": {
             "type": "text",
             "fields": {
@@ -1840,6 +1997,15 @@
             }
           },
           "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "d_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -2009,6 +2175,15 @@
                 "ignore_above": 256
               }
             }
+          },
+          "z": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
           }
         }
       },
@@ -2067,7 +2242,25 @@
       },
       "df_110": {
         "properties": {
+          "0": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "4": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "6": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -2121,6 +2314,15 @@
               }
             }
           },
+          "e": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "f": {
             "type": "text",
             "fields": {
@@ -2149,6 +2351,15 @@
             }
           },
           "ind_2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "l": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -2198,6 +2409,15 @@
             }
           },
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -2273,6 +2493,15 @@
       },
       "df_130": {
         "properties": {
+          "3": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "7": {
             "type": "text",
             "fields": {
@@ -2639,6 +2868,15 @@
               }
             }
           },
+          "h": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "ind_1": {
             "type": "text",
             "fields": {
@@ -2898,6 +3136,15 @@
               }
             }
           },
+          "8": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "C": {
             "type": "text",
             "fields": {
@@ -3015,7 +3262,25 @@
               }
             }
           },
+          "g_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "h": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "h_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -3136,7 +3401,25 @@
               }
             }
           },
+          "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "3": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "7": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -3182,6 +3465,15 @@
             }
           },
           "c": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "e": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -3289,7 +3581,25 @@
               }
             }
           },
+          "x": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "y": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "z": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -3312,6 +3622,15 @@
             }
           },
           "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "e": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -3348,6 +3667,15 @@
             }
           },
           "ind_2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "j": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -3837,6 +4165,15 @@
               }
             }
           },
+          "3_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "6": {
             "type": "text",
             "fields": {
@@ -3874,6 +4211,15 @@
             }
           },
           "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -4052,6 +4398,19 @@
       "df_312": {
         "properties": {
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_318": {
+        "properties": {
+          "r": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -4246,6 +4605,15 @@
       },
       "df_344": {
         "properties": {
+          "0": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "2": {
             "type": "text",
             "fields": {
@@ -4380,6 +4748,15 @@
       },
       "df_347": {
         "properties": {
+          "0": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "2": {
             "type": "text",
             "fields": {
@@ -4672,6 +5049,72 @@
           }
         }
       },
+      "df_385": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "m": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_386": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "m": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_388": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_400": {
         "properties": {
           "a": {
@@ -4736,6 +5179,15 @@
               }
             }
           },
+          "n": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "p": {
             "type": "text",
             "fields": {
@@ -4746,6 +5198,15 @@
             }
           },
           "v": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "x": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -5070,6 +5531,15 @@
               }
             }
           },
+          "8": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "N": {
             "type": "text",
             "fields": {
@@ -5098,6 +5568,24 @@
             }
           },
           "a_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "c": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "e": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -5230,6 +5718,15 @@
       },
       "df_504": {
         "properties": {
+          "8": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "a": {
             "type": "text",
             "fields": {
@@ -5423,6 +5920,15 @@
               }
             }
           },
+          "u": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "v": {
             "type": "text",
             "fields": {
@@ -5520,6 +6026,15 @@
               }
             }
           },
+          "a_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "b": {
             "type": "text",
             "fields": {
@@ -5574,7 +6089,25 @@
               }
             }
           },
+          "v": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "x": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "z": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -5587,6 +6120,15 @@
       },
       "df_511": {
         "properties": {
+          "8": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "a": {
             "type": "text",
             "fields": {
@@ -5651,6 +6193,19 @@
           }
         }
       },
+      "df_516": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_518": {
         "properties": {
           "0": {
@@ -5690,6 +6245,15 @@
             }
           },
           "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_1": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -5783,7 +6347,43 @@
               }
             }
           },
+          "c": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "u": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "u_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -5796,6 +6396,15 @@
       },
       "df_521": {
         "properties": {
+          "3": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "P": {
             "type": "text",
             "fields": {
@@ -5815,6 +6424,24 @@
             }
           },
           "a_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -5916,6 +6543,15 @@
       "df_530": {
         "properties": {
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -6156,6 +6792,15 @@
             }
           },
           "e": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "h": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -6483,7 +7128,25 @@
               }
             }
           },
+          "3_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "5": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "8": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -6518,6 +7181,42 @@
                 "ignore_above": 256
               }
             }
+          },
+          "b_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "c": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "e": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
           }
         }
       },
@@ -6542,6 +7241,15 @@
             }
           },
           "a_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_2": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -6682,6 +7390,15 @@
               }
             }
           },
+          "b_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "c": {
             "type": "text",
             "fields": {
@@ -6710,6 +7427,15 @@
             }
           },
           "k": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "r": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -6886,6 +7612,15 @@
               }
             }
           },
+          "3": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "4": {
             "type": "text",
             "fields": {
@@ -6958,6 +7693,15 @@
               }
             }
           },
+          "f": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "ind_1": {
             "type": "text",
             "fields": {
@@ -6968,6 +7712,15 @@
             }
           },
           "ind_2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "k": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -7040,6 +7793,15 @@
             }
           },
           "t_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "u": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -7137,6 +7899,15 @@
       },
       "df_610": {
         "properties": {
+          "0": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "2": {
             "type": "text",
             "fields": {
@@ -7611,6 +8382,15 @@
               }
             }
           },
+          "3": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "4": {
             "type": "text",
             "fields": {
@@ -7687,7 +8467,25 @@
       },
       "df_650": {
         "properties": {
+          "0": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "3": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -7786,6 +8584,15 @@
               }
             }
           },
+          "q": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "v": {
             "type": "text",
             "fields": {
@@ -7836,6 +8643,15 @@
             }
           },
           "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "3": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -7929,6 +8745,15 @@
       },
       "df_653": {
         "properties": {
+          "6": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "7": {
             "type": "text",
             "fields": {
@@ -7938,7 +8763,25 @@
               }
             }
           },
+          "8": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -7996,7 +8839,25 @@
               }
             }
           },
+          "3": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "7": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "8": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -8225,6 +9086,50 @@
           }
         }
       },
+      "df_690": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_692": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "j": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "y": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_6T5": {
         "properties": {
           "2": {
@@ -8267,7 +9172,25 @@
       },
       "df_700": {
         "properties": {
+          "0": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "2": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -8322,6 +9245,33 @@
             }
           },
           "9": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "G": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "J": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "M": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -8563,11 +9513,38 @@
                 "ignore_above": 256
               }
             }
+          },
+          "y": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "z": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
           }
         }
       },
       "df_710": {
         "properties": {
+          "0": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "4": {
             "type": "text",
             "fields": {
@@ -8761,6 +9738,15 @@
       },
       "df_711": {
         "properties": {
+          "1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "4": {
             "type": "text",
             "fields": {
@@ -8843,6 +9829,24 @@
             }
           },
           "ind_2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "l": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "m": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -9181,7 +10185,105 @@
               }
             }
           },
+          "c": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_760": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "h": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "t": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "w": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_762": {
+        "properties": {
+          "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "t": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -9226,6 +10328,15 @@
       "df_765": {
         "properties": {
           "4": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "6": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -9799,6 +10910,15 @@
               }
             }
           },
+          "w": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "x": {
             "type": "text",
             "fields": {
@@ -9809,6 +10929,55 @@
             }
           },
           "z": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_774": {
+        "properties": {
+          "i": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "t": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "w": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -9924,6 +11093,15 @@
               }
             }
           },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "c": {
             "type": "text",
             "fields": {
@@ -10022,11 +11200,65 @@
                 "ignore_above": 256
               }
             }
+          },
+          "z": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
           }
         }
       },
       "df_777": {
         "properties": {
+          "7": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "h": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "ind_1": {
             "type": "text",
             "fields": {
@@ -10036,7 +11268,34 @@
               }
             }
           },
+          "ind_2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "l": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "t": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "w": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -10376,6 +11635,15 @@
               }
             }
           },
+          "7": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "a": {
             "type": "text",
             "fields": {
@@ -10467,6 +11735,15 @@
             }
           },
           "m": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "n": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -10748,6 +12025,15 @@
               }
             }
           },
+          "s": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "t": {
             "type": "text",
             "fields": {
@@ -10975,6 +12261,24 @@
               }
             }
           },
+          "6": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "7": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "9": {
             "type": "text",
             "fields": {
@@ -11012,6 +12316,15 @@
             }
           },
           "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "g": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -11364,6 +12677,15 @@
               }
             }
           },
+          "m": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "q": {
             "type": "text",
             "fields": {
@@ -11645,6 +12967,15 @@
               }
             }
           },
+          "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "f": {
             "type": "text",
             "fields": {
@@ -11655,6 +12986,15 @@
             }
           },
           "g": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "g_full": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -11811,6 +13151,19 @@
           }
         }
       },
+      "df_909": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_910": {
         "properties": {
           "1": {
@@ -11877,6 +13230,15 @@
             }
           },
           "k": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "l": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -12007,6 +13369,15 @@
             }
           },
           "r": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "s": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -12251,8 +13622,186 @@
           }
         }
       },
+      "df_936": {
+        "properties": {
+          "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_937": {
+        "properties": {
+          "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_938": {
+        "properties": {
+          "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_940": {
+        "properties": {
+          "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "3": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "x": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "y": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "z": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_941": {
         "properties": {
+          "2": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "3": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "a": {
             "type": "text",
             "fields": {
@@ -12272,6 +13821,24 @@
             }
           },
           "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "x": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "z": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -12661,12 +14228,39 @@
                 "ignore_above": 256
               }
             }
+          },
+          "f": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "g": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
           }
         }
       },
       "df_970": {
         "properties": {
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -12731,6 +14325,19 @@
           }
         }
       },
+      "df_974": {
+        "properties": {
+          "f": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_975": {
         "properties": {
           "4": {
@@ -12779,6 +14386,15 @@
             }
           },
           "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "ind_2": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -12896,6 +14512,73 @@
           }
         }
       },
+      "df_979": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "e": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "f": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "i": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "j": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "n": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "x": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_980": {
         "properties": {
           "1": {
@@ -12961,6 +14644,15 @@
               }
             }
           },
+          "f": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "g": {
             "type": "text",
             "fields": {
@@ -12980,6 +14672,15 @@
             }
           },
           "k": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "l": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -13016,6 +14717,15 @@
             }
           },
           "v": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "w": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -13311,6 +15021,46 @@
           }
         }
       },
+      "df_992": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "a_full": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "c": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_995": {
         "properties": {
           "D": {
@@ -13403,6 +15153,33 @@
               }
             }
           },
+          "n": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "o": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "s": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
           "y": {
             "type": "text",
             "fields": {
@@ -13417,6 +15194,114 @@
       "df_996": {
         "properties": {
           "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "b": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "d": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "h": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "i": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "l": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "n": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "r": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "s": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "t": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "w": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "y": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "z": {
             "type": "text",
             "fields": {
               "keyword": {
@@ -13677,6 +15562,19 @@
           }
         }
       },
+      "df_C01": {
+        "properties": {
+          "a": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
       "df_C97": {
         "properties": {
           "c": {
@@ -13689,6 +15587,19 @@
             }
           },
           "ind_1": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          }
+        }
+      },
+      "df_C99": {
+        "properties": {
+          "d": {
             "type": "text",
             "fields": {
               "keyword": {

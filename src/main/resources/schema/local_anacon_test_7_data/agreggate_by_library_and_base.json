@@ -1,0 +1,216 @@
+{
+  "took": 1205,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 10000,
+      "relation": "gte"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "library_counts": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0,
+      "buckets": [
+        {
+          "key": "mzk",
+          "doc_count": 1841861,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MZK01",
+                "doc_count": 1555173
+              },
+              {
+                "key": "MZK03",
+                "doc_count": 212138
+              },
+              {
+                "key": "MZK04",
+                "doc_count": 74550
+              }
+            ]
+          }
+        },
+        {
+          "key": "mkchrudim",
+          "doc_count": 100123,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKCHRUDIM01",
+                "doc_count": 100123
+              }
+            ]
+          }
+        },
+        {
+          "key": "rkka",
+          "doc_count": 100123,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "RKKA01",
+                "doc_count": 100123
+              }
+            ]
+          }
+        },
+        {
+          "key": "mkhavirov",
+          "doc_count": 99512,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKHAVIROV01",
+                "doc_count": 99512
+              }
+            ]
+          }
+        },
+        {
+          "key": "mkbrec",
+          "doc_count": 96292,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKBREC01",
+                "doc_count": 96292
+              }
+            ]
+          }
+        },
+        {
+          "key": "mkstrak",
+          "doc_count": 90798,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKSTRAK01",
+                "doc_count": 90798
+              }
+            ]
+          }
+        },
+        {
+          "key": "mklit",
+          "doc_count": 68281,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKLIT01",
+                "doc_count": 68281
+              }
+            ]
+          }
+        },
+        {
+          "key": "mkbohumin",
+          "doc_count": 52809,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKBOHUMIN01",
+                "doc_count": 52809
+              }
+            ]
+          }
+        },
+        {
+          "key": "mknp",
+          "doc_count": 31020,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKNP01",
+                "doc_count": 31020
+              }
+            ]
+          }
+        },
+        {
+          "key": "kand",
+          "doc_count": 29112,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "KAND01",
+                "doc_count": 29112
+              }
+            ]
+          }
+        },
+        {
+          "key": "mkdobra",
+          "doc_count": 16370,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKDOBRA01",
+                "doc_count": 16370
+              }
+            ]
+          }
+        },
+        {
+          "key": "mkdb",
+          "doc_count": 15463,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKDB01",
+                "doc_count": 15463
+              }
+            ]
+          }
+        },
+        {
+          "key": "mkchocen",
+          "doc_count": 8496,
+          "base_counts": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "MKCHOCEN01",
+                "doc_count": 8496
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
