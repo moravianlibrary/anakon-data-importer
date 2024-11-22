@@ -25,8 +25,12 @@ public class Main {
     private static final Logger logger = Logger.getLogger(Main.class.getName());
     private static final DateTimeFormatter datetimeIsoFormatter = DateTimeFormatter.ISO_INSTANT;
 
-    static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
-    static final String M21T_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/text/";
+    //TODO: move to config
+    //static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
+    //static final String M21T_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/text/";
+    //Prod
+    static final String M21B_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/binary";
+    static final String M21T_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/text";
 
     static final int MAX_RECORDS_PER_FILE = 100123;//250000; //10000;
     static final int PRINT_EVERY = 10000;
@@ -41,8 +45,10 @@ public class Main {
         ElasticHelper es = null;
         try {
             String homeDir = new File(System.getProperty("user.home")).getAbsolutePath();
-            File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
+            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
             //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-prod.properties");
+            //production config
+            File configFile = new File("/home/anakon/aleph-ingest/config.properties");
             es = new ElasticHelper(configFile);
             if (CLEAR_INDEX) {
                 es.clearIndex();
@@ -69,6 +75,25 @@ public class Main {
             //countM21tRecords("kand.txt");
 
             //import
+            //MZK04
+            /*
+            processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_4.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_5.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_6.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_7.m21", "mzk", "MZK04");
+            processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");
+            */
+            //MZK03
+            /*
+            processM21bFile(es, "mzk03.m21_1.m21", "mzk", "MZK03");
+            processM21bFile(es, "mzk03.m21_2.m21", "mzk", "MZK03");
+            processM21bFile(es, "mzk03.m21_3.m21", "mzk", "MZK03");
+            processM21bFile(es, "mzk03.m21_4.m21", "mzk", "MZK03");
+            processM21bFile(es, "mzk03.m21_5.m21", "mzk", "MZK03");
+            */
             //MZK01
             /*
             processM21bFile(es, "mzk01.m21_1.m21", "mzk", "MZK01");
@@ -89,26 +114,6 @@ public class Main {
             processM21bFile(es, "mzk01.m21_16.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_17.m21", "mzk", "MZK01");
             */
-            //MZK03
-            /*
-            processM21bFile(es, "mzk03.m21_1.m21", "mzk", "MZK03");
-            processM21bFile(es, "mzk03.m21_2.m21", "mzk", "MZK03");
-            processM21bFile(es, "mzk03.m21_3.m21", "mzk", "MZK03");
-            processM21bFile(es, "mzk03.m21_4.m21", "mzk", "MZK03");
-            processM21bFile(es, "mzk03.m21_5.m21", "mzk", "MZK03");
-            */
-            //MZK04
-            /*
-            processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_4.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_5.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_6.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_7.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");
-            */
-
             /*
             processM21tFile(es, "kand.txt", "kand", "KAND01"); // 29 457 záznamů (345 chybných)
             processM21tFile(es, "mkbohumin.txt", "mkbohumin"); //  53 698 záznamů (889 chybných)
@@ -239,8 +244,8 @@ public class Main {
             //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema_enhanced.json");
             File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema.json");
             File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema_enhanced.json");
-            buildNewSchema(schemaIn, schemaOut);
-            initIndex(es, schemaOut);
+            //buildNewSchema(schemaIn, schemaOut);
+            //initIndex(es, schemaOut);
         } finally {
             if (es != null) {
                 es.close();
