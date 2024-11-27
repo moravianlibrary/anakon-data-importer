@@ -79,7 +79,7 @@ public class Marc21BinaryFormatFileHandler implements Marc21FileHandler {
         logger.info("Writing " + records.size() + " records to file " + outputFile.getName());
         MarcStreamWriter writer = null;
         try (OutputStream outputStream = new FileOutputStream(outputFile)) {
-            writer = new MarcStreamWriter(outputStream);
+            writer = new MarcStreamWriter(outputStream, "UTF-8");
             for (org.marc4j.marc.Record record : records) {
                 writer.write(record); // Write the record in binary MARC format
             }

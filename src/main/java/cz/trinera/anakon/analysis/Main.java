@@ -27,13 +27,13 @@ public class Main {
     private static final DateTimeFormatter datetimeIsoFormatter = DateTimeFormatter.ISO_INSTANT;
 
     //TODO: move to config
-    //static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
-    //static final String M21T_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/text/";
+    static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
+    static final String M21T_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/text/";
     //Prod
-    static final String M21B_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/binary/";
-    static final String M21T_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/text/";
+    //static final String M21B_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/binary/";
+    //static final String M21T_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/text/";
 
-    static final int MAX_RECORDS_PER_FILE = 100123;//250000; //10000;
+    static final int MAX_RECORDS_PER_FILE = 150123;//250000; //10000;
     static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
@@ -49,10 +49,10 @@ public class Main {
         try {
 
             String homeDir = new File(System.getProperty("user.home")).getAbsolutePath();
-            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
+            File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
             //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-prod.properties");
             //production config
-            File configFile = new File("/home/anakon/aleph-ingest/config.properties");
+            //File configFile = new File("/home/anakon/aleph-ingest/config.properties");
             es = new ElasticHelper(configFile);
             if (CLEAR_INDEX) {
                 es.clearIndex();
@@ -63,38 +63,32 @@ public class Main {
             //processM21bFile(es, "mzk01.m21", "mzk", "MZK01"); //1 664 486 záznamů (782 neplatných)
 
             //split big files
-            //splitM21bFile("mzk01.m21", 100000);
+            //splitM21bFile("mzk01.m21", 50000);
             //splitM21bFile("mzk03.m21", 50000);
-            //splitM21bFile("mzk04.m21", 10000);
+            //splitM21bFile("mzk04.m21", 50000);
 
             /*countM21bRecords("mzk04.m21_1.m21");
             countM21bRecords("mzk04.m21_2.m21");
-            countM21bRecords("mzk04.m21_3.m21");
-            countM21bRecords("mzk04.m21_4.m21");
-            countM21bRecords("mzk04.m21_5.m21");
-            countM21bRecords("mzk04.m21_6.m21");
-            countM21bRecords("mzk04.m21_7.m21");
-            countM21bRecords("mzk04.m21_8.m21");*/
+            */
             //countM21bRecords("mzk01.m21");
             //countM21tRecords("kand.txt");
 
             //import
             //MZK04
+            /*
             processM21bFile(es, "mzk04.m21_1.m21", "mzk", "MZK04");
             processM21bFile(es, "mzk04.m21_2.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_3.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_4.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_5.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_6.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_7.m21", "mzk", "MZK04");
-            processM21bFile(es, "mzk04.m21_8.m21", "mzk", "MZK04");
+            */
             //MZK03
+            /*
             processM21bFile(es, "mzk03.m21_1.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_2.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_3.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_4.m21", "mzk", "MZK03");
             processM21bFile(es, "mzk03.m21_5.m21", "mzk", "MZK03");
+            */
             //MZK01
+            /*
             processM21bFile(es, "mzk01.m21_1.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_2.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_3.m21", "mzk", "MZK01");
@@ -112,6 +106,24 @@ public class Main {
             processM21bFile(es, "mzk01.m21_15.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_16.m21", "mzk", "MZK01");
             processM21bFile(es, "mzk01.m21_17.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_18.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_19.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_20.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_21.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_22.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_23.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_24.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_25.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_26.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_27.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_28.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_29.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_30.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_31.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_32.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_33.m21", "mzk", "MZK01");
+            processM21bFile(es, "mzk01.m21_34.m21", "mzk", "MZK01");
+            */
 
             //smaller libraries
             /*
@@ -129,7 +141,7 @@ public class Main {
             processM21tFile(es, "rkka.txt", "rkka"); //  120 636 záznamů (58 chybných)
             processM21tFile(es, "slavoj.txt", "slavoj"); // 51 736 záznamů (670 chybných)
             processM21tFile(es, "queer.txt", "queer"); // 501 záznamů (1 chybných)
-             */
+            */
 
             //TODO: format, kde je kazdy zaznam prefixovany ID
             /*
@@ -358,6 +370,7 @@ public class Main {
             for (org.marc4j.marc.Record record : records) {
                 if (!INDEX_RECORDS) {
                     System.out.println("INDEXING DISABLED: ignoring record #" + counter);
+                    System.out.println(record.toString());
                 } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
                     //System.out.println("Skipping record #" + counter);
                 } else {
