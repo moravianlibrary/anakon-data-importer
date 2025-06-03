@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "index": {
+      "mapping": {
+        "nested_fields": {
+          "limit": "5000"
+        },
+        "total_fields": {
+          "limit": "5000"
+        }
+      },
+      "number_of_shards": "1",
+      "max_result_window": "50000",
+      "number_of_replicas": "1"
+    }
+  }
+}

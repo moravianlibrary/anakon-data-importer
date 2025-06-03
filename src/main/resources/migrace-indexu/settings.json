@@ -1,0 +1,32 @@
+{
+  "anakon_test_5": {
+    "settings": {
+      "index": {
+        "routing": {
+          "allocation": {
+            "include": {
+              "_tier_preference": "data_content"
+            }
+          }
+        },
+        "mapping": {
+          "nested_fields": {
+            "limit": "5000"
+          },
+          "total_fields": {
+            "limit": "5000"
+          }
+        },
+        "number_of_shards": "1",
+        "provided_name": "anakon_test_5",
+        "max_result_window": "50000",
+        "creation_date": "1732280816828",
+        "number_of_replicas": "1",
+        "uuid": "0n5smjboRHOBF-DfnS6eZw",
+        "version": {
+          "created": "8512000"
+        }
+      }
+    }
+  }
+}
