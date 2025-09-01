@@ -26,14 +26,18 @@ public class Main {
     private static final Logger logger = Logger.getLogger(Main.class.getName());
     private static final DateTimeFormatter datetimeIsoFormatter = DateTimeFormatter.ISO_INSTANT;
 
+    //TODO: https://docs.google.com/document/d/1faO0YBquyI3e6vSPIgEhCwTRVOWyTnh02E4YlIhaCp4/edit?tab=t.0
+
     //TODO: move to config
-    static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
+    //static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/binary/";
+    static final String M21B_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/MZK-2025-09-01/binary/";
     static final String M21T_INPUT_FILE_DIR = new File(System.getProperty("user.home")).getAbsolutePath() + "/TrineraProjects/Anakon/data/input-data/text/";
     //Prod
     //static final String M21B_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/binary/";
     //static final String M21T_INPUT_FILE_DIR = "/home/anakon/aleph-ingest-data/text/";
 
-    static final int MAX_RECORDS_PER_FILE = 150123;//250000; //10000;
+    //static final int MAX_RECORDS_PER_FILE = 150123;//250000; //10000;
+    static final int MAX_RECORDS_PER_FILE = Integer.MAX_VALUE;
     static final int PRINT_EVERY = 10000;
     static final boolean CLEAR_INDEX = false;
     static final boolean INDEX_RECORDS = true;
@@ -49,8 +53,12 @@ public class Main {
         try {
 
             String homeDir = new File(System.getProperty("user.home")).getAbsolutePath();
-            File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
+            //TODO: config-dev.properties z domaciho compu
+            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-sample.properties");
+            File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/local/config.properties");
+            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
             //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-prod.properties");
+
             //production config
             //File configFile = new File("/home/anakon/aleph-ingest/config.properties");
             es = new ElasticHelper(configFile);
@@ -58,9 +66,12 @@ public class Main {
                 es.clearIndex();
             }
             //import whole files (no splitting) - not feasible for large files
+            //processM21bFile(es, "sbp01.m21", "mzk", "SBP01"); //
+            //processM21tFile(es, "sbp01.m21", "sbp01"); // 99 602 záznamů (90 chybných)
             //processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
             //processM21bFile(es, "mzk03.m21", "mzk", "MZK03"); //  212 138 záznamů
             //processM21bFile(es, "mzk01.m21", "mzk", "MZK01"); //1 664 486 záznamů (782 neplatných)
+            processM21bFile(es, "mzk03all.iso", "mzk", "MZK03"); //  214 129 záznamů
 
             //split big files
             //splitM21bFile("mzk01.m21", 50000);

@@ -1,12 +1,16 @@
+Settings
+============================
+https://es8.dev-service.trinera.cloud/_settings?include_defaults=true
+https://es8.dev-service.trinera.cloud/anakon_test_6/_settings
+
 
 Limit na počet polí
 ===================
 Rychle jsme se dostali na default limit 1000 polí v ES. To nám stačit nebude. Nejjednodušší řešení je zvýšit limit globálně pro každý index:
-
 Je potřeba to nastavit takhle pro nové indexy:
 
 ## update max-field limit
-curl -X "PUT" "http://localhost:9200/_template/global_field_limit_template" \
+curl -X "PUT" "https://es8.dev-service.trinera.cloud/_template/global_field_limit_template" \
      -H 'Content-Type: application/json; charset=utf-8' \
      -u 'elastic:PASSWORD' \
      -d $'{
@@ -14,6 +18,37 @@ curl -X "PUT" "http://localhost:9200/_template/global_field_limit_template" \
     "*"
   ],
   "settings": {
-    "index.mapping.total_fields.limit": 2000
+    "index.mapping.total_fields.limit": 5000
   }
 }'
+
+Inicializace nového indexu s nastavením
+============================================
+## NEW create index with settings
+curl -X "PUT" "https://es8.dev-service.trinera.cloud/anakon_test_6" \
+     -H 'Content-Type: application/json' \
+     -u 'elastic:PASSWORD' \
+     -d $'{
+  "settings": {
+    "index": {
+      "mapping": {
+        "total_fields": {
+          "limit": "5000"
+        },
+        "nested_fields": {
+          "limit": "5000"
+        }
+      },
+      "number_of_replicas": "1",
+      "number_of_shards": "1",
+      "max_result_window": "50000"
+    }
+  }
+}'
+
+Spočítání polí v indexu
+=========================
+curl -s -X GET "https://es8.dev-service.trinera.cloud/anakon_test_6/_mapping" \
+        -u "LOGIN:PASSWORD" | \
+jq '.. | objects | .properties? | keys? | .[]' | wc -l
+# aktuálně 2272 polí

@@ -43,3 +43,6 @@ bin/
 /src/main/resources/config-dev.properties
 /src/main/resources/config-prod.properties
 /src/main/resources/migrace-indexu/secret.txt
+
+### confidential files ###
+/src/main/resources/local/*
