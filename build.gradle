@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'cz.trinera.anakon'
-version = '1.2.0'
+version = '1.3.0'
 
 repositories {
     mavenCentral()
@@ -13,7 +13,11 @@ repositories {
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    //cli
+    implementation 'commons-cli:commons-cli:1.4'
+    //marc21 parser
     implementation 'org.marc4j:marc4j:2.9'
+    //elasticsearch client
     implementation 'org.elasticsearch.client:elasticsearch-rest-client:7.17.7'
     //implementation 'com.google.guava:guava:28.0-jre'
     implementation 'org.json:json:20220924'
@@ -25,17 +29,20 @@ test {
 
 application {
     // Define the main class for the application
-    mainClassName = 'cz.trinera.anakon.analysis.Main'
+    mainClassName = 'cz.trinera.anakon.data_importer.Cli'
 }
 
 jar {
     manifest {
         attributes(
-                'Main-Class': 'cz.trinera.anakon.analysis.Main'
+                'Main-Class': application.mainClass
         )
     }
     from {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    // Exclude test resources
+    exclude('local/**') //src/main/resources/local/** is excluded
 }
