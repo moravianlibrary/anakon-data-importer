@@ -69,9 +69,9 @@ Build & run:
  ./gradlew run --args="--action split_m21b_file --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old-bak/mzk04.m21 --output_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old/binary"
 
  B: Importing records from single binary file into Elasticsearch
- ./gradlew run --args="--action process_m21b_file --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old-bak/mzk04.m21"
+ ./gradlew run --args="--action process_m21b_file -l mzk --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old-bak/mzk04.m21"
 
  C: Importing records from directory with binary files into Elasticsearch
- ./gradlew run --args="--action process_m21b_files_in_dir --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old/binary"
+ ./gradlew run --args="--action process_m21b_files_in_dir -l mzk --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old/binary"
 
 */
