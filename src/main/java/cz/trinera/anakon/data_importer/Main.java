@@ -329,6 +329,7 @@ public class Main {
         JSONObject schema = FileUtils.readJsonFromFile(schemaFile);
         JSONObject settings = new JSONObject();
         settings.put("index.mapping.nested_fields.limit", 5000);
+        settings.put("index.mapping.total_fields.limit", 5000);
         schema.put("settings", settings);
         es.initIndex(schema);
     }

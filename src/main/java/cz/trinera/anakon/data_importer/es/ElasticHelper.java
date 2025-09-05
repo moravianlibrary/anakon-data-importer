@@ -218,5 +218,8 @@ public class ElasticHelper {
         return deleted;
     }
 
+    public String getIndexName() {
+        return indexName;
+    }
 
 }

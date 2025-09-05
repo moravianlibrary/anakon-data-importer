@@ -3,6 +3,7 @@ package cz.trinera.anakon.data_importer;
 import cz.trinera.anakon.data_importer.es.ElasticHelper;
 import cz.trinera.anakon.data_importer.marc21.MarcFileSplitter;
 import org.apache.commons.cli.*;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,6 +22,7 @@ public class Cli {
     private static final String ACTION_SPLIT_M21B_FILE = "split_m21b_file";
     private static final String ACTION_PROCESS_M21B_FILE = "process_m21b_file";
     private static final String ACTION_PROCESS_M21B_FILES_IN_DIR = "process_m21b_files_in_dir";
+    private static final String ACTION_INIT_ES_INDEX = "init_es_index";
 
     public static void main(String[] args) throws Exception {
 
@@ -32,12 +34,12 @@ public class Cli {
         options.addOption(optAction);
 
         // Define optional 'config file' option
-        Option optConfig = new Option("c", OPT_CONFIG_FILE, true, "Configuration file (config.properties)");
+        Option optConfig = new Option("c", OPT_CONFIG_FILE, true, "Configuration file (config.properties) for actions that access Elasticsearch: " + ACTION_PROCESS_M21B_FILE + ", " + ACTION_PROCESS_M21B_FILES_IN_DIR + ", " + ACTION_INIT_ES_INDEX);
         optConfig.setRequired(false);
         options.addOption(optConfig);
 
         // Define optional 'input file or dir' option
-        Option optInputFileOrDir = new Option("i", OPT_INPUT_FILE_OR_DIR, true, "Input file (for actions " + ACTION_SPLIT_M21B_FILE + ", " + ACTION_PROCESS_M21B_FILE + ") or input directory (for action " + ACTION_PROCESS_M21B_FILES_IN_DIR + ")");
+        Option optInputFileOrDir = new Option("i", OPT_INPUT_FILE_OR_DIR, true, "Input file (for actions " + ACTION_SPLIT_M21B_FILE + ", " + ACTION_PROCESS_M21B_FILE + ", " + ACTION_INIT_ES_INDEX + ") or input directory (for action " + ACTION_PROCESS_M21B_FILES_IN_DIR + ")");
         optInputFileOrDir.setRequired(false);
         options.addOption(optInputFileOrDir);
 
@@ -117,19 +119,24 @@ public class Cli {
                 }
                 processM21bFilesInDir(dryRun, cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OPT_LIBRARY_ID), cmd.getOptionValue(OPT_CONFIG_FILE));
                 break;
+            case ACTION_INIT_ES_INDEX:
+                if (!cmd.hasOption(OPT_CONFIG_FILE)) {
+                    System.out.println("For action " + ACTION_INIT_ES_INDEX + ", option " + OPT_CONFIG_FILE + " is required.");
+                    formatter.printHelp(buildCmdHelp(), options);
+                    System.exit(1);
+                }
+                if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR)) {
+                    System.out.println("For action " + ACTION_INIT_ES_INDEX + ", option " + OPT_INPUT_FILE_OR_DIR + " (path to JSON mapping file) is required.");
+                    formatter.printHelp(buildCmdHelp(), options);
+                    System.exit(1);
+                }
+                initIndex(dryRun, cmd.getOptionValue(OPT_CONFIG_FILE), cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR));
+                break;
             default:
                 System.out.println("Unknown action: " + action);
                 formatter.printHelp(buildCmdHelp(), options);
                 System.exit(1);
         }
-
-
-        //String configFilePath = cmd.getOptionValue(OPT_CONFIG_FILE);
-        //System.out.println("Config file: " + configFilePath);
-
-        //System.out.println("Initializing configuration...");
-        //Config.init(new File(configFilePath));
-
     }
 
     private static String buildCmdHelp() {
@@ -171,9 +178,9 @@ public class Cli {
         checkExistingReadableFile(configFile);
         ElasticHelper es = new ElasticHelper(configFile);
         try {
+            MarcIndexer indexer = new MarcIndexer(es);
             if (!dryRun) {
-                MarcIndexer indexer = new MarcIndexer();
-                indexer.processM21bFile(es, inputFile, libraryId, base);
+                indexer.processM21bFile(inputFile, libraryId, base);
             } else {
                 System.out.println("Dry run mode - no actual data processing will be performed.");
             }
@@ -198,14 +205,47 @@ public class Cli {
             throw new RuntimeException("No M21b files found in directory: " + inputDirPath);
         }
         try {
-            MarcIndexer indexer = new MarcIndexer();
+            MarcIndexer indexer = new MarcIndexer(es);
             for (File file : files) {
                 String alephBase = file.getName().split("\\.")[0].toUpperCase();
                 if (!dryRun) {
-                    indexer.processM21bFile(es, file, libraryId, alephBase);
+                    indexer.processM21bFile(file, libraryId, alephBase);
                 } else {
                     System.out.println("Dry run mode - no actual data processing will be performed.");
                 }
+            }
+        } finally {
+            es.close();
+        }
+    }
+
+    private static void initIndex(boolean dryRun, String configFilePath, String schemaFilePath) throws IOException {
+        System.out.println("Initializing Elasticsearch index...");
+        System.out.println("Config file: " + configFilePath);
+        System.out.println("Schema file: " + schemaFilePath);
+        //config file
+        File configFile = new File(configFilePath);
+        checkExistingReadableFile(configFile);
+        ElasticHelper es = new ElasticHelper(configFile);
+        System.out.println("Elasticsearch index: " + es.getIndexName());
+        //schema file
+        File schemaFile = new File(schemaFilePath);
+        checkExistingReadableFile(schemaFile);
+        try {
+            if (!dryRun) {
+                try {
+                    es.deleteIndex();
+                } catch (IOException e) {
+                    System.out.println("Index not found, skipping deletion");
+                }
+                JSONObject schema = FileUtils.readJsonFromFile(schemaFile);
+                JSONObject settings = new JSONObject();
+                settings.put("index.mapping.nested_fields.limit", 5000);
+                settings.put("index.mapping.total_fields.limit", 5000);
+                schema.put("settings", settings);
+                es.initIndex(schema);
+            } else {
+                System.out.println("Dry run mode - no actual index initialization will be performed.");
             }
         } finally {
             es.close();

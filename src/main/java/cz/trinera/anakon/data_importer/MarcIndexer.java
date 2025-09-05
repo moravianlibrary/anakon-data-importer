@@ -24,9 +24,15 @@ public class MarcIndexer {
     static final boolean INDEX_RECORDS = true;
     static final int JUMP_OVER_FIRST_N_RECORDS = 0;//set to 0 in production
 
-    private long start = System.currentTimeMillis();
+    private Long start;
 
-    public void processM21bFile(ElasticHelper es, File file, String libraryId, String alephBase) {
+    private final ElasticHelper es;
+
+    public MarcIndexer(ElasticHelper es) {
+        this.es = es;
+    }
+
+    public void processM21bFile(File file, String libraryId, String alephBase) {
         System.out.println("Processing M21b file: " + file.getName() + ", library: " + libraryId + ", base: " + alephBase);
 
         Marc21BinaryFormatFileHandler parser = new Marc21BinaryFormatFileHandler();
@@ -43,7 +49,7 @@ public class MarcIndexer {
                 } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
                     //System.out.println("Skipping record #" + counter);
                 } else {
-                    indexRecord(es, record, libraryId, alephBase, file.getName());
+                    indexRecord(record, libraryId, alephBase, file.getName());
                 }
                 counter++;
                 if (counter % PRINT_EVERY == 0) {
@@ -72,7 +78,10 @@ public class MarcIndexer {
         System.out.println("Duration: " + formatted);
     }
 
-    private static void indexRecord(ElasticHelper es, Record record, String libraryId, String alephBase, String srcFileName) {
+    private void indexRecord(Record record, String libraryId, String alephBase, String srcFileName) {
+        if (start == null) {
+            start = System.currentTimeMillis();
+        }
         //System.out.println(record.toString());
         JSONObject indexDoc = new JSONObject();
         //library id (MZK, NKP, KFBZ, ...)
