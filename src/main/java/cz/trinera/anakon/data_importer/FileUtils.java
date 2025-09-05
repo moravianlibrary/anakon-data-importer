@@ -104,5 +104,41 @@ public class FileUtils {
         return sb.toString();
     }
 
+    public static void checkExistingReadableFile(File file) {
+        if (!file.exists()) {
+            throw new RuntimeException("File does not exist: " + file.getAbsolutePath());
+        }
+        if (!file.isFile()) {
+            throw new RuntimeException("File is not a file: " + file.getAbsolutePath());
+        }
+        if (!file.canRead()) {
+            throw new RuntimeException("Cannot read file: " + file.getAbsolutePath());
+        }
+    }
+
+    public static void checkExistingReadableDir(File dir) {
+        if (!dir.exists()) {
+            throw new RuntimeException("Directory does not exist: " + dir.getAbsolutePath());
+        }
+        if (!dir.isDirectory()) {
+            throw new RuntimeException("Path is not a directory: " + dir.getAbsolutePath());
+        }
+        if (!dir.canRead()) {
+            throw new RuntimeException("Cannot read directory: " + dir.getAbsolutePath());
+        }
+    }
+
+    public static void checkExistingWritableDir(File dir) {
+        if (!dir.exists()) {
+            throw new RuntimeException("Directory does not exist: " + dir.getAbsolutePath());
+        }
+        if (!dir.isDirectory()) {
+            throw new RuntimeException("Path is not a directory: " + dir.getAbsolutePath());
+        }
+        if (!dir.canWrite()) {
+            throw new RuntimeException("Cannot write to directory: " + dir.getAbsolutePath());
+        }
+    }
+
 }
 

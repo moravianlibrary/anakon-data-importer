@@ -6,6 +6,8 @@ import org.apache.commons.cli.*;
 import java.io.File;
 import java.io.IOException;
 
+import static cz.trinera.anakon.data_importer.FileUtils.*;
+
 public class Cli {
 
     private static final String OPT_ACTION = "action";
@@ -115,35 +117,23 @@ public class Cli {
         System.out.println("Output directory: " + outputDirPath);
         int maxRecordsInOneFile = 50000;
         System.out.println("Max records in one file: " + maxRecordsInOneFile);
-
         File inputFile = new File(inputFilePath);
-        if (!inputFile.exists()) {
-            throw new RuntimeException("Input file does not exist: " + inputFile.getAbsolutePath());
-        }
-        if (!inputFile.canRead()) {
-            throw new RuntimeException("Cannot read input file: " + inputFile.getAbsolutePath());
-        }
-        File dir = new File(outputDirPath);
-        if (!dir.exists()) {
-            throw new RuntimeException("Output directory does not exist: " + dir.getAbsolutePath());
-        }
-        if (!dir.isDirectory()) {
-            throw new RuntimeException("Output directory is not a directory: " + dir.getAbsolutePath());
-        }
-        if (!dir.canWrite()) {
-            throw new RuntimeException("Cannot write to output directory: " + dir.getAbsolutePath());
-        }
+        checkExistingReadableFile(inputFile);
+        File outputDir = new File(outputDirPath);
+        checkExistingWritableDir(outputDir);
         if (dryRun) {
             System.out.println("Dry run mode - no actual file splitting will be performed.");
             return;
         }
         MarcFileSplitter splitter = new MarcFileSplitter();
-        splitter.splitLargeMarcBinaryFile(inputFile, dir, maxRecordsInOneFile);
+        splitter.splitLargeMarcBinaryFile(inputFile, outputDir, maxRecordsInOneFile);
     }
 
     private static void processM21bFile(String inputFilePath, boolean dryRun) {
         System.out.println("Processing single M21b file...");
         System.out.println("Input file: " + inputFilePath);
+        File inputFile = new File(inputFilePath);
+        checkExistingReadableFile(inputFile);
         if (dryRun) {
             System.out.println("Dry run mode - no actual data processing will be performed.");
             return;
@@ -155,6 +145,8 @@ public class Cli {
     private static void processM21bFilesInDir(String inputDirPath, boolean dryRun) {
         System.out.println("Processing M21b files in directory...");
         System.out.println("Input directory: " + inputDirPath);
+        File inputDir = new File(inputDirPath);
+        checkExistingReadableDir(inputDir);
         if (dryRun) {
             System.out.println("Dry run mode - no actual data processing will be performed.");
             return;
@@ -162,5 +154,6 @@ public class Cli {
         //TODO: implement
         System.out.println("NOT IMPLEMENTED YET");
     }
+
 
 }
