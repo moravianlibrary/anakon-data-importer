@@ -13,12 +13,14 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class MarcIndexer {
 
     private static final DateTimeFormatter datetimeIsoFormatter = DateTimeFormatter.ISO_INSTANT;
     static final int MAX_RECORDS_PER_FILE = Integer.MAX_VALUE;
-    static final int PRINT_EVERY = 1000;
+    static final int PRINT_EVERY = 10000;
+    static final boolean PROCESS_RECORDS_FOR_INDEXING = true;
     static final boolean INDEX_RECORDS = true;
     static final int JUMP_OVER_FIRST_N_RECORDS = 0;//set to 0 in production
 
@@ -35,8 +37,8 @@ public class MarcIndexer {
             int counter = 0;
             System.out.println("Records in total: " + records.size());
             for (org.marc4j.marc.Record record : records) {
-                if (!INDEX_RECORDS) {
-                    System.out.println("INDEXING DISABLED: ignoring record #" + counter);
+                if (!PROCESS_RECORDS_FOR_INDEXING) {
+                    System.out.println("PROCESING RECORDS FOR INDEXING DISABLED: ignoring record #" + counter);
                     System.out.println(record.toString());
                 } else if (counter < JUMP_OVER_FIRST_N_RECORDS) {
                     //System.out.println("Skipping record #" + counter);
@@ -84,7 +86,9 @@ public class MarcIndexer {
         //leader
         String leader = record.getLeader().marshal();
         indexDoc.put("leader", leader);
+        String id = null; //unique id for each record
         //control fields
+        AtomicReference<String> controlField001 = new AtomicReference<>();
         record.getControlFields().forEach(controlField -> {
             FieldUtils.ShortenedField shortened = shorten(controlField.getData());
             if (shortened != null) {
@@ -93,7 +97,18 @@ public class MarcIndexer {
                     indexDoc.put("cf_" + controlField.getTag() + "_full", shortened.getOriginal());
                 }
             }
+            if ("001".equals(controlField.getTag())) {
+                controlField001.set(controlField.getData());
+            }
         });
+        if (controlField001.get() != null) { //mzk:MZK01:000000117
+            id = libraryId + ":" + alephBase + ":" + controlField001.get();
+            //System.out.println("Indexing record id: " + id);
+            indexDoc.put("id", id);
+        } else {
+            System.err.println("Record without control field 001, cannot create unique id");
+        }
+
         //data fields
         Map<String, JSONArray> dataFieldsByTag = new HashMap<>();
         record.getDataFields().forEach(dataField -> {
@@ -142,7 +157,9 @@ public class MarcIndexer {
             }*/
             //System.out.println(cf001);
             //System.out.println(indexDoc.toString(2));
-            es.indexDoc(indexDoc);
+            if (INDEX_RECORDS) {
+                es.indexDoc(indexDoc);
+            }
         } catch (IOException e) {
             if (indexDoc != null) {
                 System.out.println("Error indexing record:");

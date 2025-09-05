@@ -46,6 +46,9 @@ public class Main {
     private static long start = System.currentTimeMillis();
 
     public static void main(String[] args) throws IOException {
+        if (true) {
+            throw new RuntimeException("Temporarily disabled");
+        }
         ZonedDateTime start = ZonedDateTime.now();
         System.out.println("Start time: " + start.format(datetimeIsoFormatter));
         ElasticHelper es = null;
