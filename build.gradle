@@ -46,3 +46,28 @@ jar {
     // Exclude test resources
     exclude('local/**') //src/main/resources/local/** is excluded
 }
+
+/*
+Build & run:
+1.
+
+ ./gradlew clean build -x test
+
+2.
+
+ java -jar build/libs/anakon-data-importer-VERZE.jar \
+ --action split_m21b_file
+ --input_file /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old-bak/mzk04.m21 \
+ --output_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old/binary
+*/
+
+
+/**
+ Run examples:
+
+ A: Splitting M21B file into separate records in binary format
+ ./gradlew run --args="--action split_m21b_file --input_file /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old-bak/mzk04.m21 --output_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old/binary"
+
+ B: Importing records from binary files into Elasticsearch
+ //TODO
+*/
