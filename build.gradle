@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'cz.trinera.anakon'
-version = '1.3.0'
+version = '1.3.1'
 
 repositories {
     mavenCentral()
@@ -74,11 +74,9 @@ Build & run:
  C: Importing records from directory with binary files into Elasticsearch
  ./gradlew run --args="--action process_m21b_files_in_dir -l mzk --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/old/binary --config_file /Users/martinrehanek/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/local/config.properties"
 
- D: Init Elasticsearch index (with mappings)
+ D: Initialize Elasticsearch index (including schema from JSON schema file)
  ./gradlew run --args="--action init_es_index --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema_enhanced.json --config_file /Users/martinrehanek/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/local/config.properties"
 
+ E:
+ ./gradlew run --args="--action help"
  */
-
-// Martin test
-// ./gradlew run --args="--action split_m21b_file --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/MZK-latest/mzk01.m21 --output_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/MZK-latest/split"
-// ./gradlew run --args="--action process_m21b_files_in_dir -l mzk --input_file_or_dir /Users/martinrehanek/TrineraProjects/Anakon/data/input-data/MZK-latest/split/only100 --config_file /Users/martinrehanek/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/local/config.properties"

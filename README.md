@@ -42,7 +42,7 @@ java -jar build/libs/anakon-data-importer-VERSION.jar --action <action>
 Replace `VERSION` with the actual version number of the built JAR file. And include action and other paramethers. For example:
 
 ```
-➜  anakon-data-importer git:(main) ✗ java -jar build/libs/anakon-data-importer-1.3.0.jar --action help
+➜  anakon-data-importer git:(main) ✗ java -jar build/libs/anakon-data-importer-1.3.1.jar --action help
 usage: java -jar anakon-data-importer-VERSION.jar
  -a,--action <arg>              Action to perform: split_m21b_file, or
                                 process_m21b_files_in_dir

@@ -19,6 +19,7 @@ public class Cli {
     private static final String OPT_DRY_RUN = "dry_run";
     private static final String OPT_LIBRARY_ID = "library_id";
 
+    private static final String ACTION_HELP = "help";
     private static final String ACTION_SPLIT_M21B_FILE = "split_m21b_file";
     private static final String ACTION_PROCESS_M21B_FILE = "process_m21b_file";
     private static final String ACTION_PROCESS_M21B_FILES_IN_DIR = "process_m21b_files_in_dir";
@@ -75,6 +76,10 @@ public class Cli {
         boolean dryRun = cmd.hasOption(OPT_DRY_RUN);
         String action = cmd.getOptionValue(OPT_ACTION);
         switch (action) {
+            case ACTION_HELP:
+                formatter.printHelp(buildCmdHelp(), options);
+                System.exit(0);
+                break;
             case ACTION_SPLIT_M21B_FILE:
                 if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR) || !cmd.hasOption(OUTPUT_DIR)) {
                     System.out.println("For action " + ACTION_SPLIT_M21B_FILE + ", both options " + OPT_INPUT_FILE_OR_DIR + " and " + OUTPUT_DIR + " are required.");
