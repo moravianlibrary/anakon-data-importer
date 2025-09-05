@@ -18553,6 +18553,15 @@
         },
         "type": "nested"
       },
+      "id": {
+        "fields": {
+          "keyword": {
+            "ignore_above": 256,
+            "type": "keyword"
+          }
+        },
+        "type": "text"
+      },
       "leader": {
         "fields": {
           "keyword": {

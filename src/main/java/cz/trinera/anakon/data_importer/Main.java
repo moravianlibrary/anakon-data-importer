@@ -73,7 +73,7 @@ public class Main {
             //processM21bFile(es, "mzk04.m21", "mzk", "MZK04"); //   74 550 záznamů
             //processM21bFile(es, "mzk03.m21", "mzk", "MZK03"); //  212 138 záznamů
             //processM21bFile(es, "mzk01.m21", "mzk", "MZK01"); //1 664 486 záznamů (782 neplatných)
-            processM21bFile(es, "mzk03all.iso", "mzk", "MZK03"); //  214 129 záznamů
+            //processM21bFile(es, "mzk03all.iso", "mzk", "MZK03"); //  214 129 záznamů
 
             //split big files
             //splitM21bFile("mzk01.m21", 50000);
@@ -269,7 +269,7 @@ public class Main {
             //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema_enhanced.json");
             File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema.json");
             File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema_enhanced.json");
-            //buildNewSchema(schemaIn, schemaOut);
+            buildNewSchema(schemaIn, schemaOut);
             //initIndex(es, schemaOut);
         } finally {
             if (es != null) {
