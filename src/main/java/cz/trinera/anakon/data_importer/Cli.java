@@ -172,7 +172,8 @@ public class Cli {
         ElasticHelper es = new ElasticHelper(configFile);
         try {
             if (!dryRun) {
-                doProcessM21bFile(es, inputFile, libraryId, base);
+                MarcIndexer indexer = new MarcIndexer();
+                indexer.processM21bFile(es, inputFile, libraryId, base);
             } else {
                 System.out.println("Dry run mode - no actual data processing will be performed.");
             }
@@ -197,10 +198,11 @@ public class Cli {
             throw new RuntimeException("No M21b files found in directory: " + inputDirPath);
         }
         try {
+            MarcIndexer indexer = new MarcIndexer();
             for (File file : files) {
                 String alephBase = file.getName().split("\\.")[0].toUpperCase();
                 if (!dryRun) {
-                    doProcessM21bFile(es, file, libraryId, alephBase);
+                    indexer.processM21bFile(es, file, libraryId, alephBase);
                 } else {
                     System.out.println("Dry run mode - no actual data processing will be performed.");
                 }
@@ -208,12 +210,6 @@ public class Cli {
         } finally {
             es.close();
         }
-    }
-
-    private static void doProcessM21bFile(ElasticHelper es, File file, String libraryId, String alephBase) {
-        System.out.println("Processing M21b file: " + file.getName() + ", library: " + libraryId + ", base: " + alephBase);
-        //TODO: implement actual processing
-        System.out.println("NOT IMPLEMENTED YET");
     }
 
 }
