@@ -10,18 +10,19 @@ public class Cli {
 
     private static final String OPT_ACTION = "action";
     private static final String OPT_CONFIG_FILE = "config_file";
-    private static final String OPT_INPUT_FILE = "input_file";
+    private static final String OPT_INPUT_FILE_OR_DIR = "input_file_or_dir";
     private static final String OUTPUT_DIR = "output_dir";
 
     private static final String ACTION_SPLIT_M21B_FILE = "split_m21b_file";
-    private static final String ACTION_PROCESS_M21B_FILES = "process_m21b_files";
+    private static final String ACTION_PROCESS_M21B_FILE = "process_m21b_file";
+    private static final String ACTION_PROCESS_M21B_FILES_IN_DIR = "process_m21b_files_in_dir";
 
     public static void main(String[] args) throws Exception {
 
         Options options = new Options();
 
         //Define mandatory 'action' option
-        Option optAction = new Option("a", OPT_ACTION, true, "Action to perform: " + ACTION_SPLIT_M21B_FILE + ", or " + ACTION_PROCESS_M21B_FILES);
+        Option optAction = new Option("a", OPT_ACTION, true, "Action to perform: " + ACTION_SPLIT_M21B_FILE + ", or " + ACTION_PROCESS_M21B_FILES_IN_DIR);
         optAction.setRequired(true);
         options.addOption(optAction);
 
@@ -30,13 +31,13 @@ public class Cli {
         optConfig.setRequired(false);
         options.addOption(optConfig);
 
-        // Define optional 'input file' option
-        Option optInputFile = new Option("i", OPT_INPUT_FILE, true, "Input file (for actions that require it)");
-        optInputFile.setRequired(false);
-        options.addOption(optInputFile);
+        // Define optional 'input file or dir' option
+        Option optInputFileOrDir = new Option("i", OPT_INPUT_FILE_OR_DIR, true, "Input file (for actions " + ACTION_SPLIT_M21B_FILE + ", " + ACTION_PROCESS_M21B_FILE + ") or input directory (for action " + ACTION_PROCESS_M21B_FILES_IN_DIR + ")");
+        optInputFileOrDir.setRequired(false);
+        options.addOption(optInputFileOrDir);
 
         // Define optional 'output dir' option
-        Option optOutputDir = new Option("o", OUTPUT_DIR, true, "Output directory (for actions that require it)");
+        Option optOutputDir = new Option("o", OUTPUT_DIR, true, "Output directory (for action " + ACTION_SPLIT_M21B_FILE + ")");
         optOutputDir.setRequired(false);
         options.addOption(optOutputDir);
 
@@ -56,19 +57,33 @@ public class Cli {
         String action = cmd.getOptionValue(OPT_ACTION);
         switch (action) {
             case ACTION_SPLIT_M21B_FILE:
-                if (!cmd.hasOption(OPT_INPUT_FILE) || !cmd.hasOption(OUTPUT_DIR)) {
-                    System.out.println("For action " + ACTION_SPLIT_M21B_FILE + ", both options " + OPT_INPUT_FILE + " and " + OUTPUT_DIR + " are required.");
+                if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR) || !cmd.hasOption(OUTPUT_DIR)) {
+                    System.out.println("For action " + ACTION_SPLIT_M21B_FILE + ", both options " + OPT_INPUT_FILE_OR_DIR + " and " + OUTPUT_DIR + " are required.");
                     formatter.printHelp(buildCmdHelp(), options);
                     System.exit(1);
                 }
-                String inputFilePath = cmd.getOptionValue(OPT_INPUT_FILE);
-                String outputDirPath = cmd.getOptionValue(OUTPUT_DIR);
-                splitM21bFile(inputFilePath, outputDirPath);
+                //TODO: dry-run mode
+                splitM21bFile(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OUTPUT_DIR));
                 break;
-            case ACTION_PROCESS_M21B_FILES:
-                System.out.println("Action: " + ACTION_PROCESS_M21B_FILES);
-                //M21bFilesProcessor processor = new M21bFilesProcessor();
-                //processor.processFiles();
+            case ACTION_PROCESS_M21B_FILE:
+                //TODO: manadatory configuration
+                //TODO: dry-run mode
+                if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR)) {
+                    System.out.println("For action " + ACTION_PROCESS_M21B_FILE + ", option " + OPT_INPUT_FILE_OR_DIR + " is required.");
+                    formatter.printHelp(buildCmdHelp(), options);
+                    System.exit(1);
+                }
+                processM21bFile(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR));
+                break;
+            case ACTION_PROCESS_M21B_FILES_IN_DIR:
+                //TODO: manadatory configuration
+                //TODO: dry-run mode
+                if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR)) {
+                    System.out.println("For action " + ACTION_PROCESS_M21B_FILES_IN_DIR + ", option " + OPT_INPUT_FILE_OR_DIR + " is required.");
+                    formatter.printHelp(buildCmdHelp(), options);
+                    System.exit(1);
+                }
+                processM21bFilesInDir(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR));
                 break;
             default:
                 System.out.println("Unknown action: " + action);
@@ -83,6 +98,11 @@ public class Cli {
         //System.out.println("Initializing configuration...");
         //Config.init(new File(configFilePath));
 
+    }
+
+    private static String buildCmdHelp() {
+        return "java -jar anakon-data-importer-VERSION.jar";
+        //TODO: popsat actions
     }
 
     private static void splitM21bFile(String inputFilePath, String outputDirPath) throws IOException {
@@ -113,9 +133,18 @@ public class Cli {
         splitter.splitLargeMarcBinaryFile(inputFile, dir, maxRecordsInOneFile);
     }
 
-    private static String buildCmdHelp() {
-        return "java -jar anakon-data-importer-VERSION.jar";
-        //TODO: popsat actions
+    private static void processM21bFile(String inputFilePath) {
+        System.out.println("Processing single M21b file...");
+        System.out.println("Input file: " + inputFilePath);
+        //TODO: implement
+        System.out.println("NOT IMPLEMENTED YET");
+    }
+
+    private static void processM21bFilesInDir(String inputDirPath) {
+        System.out.println("Processing M21b files in directory...");
+        System.out.println("Input directory: " + inputDirPath);
+        //TODO: implement
+        System.out.println("NOT IMPLEMENTED YET");
     }
 
 }
