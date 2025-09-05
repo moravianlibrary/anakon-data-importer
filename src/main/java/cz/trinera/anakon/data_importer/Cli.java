@@ -12,6 +12,7 @@ public class Cli {
     private static final String OPT_CONFIG_FILE = "config_file";
     private static final String OPT_INPUT_FILE_OR_DIR = "input_file_or_dir";
     private static final String OUTPUT_DIR = "output_dir";
+    private static final String OPT_DRY_RUN = "dry_run";
 
     private static final String ACTION_SPLIT_M21B_FILE = "split_m21b_file";
     private static final String ACTION_PROCESS_M21B_FILE = "process_m21b_file";
@@ -41,6 +42,11 @@ public class Cli {
         optOutputDir.setRequired(false);
         options.addOption(optOutputDir);
 
+        // Define optional 'dry run' option
+        Option optDryRun = new Option("d", OPT_DRY_RUN, false, "Dry run mode (no actual changes to the data will be made)");
+        optDryRun.setRequired(false);
+        options.addOption(optDryRun);
+
         // Parse command line arguments
         CommandLineParser parser = new DefaultParser();
         HelpFormatter formatter = new HelpFormatter();
@@ -54,6 +60,7 @@ public class Cli {
             System.exit(1);
             return;
         }
+        boolean dryRun = cmd.hasOption(OPT_DRY_RUN);
         String action = cmd.getOptionValue(OPT_ACTION);
         switch (action) {
             case ACTION_SPLIT_M21B_FILE:
@@ -62,28 +69,25 @@ public class Cli {
                     formatter.printHelp(buildCmdHelp(), options);
                     System.exit(1);
                 }
-                //TODO: dry-run mode
-                splitM21bFile(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OUTPUT_DIR));
+                splitM21bFile(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OUTPUT_DIR), dryRun);
                 break;
             case ACTION_PROCESS_M21B_FILE:
                 //TODO: manadatory configuration
-                //TODO: dry-run mode
                 if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR)) {
                     System.out.println("For action " + ACTION_PROCESS_M21B_FILE + ", option " + OPT_INPUT_FILE_OR_DIR + " is required.");
                     formatter.printHelp(buildCmdHelp(), options);
                     System.exit(1);
                 }
-                processM21bFile(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR));
+                processM21bFile(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), dryRun);
                 break;
             case ACTION_PROCESS_M21B_FILES_IN_DIR:
                 //TODO: manadatory configuration
-                //TODO: dry-run mode
                 if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR)) {
                     System.out.println("For action " + ACTION_PROCESS_M21B_FILES_IN_DIR + ", option " + OPT_INPUT_FILE_OR_DIR + " is required.");
                     formatter.printHelp(buildCmdHelp(), options);
                     System.exit(1);
                 }
-                processM21bFilesInDir(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR));
+                processM21bFilesInDir(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), dryRun);
                 break;
             default:
                 System.out.println("Unknown action: " + action);
@@ -105,7 +109,7 @@ public class Cli {
         //TODO: popsat actions
     }
 
-    private static void splitM21bFile(String inputFilePath, String outputDirPath) throws IOException {
+    private static void splitM21bFile(String inputFilePath, String outputDirPath, boolean dryRun) throws IOException {
         System.out.println("Splitting M21b file...");
         System.out.println("Input file: " + inputFilePath);
         System.out.println("Output directory: " + outputDirPath);
@@ -129,20 +133,32 @@ public class Cli {
         if (!dir.canWrite()) {
             throw new RuntimeException("Cannot write to output directory: " + dir.getAbsolutePath());
         }
+        if (dryRun) {
+            System.out.println("Dry run mode - no actual file splitting will be performed.");
+            return;
+        }
         MarcFileSplitter splitter = new MarcFileSplitter();
         splitter.splitLargeMarcBinaryFile(inputFile, dir, maxRecordsInOneFile);
     }
 
-    private static void processM21bFile(String inputFilePath) {
+    private static void processM21bFile(String inputFilePath, boolean dryRun) {
         System.out.println("Processing single M21b file...");
         System.out.println("Input file: " + inputFilePath);
+        if (dryRun) {
+            System.out.println("Dry run mode - no actual data processing will be performed.");
+            return;
+        }
         //TODO: implement
         System.out.println("NOT IMPLEMENTED YET");
     }
 
-    private static void processM21bFilesInDir(String inputDirPath) {
+    private static void processM21bFilesInDir(String inputDirPath, boolean dryRun) {
         System.out.println("Processing M21b files in directory...");
         System.out.println("Input directory: " + inputDirPath);
+        if (dryRun) {
+            System.out.println("Dry run mode - no actual data processing will be performed.");
+            return;
+        }
         //TODO: implement
         System.out.println("NOT IMPLEMENTED YET");
     }
