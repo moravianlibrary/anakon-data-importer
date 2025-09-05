@@ -1,11 +1,10 @@
-package cz.trinera.anakon.analysis;
+package cz.trinera.anakon.data_importer;
 
-import cz.trinera.anakon.FileUtils;
-import cz.trinera.anakon.es.ElasticHelper;
-import cz.trinera.anakon.marc21.Marc21BinaryFormatFileHandler;
-import cz.trinera.anakon.marc21.Marc21XmlFormatFileHandler;
-import cz.trinera.anakon.marc21.MarcFileSplitter;
-import cz.trinera.anakon.marc21.MarcTxtToMarcXmlConvertor;
+import cz.trinera.anakon.data_importer.es.ElasticHelper;
+import cz.trinera.anakon.data_importer.marc21.Marc21BinaryFormatFileHandler;
+import cz.trinera.anakon.data_importer.marc21.Marc21XmlFormatFileHandler;
+import cz.trinera.anakon.data_importer.marc21.MarcFileSplitter;
+import cz.trinera.anakon.data_importer.marc21.MarcTxtToMarcXmlConvertor;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.marc4j.marc.Record;
@@ -19,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
-import static cz.trinera.anakon.analysis.FieldUtils.ShortenedField;
+import static cz.trinera.anakon.data_importer.FieldUtils.ShortenedField;
 
 public class Main {
 

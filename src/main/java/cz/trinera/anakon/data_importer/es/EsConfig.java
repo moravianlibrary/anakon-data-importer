@@ -1,4 +1,4 @@
-package cz.trinera.anakon.es;
+package cz.trinera.anakon.data_importer.es;
 
 import java.io.File;
 import java.io.FileInputStream;

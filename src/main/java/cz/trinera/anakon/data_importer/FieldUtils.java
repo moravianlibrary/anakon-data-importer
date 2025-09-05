@@ -1,4 +1,4 @@
-package cz.trinera.anakon.analysis;
+package cz.trinera.anakon.data_importer;
 
 public class FieldUtils {
 

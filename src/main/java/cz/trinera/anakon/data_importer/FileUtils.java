@@ -1,4 +1,4 @@
-package cz.trinera.anakon;
+package cz.trinera.anakon.data_importer;
 
 import org.json.JSONArray;
 import org.json.JSONException;

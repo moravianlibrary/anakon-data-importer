@@ -1,4 +1,4 @@
-package cz.trinera.anakon.es;
+package cz.trinera.anakon.data_importer.es;
 
 import javax.net.ssl.X509TrustManager;
 import java.security.cert.CertificateException;

@@ -1,4 +1,4 @@
-package cz.trinera.anakon.analysis.bak;
+package cz.trinera.anakon.data_importer.analysis.bak;
 
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;

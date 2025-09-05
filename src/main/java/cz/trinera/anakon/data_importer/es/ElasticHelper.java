@@ -1,4 +1,4 @@
-package cz.trinera.anakon.es;
+package cz.trinera.anakon.data_importer.es;
 
 import org.apache.http.HttpHost;
 import org.apache.http.auth.AuthScope;

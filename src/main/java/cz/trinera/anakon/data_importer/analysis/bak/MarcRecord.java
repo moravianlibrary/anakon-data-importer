@@ -1,4 +1,4 @@
-package cz.trinera.anakon.analysis.bak;
+package cz.trinera.anakon.data_importer.analysis.bak;
 
 import java.util.HashMap;
 import java.util.Map;

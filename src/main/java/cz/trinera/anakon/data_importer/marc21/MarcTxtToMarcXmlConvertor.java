@@ -1,4 +1,4 @@
-package cz.trinera.anakon.marc21;
+package cz.trinera.anakon.data_importer.marc21;
 
 import java.io.*;
 import java.util.ArrayList;

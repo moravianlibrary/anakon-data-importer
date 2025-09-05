@@ -1,7 +1,7 @@
-import cz.trinera.anakon.analysis.FieldUtils;
+import cz.trinera.anakon.data_importer.FieldUtils;
 import org.junit.jupiter.api.Test;
 
-import static cz.trinera.anakon.analysis.FieldUtils.ShortenedField;
+import static cz.trinera.anakon.data_importer.FieldUtils.ShortenedField;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FieldUtilsTest {
