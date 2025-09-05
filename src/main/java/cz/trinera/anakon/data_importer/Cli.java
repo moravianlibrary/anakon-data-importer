@@ -31,7 +31,7 @@ public class Cli {
         optAction.setRequired(true);
         options.addOption(optAction);
 
-        // Define optional 'config' option
+        // Define optional 'config file' option
         Option optConfig = new Option("c", OPT_CONFIG_FILE, true, "Configuration file (config.properties)");
         optConfig.setRequired(false);
         options.addOption(optConfig);
@@ -69,6 +69,7 @@ public class Cli {
             System.exit(1);
             return;
         }
+
         boolean dryRun = cmd.hasOption(OPT_DRY_RUN);
         String action = cmd.getOptionValue(OPT_ACTION);
         switch (action) {
@@ -78,10 +79,9 @@ public class Cli {
                     formatter.printHelp(buildCmdHelp(), options);
                     System.exit(1);
                 }
-                splitM21bFile(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OUTPUT_DIR), dryRun);
+                splitM21bFile(dryRun, cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OUTPUT_DIR));
                 break;
             case ACTION_PROCESS_M21B_FILE:
-                //TODO: manadatory configuration
                 if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR)) {
                     System.out.println("For action " + ACTION_PROCESS_M21B_FILE + ", option " + OPT_INPUT_FILE_OR_DIR + " is required.");
                     formatter.printHelp(buildCmdHelp(), options);
@@ -92,10 +92,14 @@ public class Cli {
                     formatter.printHelp(buildCmdHelp(), options);
                     System.exit(1);
                 }
-                processM21bFile(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OPT_LIBRARY_ID), dryRun);
+                if (!cmd.hasOption(OPT_CONFIG_FILE)) {
+                    System.out.println("For action " + ACTION_PROCESS_M21B_FILE + ", option " + OPT_CONFIG_FILE + " is required.");
+                    formatter.printHelp(buildCmdHelp(), options);
+                    System.exit(1);
+                }
+                processM21bFile(dryRun, cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OPT_LIBRARY_ID), cmd.getOptionValue(OPT_CONFIG_FILE));
                 break;
             case ACTION_PROCESS_M21B_FILES_IN_DIR:
-                //TODO: manadatory configuration
                 if (!cmd.hasOption(OPT_INPUT_FILE_OR_DIR)) {
                     System.out.println("For action " + ACTION_PROCESS_M21B_FILES_IN_DIR + ", option " + OPT_INPUT_FILE_OR_DIR + " is required.");
                     formatter.printHelp(buildCmdHelp(), options);
@@ -106,7 +110,12 @@ public class Cli {
                     formatter.printHelp(buildCmdHelp(), options);
                     System.exit(1);
                 }
-                processM21bFilesInDir(cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OPT_LIBRARY_ID), dryRun);
+                if (!cmd.hasOption(OPT_CONFIG_FILE)) {
+                    System.out.println("For action " + ACTION_PROCESS_M21B_FILES_IN_DIR + ", option " + OPT_CONFIG_FILE + " is required.");
+                    formatter.printHelp(buildCmdHelp(), options);
+                    System.exit(1);
+                }
+                processM21bFilesInDir(dryRun, cmd.getOptionValue(OPT_INPUT_FILE_OR_DIR), cmd.getOptionValue(OPT_LIBRARY_ID), cmd.getOptionValue(OPT_CONFIG_FILE));
                 break;
             default:
                 System.out.println("Unknown action: " + action);
@@ -125,10 +134,9 @@ public class Cli {
 
     private static String buildCmdHelp() {
         return "java -jar anakon-data-importer-VERSION.jar";
-        //TODO: popsat actions
     }
 
-    private static void splitM21bFile(String inputFilePath, String outputDirPath, boolean dryRun) throws IOException {
+    private static void splitM21bFile(boolean dryRun, String inputFilePath, String outputDirPath) throws IOException {
         System.out.println("Splitting M21b file...");
         System.out.println("Input file: " + inputFilePath);
         System.out.println("Output directory: " + outputDirPath);
@@ -146,40 +154,59 @@ public class Cli {
         splitter.splitLargeMarcBinaryFile(inputFile, outputDir, maxRecordsInOneFile);
     }
 
-    private static void processM21bFile(String inputFilePath, String libraryId, boolean dryRun) {
+    private static void processM21bFile(boolean dryRun, String inputFilePath, String libraryId, String configFilePath) throws IOException {
         System.out.println("Processing single M21b file...");
         System.out.println("Library ID: " + libraryId);
+        System.out.println("Config file: " + configFilePath);
         System.out.println("Input file: " + inputFilePath);
+        //input file
         File inputFile = new File(inputFilePath);
         checkExistingReadableFile(inputFile);
         if (!inputFile.getName().matches("^[A-Za-z0-9_\\-]+\\.m21$")) {
             throw new RuntimeException("Input file name must be in the format {ALEPH_BASE}.m21, e.g. mzk01.m21");
         }
         String base = inputFile.getName().split("\\.")[0].toUpperCase();
-        if (dryRun) {
-            System.out.println("Dry run mode - no actual data processing will be performed.");
-            return;
+        //config file
+        File configFile = new File(configFilePath);
+        checkExistingReadableFile(configFile);
+        ElasticHelper es = new ElasticHelper(configFile);
+        try {
+            if (!dryRun) {
+                doProcessM21bFile(es, inputFile, libraryId, base);
+            } else {
+                System.out.println("Dry run mode - no actual data processing will be performed.");
+            }
+        } finally {
+            es.close();
         }
-        doProcessM21bFile(null, inputFile, libraryId, base);
     }
 
-    private static void processM21bFilesInDir(String inputDirPath, String libraryId, boolean dryRun) {
+    private static void processM21bFilesInDir(boolean dryRun, String inputDirPath, String libraryId, String configFilePath) throws IOException {
         System.out.println("Processing M21b files in directory...");
         System.out.println("Library ID: " + libraryId);
         System.out.println("Input directory: " + inputDirPath);
+        //config file
+        File configFile = new File(configFilePath);
+        checkExistingReadableFile(configFile);
+        ElasticHelper es = new ElasticHelper(configFile);
+        //input dir
         File inputDir = new File(inputDirPath);
         checkExistingReadableDir(inputDir);
         File[] files = inputDir.listFiles((dir, name) -> name.matches("^[A-Za-z0-9_\\-]+\\.[A-Za-z0-9_\\-]+\\.m21$"));
         if (files == null || files.length == 0) {
             throw new RuntimeException("No M21b files found in directory: " + inputDirPath);
         }
-        for (File file : files) {
-            String alephBase = file.getName().split("\\.")[0].toUpperCase();
-            if (dryRun) {
-                System.out.println("Dry run mode - no actual data processing will be performed.");
-            } else {
-                doProcessM21bFile(null, file, libraryId, alephBase);
+        try {
+            for (File file : files) {
+                String alephBase = file.getName().split("\\.")[0].toUpperCase();
+                if (!dryRun) {
+                    doProcessM21bFile(es, file, libraryId, alephBase);
+                } else {
+                    System.out.println("Dry run mode - no actual data processing will be performed.");
+                }
             }
+        } finally {
+            es.close();
         }
     }
 
