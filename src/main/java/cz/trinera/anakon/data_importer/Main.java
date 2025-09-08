@@ -265,8 +265,8 @@ public class Main {
 
             //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
             //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
-            //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema.json");
-            //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_vsechno/anakon_test_schema_enhanced.json");
+            //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema.json");
+            //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema_enhanced.json");
             File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema.json");
             File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema_enhanced.json");
             buildNewSchema(schemaIn, schemaOut);
