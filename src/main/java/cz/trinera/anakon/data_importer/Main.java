@@ -286,8 +286,8 @@ public class Main {
             String schemaPath = "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/schema/";
             /*File schemaIn = new File(homeDir + schemaPath + "mzk_vsechno_a_14_libs/anakon_test_schema.json");
             File schemaOut = new File(homeDir + schemaPath + "mzk_vsechno_a_14_libs/anakon_test_schema_enhanced.json");*/
-            File schemaIn = new File(homeDir + schemaPath + "merged/merge.json");
-            File schemaOut = new File(homeDir + schemaPath + "merged/merged_enhanced.json");
+            File schemaIn = new File(homeDir + schemaPath + "mzk_2025_09_08/schema_from_es_final.json");
+            File schemaOut = new File(homeDir + schemaPath + "mzk_2025_09_08/schema_from_es_final_enhanced.json");
             buildNewSchema(schemaIn, schemaOut);
             //initIndex(es, schemaOut);
         } finally {
