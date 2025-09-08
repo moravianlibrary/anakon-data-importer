@@ -1,5 +1,6 @@
 package cz.trinera.anakon.data_importer;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import cz.trinera.anakon.data_importer.es.ElasticHelper;
 import cz.trinera.anakon.data_importer.marc21.Marc21BinaryFormatFileHandler;
 import cz.trinera.anakon.data_importer.marc21.Marc21XmlFormatFileHandler;
@@ -46,6 +47,20 @@ public class Main {
     private static long start = System.currentTimeMillis();
 
     public static void main(String[] args) throws IOException {
+
+        File firstSchemaFile = new File("src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema.json");
+        File secondSchemaFile = new File("src/main/resources/schema/mzk_2025_09_08/schema_from_es.json");
+
+        HashMap<String, Object> firstSchema =
+                new ObjectMapper().readValue(firstSchemaFile, HashMap.class);
+        HashMap<String, Object> secondSchema =
+                new ObjectMapper().readValue(secondSchemaFile, HashMap.class);
+
+        HashMap<String, Object> mergedSchema = merge(firstSchema, secondSchema);
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.writerWithDefaultPrettyPrinter().writeValue(new File("src/main/resources/schema/merged/merge.json"), mergedSchema);
+
+
         if (true) {
             throw new RuntimeException("Temporarily disabled");
         }
@@ -549,4 +564,18 @@ public class Main {
         return FieldUtils.shortenFieldOver256(data);
     }
 
+    private static HashMap<String,Object> merge (HashMap<String,Object> map1, HashMap<String,Object> map2) {
+        HashMap<String, Object> merged = new HashMap<>(map1);
+        for (String key: map2.keySet()) {
+            if (!merged.containsKey(key)) {
+                merged.put(key, map2.get(key));
+            }
+            else if (!map2.get(key).equals(merged.get(key))) {
+                if (merged.get(key) instanceof HashMap) {
+                    merged.replace(key, merge((HashMap<String, Object>) merged.get(key), (HashMap<String, Object>) map2.get(key)));
+                }
+            }
+        }
+        return merged;
+    }
 }

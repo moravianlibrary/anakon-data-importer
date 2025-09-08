@@ -21,6 +21,7 @@ dependencies {
     implementation 'org.elasticsearch.client:elasticsearch-rest-client:7.17.7'
     //implementation 'com.google.guava:guava:28.0-jre'
     implementation 'org.json:json:20220924'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
 }
 
 test {
