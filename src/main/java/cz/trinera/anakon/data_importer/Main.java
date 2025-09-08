@@ -48,22 +48,9 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
 
-        File firstSchemaFile = new File("src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema.json");
-        File secondSchemaFile = new File("src/main/resources/schema/mzk_2025_09_08/schema_from_es.json");
-
-        HashMap<String, Object> firstSchema =
-                new ObjectMapper().readValue(firstSchemaFile, HashMap.class);
-        HashMap<String, Object> secondSchema =
-                new ObjectMapper().readValue(secondSchemaFile, HashMap.class);
-
-        HashMap<String, Object> mergedSchema = merge(firstSchema, secondSchema);
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.writerWithDefaultPrettyPrinter().writeValue(new File("src/main/resources/schema/merged/merge.json"), mergedSchema);
-
-
-        if (true) {
+        /*if (true) {
             throw new RuntimeException("Temporarily disabled");
-        }
+        }*/
         ZonedDateTime start = ZonedDateTime.now();
         System.out.println("Start time: " + start.format(datetimeIsoFormatter));
         ElasticHelper es = null;
@@ -71,10 +58,10 @@ public class Main {
 
             String homeDir = new File(System.getProperty("user.home")).getAbsolutePath();
             //TODO: config-dev.properties z domaciho compu
-            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-sample.properties");
-            File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/local/config.properties");
-            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-dev.properties");
-            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/config-prod.properties");
+            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-data-imporer/src/main/resources/config-sample.properties");
+            File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/local/config.properties");
+            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/config-dev.properties");
+            //File configFile = new File(homeDir + "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/config-prod.properties");
 
             //production config
             //File configFile = new File("/home/anakon/aleph-ingest/config.properties");
@@ -278,12 +265,29 @@ public class Main {
             //vkta.txt
             //vse.txt
 
-            //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema.json");
-            //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/anakon_test_schema_enhanced.json");
-            //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema.json");
-            //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema_enhanced.json");
-            File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema.json");
-            File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-analysis/src/main/resources/schema/mzk_veschno_a_14_libs/anakon_test_schema_enhanced.json");
+            //merge schemas
+            File firstSchemaFile = new File("src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema.json");
+            File secondSchemaFile = new File("src/main/resources/schema/mzk_2025_09_08/schema_from_es.json");
+
+            HashMap<String, Object> firstSchema =
+                    new ObjectMapper().readValue(firstSchemaFile, HashMap.class);
+            HashMap<String, Object> secondSchema =
+                    new ObjectMapper().readValue(secondSchemaFile, HashMap.class);
+
+            HashMap<String, Object> mergedSchema = merge(firstSchema, secondSchema);
+            ObjectMapper mapper = new ObjectMapper();
+            mapper.writerWithDefaultPrettyPrinter().writeValue(new File("src/main/resources/schema/merged/merge.json"), mergedSchema);
+
+
+            //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/schema/anakon_test_schema.json");
+            //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/schema/anakon_test_schema_enhanced.json");
+            //File schemaIn = new File(homeDir + "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema.json");
+            //File schemaOut = new File(homeDir + "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/schema/mzk_(1,3,4)_and_14_libs/anakon_test_schema_enhanced.json");
+            String schemaPath = "/TrineraProjects/Anakon/anakon-data-importer/src/main/resources/schema/";
+            /*File schemaIn = new File(homeDir + schemaPath + "mzk_vsechno_a_14_libs/anakon_test_schema.json");
+            File schemaOut = new File(homeDir + schemaPath + "mzk_vsechno_a_14_libs/anakon_test_schema_enhanced.json");*/
+            File schemaIn = new File(homeDir + schemaPath + "merged/merge.json");
+            File schemaOut = new File(homeDir + schemaPath + "merged/merged_enhanced.json");
             buildNewSchema(schemaIn, schemaOut);
             //initIndex(es, schemaOut);
         } finally {
@@ -564,13 +568,12 @@ public class Main {
         return FieldUtils.shortenFieldOver256(data);
     }
 
-    private static HashMap<String,Object> merge (HashMap<String,Object> map1, HashMap<String,Object> map2) {
+    private static HashMap<String, Object> merge(HashMap<String, Object> map1, HashMap<String, Object> map2) {
         HashMap<String, Object> merged = new HashMap<>(map1);
-        for (String key: map2.keySet()) {
+        for (String key : map2.keySet()) {
             if (!merged.containsKey(key)) {
                 merged.put(key, map2.get(key));
-            }
-            else if (!map2.get(key).equals(merged.get(key))) {
+            } else if (!map2.get(key).equals(merged.get(key))) {
                 if (merged.get(key) instanceof HashMap) {
                     merged.replace(key, merge((HashMap<String, Object>) merged.get(key), (HashMap<String, Object>) map2.get(key)));
                 }
