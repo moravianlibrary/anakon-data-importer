@@ -247,6 +247,7 @@ public class Cli {
                 JSONObject settings = new JSONObject();
                 settings.put("index.mapping.nested_fields.limit", 10000);
                 settings.put("index.mapping.total_fields.limit", 10000);
+                settings.put("index.max_result_window", 50000);
                 schema.put("settings", settings);
                 es.initIndex(schema);
             } else {
